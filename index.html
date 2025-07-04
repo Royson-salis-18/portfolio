@@ -25,15 +25,15 @@
       <section class="hero" id="home">
         <div class="hero-content">
           <p class="hero-greeting">Hello I'm</p>
+          
           <h1 class="hero-name">Royson<br>Salis</h1>
-          <p class="hero-title">A Passionate Web Developer</p>
-          <p class="hero-description">
-            Crafting digital experiences with modern technologies. 
-            Specializing in full-stack development with a passion for clean code and innovative solutions.
+          <p style="color:#b8b8b8; font-size:1.1rem; line-height:1.7; margin-bottom:1.2rem;">
+            I'm a versatile developer and technologist working across AI, IoT hardware, and full-stack web systems. I design solutions that transform raw sensor and environmental data into clear, practical recommendations. From smart agriculture to gamified task management, I build real, usable tech that solves real problems.
           </p>
+          <div class="about-highlight" style="color:#44A08D; font-weight:600; margin-bottom:1.2rem;">AI/ML • IoT • Full-Stack • Cloud • Hardware Integration</div>
           <div style="display: flex; gap: 1.2rem; margin-bottom: 2rem;">
-            <a href="https://example.com/your-resume.pdf" class="hero-button" style="min-width: 120px; text-align: center;" target="_blank" rel="noopener">Resume</a>
-            <a href="service.html" class="hero-button" style="min-width: 120px; text-align: center;">Services</a>
+            <a href="#projects" class="hero-button" style="min-width: 120px; text-align: center;">See Projects</a>
+            <a href="#contact" class="hero-button" style="min-width: 120px; text-align: center; background:linear-gradient(45deg,#274040,#4ECDC4);">Contact</a>
           </div>
         </div>
         <div class="hero-image" style="position: relative;">
@@ -57,107 +57,148 @@
     <section class="snap-section cards-carousel-section" id="cards">
       <!-- Cards + Carousel -->
       <main class="content-section no-padding">
-        <div class="cards-grid">
-          <div class="card">
-            <h3>Experience</h3>
-            <p>Over 5 years of professional development experience working with various technologies and frameworks.</p>
+        <div style="width:100%; max-width:1100px; margin:0 auto 2.5rem auto; position:relative;">
+          <!-- Neon divider and section heading -->
+          <div style="display:flex; align-items:center; gap:0.7rem; margin-bottom:1.2rem;">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" style="flex-shrink:0;" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="15" stroke="#4ECDC4" stroke-width="2.5" fill="none"/><circle cx="16" cy="16" r="7" fill="#4ECDC4" opacity="0.18"/></svg>
+            <h2 style="font-size:1.35rem; font-weight:700; color:#4ECDC4; letter-spacing:0.01em; margin:0;">Explore My Journey</h2>
           </div>
-          <div class="card">
-            <h3>Projects</h3>
-            <p>Successfully delivered 50+ projects ranging from web applications to mobile solutions.</p>
+          <div style="height:4px; width:100%; background:linear-gradient(90deg,#4ECDC4 0%,#44A08D 100%); border-radius:2px; opacity:0.18; margin-bottom:2.2rem;"></div>
+          <!-- Animated blob background -->
+          <div style="position:absolute; top:-60px; left:50%; transform:translateX(-50%); width:600px; height:320px; z-index:0; pointer-events:none; opacity:0.22; filter:blur(8px);">
+            <svg width="100%" height="100%" viewBox="0 0 600 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="blobGrad" cx="50%" cy="50%" r="60%">
+                  <stop offset="0%" stop-color="#4ECDC4"/>
+                  <stop offset="100%" stop-color="#274040"/>
+                </radialGradient>
+              </defs>
+              <ellipse cx="300" cy="160" rx="220" ry="110" fill="url(#blobGrad)">
+                <animate attributeName="rx" values="220;250;220" dur="6s" repeatCount="indefinite"/>
+                <animate attributeName="ry" values="110;90;110" dur="6s" repeatCount="indefinite"/>
+              </ellipse>
+            </svg>
           </div>
-          <div class="card">
-            <h3>Socials</h3>
-            <p>Connect with me across various platforms. Let's build something amazing together.</p>
-          </div>
-          <div class="card">
-            <h3>Interests</h3>
-            <p>Passionate about emerging technologies, AI/ML, and creating user-centered digital experiences.</p>
-          </div>
-          <div class="card">
-            <h3>Education</h3>
-            <p>Computer Science graduate with continuous learning in modern web technologies and frameworks.</p>
-          </div>
-          <div class="card">
-            <h3>Certifications</h3>
-            <p>AWS Certified, Google Cloud Professional, and various technology-specific certifications.</p>
+          <div class="cards-grid" style="position:relative; z-index:1;">
+            <a href="pages/experience.html" class="card" style="text-decoration:none; color:inherit;">
+              <h3>Experience</h3>
+              <p>Over 5 years of professional development experience working with various technologies and frameworks.</p>
+            </a>
+            <a href="#projects" class="card" style="text-decoration:none; color:inherit;">
+              <h3>Projects</h3>
+              <p>Successfully delivered 50+ projects ranging from web applications to mobile solutions.</p>
+            </a>
+            <a href="pages/socials.html" class="card" style="text-decoration:none; color:inherit;">
+              <h3>Socials</h3>
+              <p>Connect with me across various platforms. Let's build something amazing together.</p>
+            </a>
+            <a href="pages/interests.html" class="card" style="text-decoration:none; color:inherit;">
+              <h3>Interests</h3>
+              <p>Passionate about emerging technologies, AI/ML, and creating user-centered digital experiences.</p>
+            </a>
+            <a href="pages/education.html" class="card" style="text-decoration:none; color:inherit;">
+              <h3>Education</h3>
+              <p>Computer Science graduate with continuous learning in modern web technologies and frameworks.</p>
+            </a>
+            <a href="pages/certifications.html" class="card" style="text-decoration:none; color:inherit;">
+              <h3>Certifications</h3>
+              <p>AWS Certified, Google Cloud Professional, and various technology-specific certifications.</p>
+            </a>
           </div>
         </div>
-        <div class="tech-stack-multi-carousel">
-          <div class="multi-carousel">
+        <div class="tech-stack-multi-carousel" style="position:relative; z-index:2; margin-top:2.5rem;">
+          <div style="position:absolute; top:-40px; left:0; width:100%; height:calc(100% + 80px); background:linear-gradient(120deg,#4ECDC455 0%,#27404033 100%); filter:blur(18px); opacity:0.13; border-radius:2.5rem; z-index:0;"></div>
+          <div class="multi-carousel" style="position:relative; z-index:2;">
             <div class="carousel-row top" data-direction="right">
-              <span class="tech-logo">React</span>
+              <span class="tech-logo">Python</span>
+              <span class="tech-logo">TensorFlow</span>
+              <span class="tech-logo">Scikit-learn</span>
+              <span class="tech-logo">Pandas</span>
+              <span class="tech-logo">NumPy</span>
+              <span class="tech-logo">JavaScript</span>
+              <span class="tech-logo">React.js</span>
               <span class="tech-logo">Node.js</span>
+              <span class="tech-logo">Express</span>
+              <span class="tech-logo">Java</span>
+              <span class="tech-logo">MySQL</span>
               <span class="tech-logo">HTML5</span>
               <span class="tech-logo">CSS3</span>
-              <span class="tech-logo">Git</span>
-              <span class="tech-logo">MongoDB</span>
-              <span class="tech-logo">TypeScript</span>
+              <span class="tech-logo">TailwindCSS</span>
               <span class="tech-logo">Figma</span>
-              <span class="tech-logo">JavaScript</span>
-              <span class="tech-logo">Python</span>
-              <span class="tech-logo">React</span>
-              <span class="tech-logo">Node.js</span>
-              <span class="tech-logo">HTML5</span>
-              <span class="tech-logo">CSS3</span>
-              <span class="tech-logo">Git</span>
-              <span class="tech-logo">MongoDB</span>
-              <span class="tech-logo">TypeScript</span>
-              <span class="tech-logo">Figma</span>
-              <span class="tech-logo">JavaScript</span>
-              <span class="tech-logo">Python</span>
             </div>
             <div class="carousel-row middle" data-direction="left">
-              <span class="tech-logo">React</span>
+              <span class="tech-logo">Python</span>
+              <span class="tech-logo">TensorFlow</span>
+              <span class="tech-logo">Scikit-learn</span>
+              <span class="tech-logo">Pandas</span>
+              <span class="tech-logo">NumPy</span>
+              <span class="tech-logo">JavaScript</span>
+              <span class="tech-logo">React.js</span>
               <span class="tech-logo">Node.js</span>
+              <span class="tech-logo">Express</span>
+              <span class="tech-logo">Java</span>
+              <span class="tech-logo">MySQL</span>
               <span class="tech-logo">HTML5</span>
               <span class="tech-logo">CSS3</span>
-              <span class="tech-logo">Git</span>
-              <span class="tech-logo">MongoDB</span>
-              <span class="tech-logo">TypeScript</span>
+              <span class="tech-logo">TailwindCSS</span>
               <span class="tech-logo">Figma</span>
-              <span class="tech-logo">JavaScript</span>
-              <span class="tech-logo">Python</span>
-              <span class="tech-logo">React</span>
-              <span class="tech-logo">Node.js</span>
-              <span class="tech-logo">HTML5</span>
-              <span class="tech-logo">CSS3</span>
-              <span class="tech-logo">Git</span>
-              <span class="tech-logo">MongoDB</span>
-              <span class="tech-logo">TypeScript</span>
-              <span class="tech-logo">Figma</span>
-              <span class="tech-logo">JavaScript</span>
-              <span class="tech-logo">Python</span>
             </div>
             <div class="carousel-row bottom" data-direction="right">
-              <span class="tech-logo">React</span>
+              <span class="tech-logo">Python</span>
+              <span class="tech-logo">TensorFlow</span>
+              <span class="tech-logo">Scikit-learn</span>
+              <span class="tech-logo">Pandas</span>
+              <span class="tech-logo">NumPy</span>
+              <span class="tech-logo">JavaScript</span>
+              <span class="tech-logo">React.js</span>
               <span class="tech-logo">Node.js</span>
+              <span class="tech-logo">Express</span>
+              <span class="tech-logo">Java</span>
+              <span class="tech-logo">MySQL</span>
               <span class="tech-logo">HTML5</span>
               <span class="tech-logo">CSS3</span>
-              <span class="tech-logo">Git</span>
-              <span class="tech-logo">MongoDB</span>
-              <span class="tech-logo">TypeScript</span>
+              <span class="tech-logo">TailwindCSS</span>
               <span class="tech-logo">Figma</span>
-              <span class="tech-logo">JavaScript</span>
-              <span class="tech-logo">Python</span>
-              <span class="tech-logo">React</span>
-              <span class="tech-logo">Node.js</span>
-              <span class="tech-logo">HTML5</span>
-              <span class="tech-logo">CSS3</span>
-              <span class="tech-logo">Git</span>
-              <span class="tech-logo">MongoDB</span>
-              <span class="tech-logo">TypeScript</span>
-              <span class="tech-logo">Figma</span>
-              <span class="tech-logo">JavaScript</span>
-              <span class="tech-logo">Python</span>
             </div>
           </div>
         </div>
       </main>
     </section>
-    <section id="projects" style="min-height:60vh; display:flex; align-items:center; justify-content:center; flex-direction:column;">
+   
+    <section id="projects" class="content-section" style="margin-top: 64px;">
       <h2 class="section-title">Projects</h2>
-      <p style="color:#b8b8b8; max-width:600px; text-align:center;">Showcase your projects here. (Add your projects content here.)</p>
+      <div class="cards-grid" style="margin-top:2.5rem;">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=600&q=80" alt="NutriTech" style="width:100%;height:180px;object-fit:cover;border-radius:1.5rem 1.5rem 0 0;filter:brightness(0.85) contrast(1.1);margin-bottom:1.2rem;">
+          <h3>NutriTech</h3>
+          <p>Smart agriculture platform analyzing real-time sensor data (soil temp, pH, moisture, pests) to recommend best crops, fertilizers, and yield strategies.</p>
+          <ul style="margin:1rem 0 0 1.2rem;color:#b8b8b8;font-size:1rem;">
+            <li>AI recommendation system design</li>
+            <li>Backend integration</li>
+            <li>FSMU hardware architecture</li>
+          </ul>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80" alt="Solo Leveling" style="width:100%;height:180px;object-fit:cover;border-radius:1.5rem 1.5rem 0 0;filter:brightness(0.85) contrast(1.1);margin-bottom:1.2rem;">
+          <h3>Solo Leveling</h3>
+          <p>A gamified task monitoring system that turns daily tasks into quests and levels, boosting productivity through game mechanics.</p>
+          <ul style="margin:1rem 0 0 1.2rem;color:#b8b8b8;font-size:1rem;">
+            <li>React.js frontend</li>
+            <li>Node.js/Express backend</li>
+            <li>MySQL database</li>
+          </ul>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="FSMU" style="width:100%;height:180px;object-fit:cover;border-radius:1.5rem 1.5rem 0 0;filter:brightness(0.85) contrast(1.1);margin-bottom:1.2rem;">
+          <h3>FSMU (Full-Scale Monitoring Unit)</h3>
+          <p>Custom hardware prototype for gathering multi-parameter soil & environment data and connecting it to an AI-driven recommendation engine.</p>
+          <ul style="margin:1rem 0 0 1.2rem;color:#b8b8b8;font-size:1rem;">
+            <li>Sensor integration</li>
+            <li>Hardware specs</li>
+            <li>Vendor workflows</li>
+          </ul>
+        </div>
+      </div>
     </section>
     <section class="contact-section-section" id="contact">
       <!-- Contact Section -->
@@ -166,17 +207,15 @@
         <div class="contact-container" style="display: flex; gap: 3rem; justify-content: center; align-items: flex-start; flex-wrap: wrap; margin-top: 2rem;">
           <!-- Info Card -->
           <div class="card" style="min-width:320px; max-width:340px; display:flex; flex-direction:column; align-items:center;">
-            <div class="avatar" style="width:72px; height:72px; background:#4ECDC4; color:#1a1a2e; font-size:2.5rem; font-weight:700; border-radius:16px; display:flex; align-items:center; justify-content:center; margin-bottom:1.5rem;">D</div>
-            <h2 style="font-size:2rem; font-weight:700; margin-bottom:0.2rem; color:#E0F7FA;">Drake</h2>
-            <div class="contact-title" style="color:#4ECDC4; font-weight:600; margin-bottom:0.5rem;">Frontend Designer</div>
-            <p style="color:#b8b8b8; margin-bottom:0.5rem; font-size:1rem; text-align:center;">& Developer</p>
-            <p style="color:#b8b8b8; margin-bottom:0.5rem; font-size:1rem; text-align:center;">hello@drake.design<br>Base in Los Angeles, CA</p>
-            <button class="hero-button" style="margin:1.5rem 0 1rem 0; width:100%; max-width:200px;">HIRE ME</button>
+            <div class="avatar" style="width:72px; height:72px; background:#4ECDC4; color:#1a1a2e; font-size:2.5rem; font-weight:700; border-radius:16px; display:flex; align-items:center; justify-content:center; margin-bottom:1.5rem;">R</div>
+            <h2 style="font-size:2rem; font-weight:700; margin-bottom:0.2rem; color:#E0F7FA;">Royson Salis</h2>
+            <div class="contact-title" style="color:#4ECDC4; font-weight:600; margin-bottom:0.5rem;">AI/ML, IoT & Full-Stack Developer</div>
+            <p style="color:#b8b8b8; margin-bottom:0.5rem; font-size:1rem; text-align:center;"> Always open to connect, collaborate, or discuss new ideas!</p>
+            <p style="color:#b8b8b8; margin-bottom:0.5rem; font-size:1rem; text-align:center;">roysonsalis2005@gmail.com<br>Based in Mangalore, India</p>
             <div class="contact-socials" style="display:flex; gap:1.2rem; margin-top:1.2rem;">
-              <a href="#" title="Instagram" style="background:rgba(255,255,255,0.08); border-radius:50%; width:40px; height:40px; display:flex; align-items:center; justify-content:center; color:#4ECDC4; font-size:1.3rem; transition:background 0.2s, color 0.2s;">&#128247;</a>
-              <a href="#" title="Portfolio" style="background:rgba(255,255,255,0.08); border-radius:50%; width:40px; height:40px; display:flex; align-items:center; justify-content:center; color:#4ECDC4; font-size:1.3rem; transition:background 0.2s, color 0.2s;">&#128188;</a>
-              <a href="#" title="Dribbble" style="background:rgba(255,255,255,0.08); border-radius:50%; width:40px; height:40px; display:flex; align-items:center; justify-content:center; color:#4ECDC4; font-size:1.3rem; transition:background 0.2s, color 0.2s;">&#128018;</a>
-              <a href="#" title="LinkedIn" style="background:rgba(255,255,255,0.08); border-radius:50%; width:40px; height:40px; display:flex; align-items:center; justify-content:center; color:#4ECDC4; font-size:1.3rem; transition:background 0.2s, color 0.2s;">&#128247;</a>
+              <a href="https://www.linkedin.com/in/royson-salis-3ab32628a/" title="LinkedIn" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.08); border-radius:50%; width:40px; height:40px; display:flex; align-items:center; justify-content:center; color:#4ECDC4; font-size:1.3rem; transition:background 0.2s, color 0.2s;"><img src="assets/linkedin.svg" alt="LinkedIn" style="width:22px; height:22px;"></a>
+              <a href="https://github.com/Royson-salis-18" title="GitHub" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.08); border-radius:50%; width:40px; height:40px; display:flex; align-items:center; justify-content:center; color:#4ECDC4; font-size:1.3rem; transition:background 0.2s, color 0.2s;"><img src="assets/github.svg" alt="GitHub" style="width:22px; height:22px;"></a>
+              <a href="https://instagram.com/royson._" title="Instagram" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.08); border-radius:50%; width:40px; height:40px; display:flex; align-items:center; justify-content:center; color:#4ECDC4; font-size:1.3rem; transition:background 0.2s, color 0.2s;"><img src="assets/instagram.svg" alt="Instagram" style="width:22px; height:22px;"></a>
             </div>
           </div>
           <!-- Form Card -->
