@@ -1,0 +1,65 @@
+:root {
+  --ground: #080909;
+  --bg: #080909;
+  --surface: #0e100f;
+  --paper: #efefea;
+  --ink: #ebebe7;
+  --muted: #949894;
+  --mut: #949894;
+  --line: rgba(235, 235, 231, 0.16);
+  --ln: rgba(235, 235, 231, 0.16);
+  --orange: #ff5a36;
+  --orange-bright: #ff8b67;
+  --orange-rgb: 255, 90, 54;
+  --accent: var(--orange);
+  --link-tile-bg: var(--accent);
+  --link-tile-text: #080909;
+  --link-tile-border: rgba(8, 9, 9, 0.28);
+  --road-major: #ffb356;
+  --road-main: #e5e9ec;
+  --road-local: #708097;
+  --ok: #8fe394;
+  --g: clamp(16px, 3vw, 40px);
+  --c1: #3fc8a8;
+  --c2: #a58cf0;
+  --c3: #f59a45;
+  --c4: #ef5a6a;
+  --c5: #4f9cf5;
+  --c6: #54c27d;
+  --c7: #e3b341;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body {
+  background-color: var(--ground);
+  background-image: radial-gradient(rgba(235, 235, 231, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font: 400 15px/1.6 "Inter Tight", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--paper); color: #111; }
+.mono { font: 400 11px/1.5 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.05em; text-transform: uppercase; }
+.mut { color: var(--muted); }
+.acc { color: var(--accent); }
+em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-style: italic; }
+
+/* Focus accessibility */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Scroll progress & ruler */
+.bar { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; z-index: 70; pointer-events: none; }
+#bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0.55; }
+#rl {
+  position: fixed; left: 0; top: 0; bottom: 0; width: 12px; z-index: 40;
+  border-right: 1px solid var(--line);
+  background: repeating-linear-gradient(to bottom, rgba(255,255,255,.16) 0 1px, transparent 1px 8px) left/4px 100% no-repeat,
+              repeating-linear-gradient(to bottom, rgba(255,255,255,.32) 0 1px, transparent 1px 80px) left/10px 100% no-repeat;
+  pointer-events: none;
+}
+#rl i { position: absolute; left: 0; width: 12px; height: 2px; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+#sheet { position: fixed; right: 18px; bottom: 12px; z-index: 40; color: var(--muted); font-size: 10px; background: rgba(8,9,9,0.78); padding: 4px 8px; border: 1px solid var(--line); backdrop-filter: blur(6px); pointer-events: none; }

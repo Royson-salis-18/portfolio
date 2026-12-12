@@ -1,0 +1,197 @@
+/* =========================================================
+   HERO: BENTO + INTERACTIVE 3D BLUEPRINT ASSEMBLY (files/ UI)
+   ========================================================= */
+.rs-scroll { height: 480vh; position: relative; }
+.rs-hero {
+  position: sticky; top: 0; height: 100svh; min-height: 680px;
+  display: grid;
+  grid-template-columns: 72px minmax(310px, 370px) minmax(520px, 1fr);
+  gap: 16px;
+  padding: 16px 16px 16px 22px;
+}
+.rs-hero::before { content: ""; grid-column: 1; grid-row: 1; }
+
+/* Left Rail */
+.rs-rail {
+  position: fixed; top: 16px; bottom: 16px; left: 22px; z-index: 50; width: 72px;
+  border: 1px solid var(--line);
+  background: rgba(8, 9, 9, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 14px 0;
+}
+.rs-mark {
+  width: 42px; height: 42px; border: 1px solid var(--line);
+  display: grid; place-items: center;
+  font: 600 11px "JetBrains Mono", monospace;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.rs-mark:hover { background: var(--paper); color: #111; border-color: var(--paper); }
+.rs-nav { display: flex; flex-direction: column; gap: 6px; }
+.rs-nav a {
+  width: 50px; height: 50px; border: 1px solid transparent;
+  display: grid; place-items: center;
+  color: var(--muted); font: 400 10px "JetBrains Mono", monospace;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.rs-nav a.active, .rs-nav a:hover { border-color: var(--line); color: var(--ink); background: rgba(255,255,255,0.04); }
+.rs-nav a.active { border-color: var(--accent); color: var(--accent); }
+.rs-rail-tools { display: flex; flex-direction: column; gap: 6px; }
+.rs-tool-btn {
+  width: 38px; height: 32px; border: 1px solid var(--line); background: transparent;
+  color: var(--muted); font: 500 10px "JetBrains Mono", monospace; cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.rs-tool-btn:hover { border-color: var(--ink); color: var(--ink); background: rgba(255,255,255,0.06); }
+.rs-rail-status { writing-mode: vertical-rl; transform: rotate(180deg); font: 400 9px "JetBrains Mono", monospace; color: var(--muted); letter-spacing: 0.08em; }
+
+/* Left Copy Panel */
+.rs-copy {
+  grid-column: 2;
+  border: 2px solid var(--orange);
+  background: rgba(8, 9, 9, 0.85);
+  backdrop-filter: blur(8px);
+  padding: 24px 24px 20px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.rs-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.rs-location { font: 400 10px "JetBrains Mono", monospace; text-transform: uppercase; color: var(--muted); letter-spacing: 0.08em; }
+.rs-pronounce {
+  background: transparent; border: 1px solid var(--line); padding: 3px 8px;
+  font: 400 9px "JetBrains Mono", monospace; color: var(--muted); cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.rs-pronounce:hover { border-color: var(--accent); color: var(--ink); }
+.rs-title { margin: 18px 0 8px; font-size: clamp(46px, 4.6vw, 72px); line-height: 0.88; letter-spacing: -0.05em; font-weight: 400; }
+.rs-title em { display: block; font-family: "Instrument Serif", serif; font-weight: 400; letter-spacing: -0.03em; color: var(--paper); }
+.rs-role { font: 500 13px "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 12px; }
+.rs-deck { max-width: 44ch; color: #d2d4ce; font-size: 13.5px; line-height: 1.55; }
+.rs-actions { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+.rs-actions a {
+  height: 40px; padding: 0 13px; border: 1px solid var(--line);
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 500 10px "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: 0.04em;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+}
+.rs-actions a:hover { border-color: var(--ink); transform: translateY(-1px); }
+.rs-actions a.rs-btn-primary { background: var(--paper); color: #111; border-color: var(--paper); }
+.rs-actions a.rs-btn-primary:hover { background: #fff; border-color: #fff; }
+
+.rs-mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 12px; padding: 4px; background: #101210; }
+.rs-mode-switch button {
+  min-height: 36px; border: 1px solid transparent; background: transparent;
+  color: var(--muted); font: 400 10px "JetBrains Mono", monospace; cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.rs-mode-switch button:hover { color: var(--ink); }
+.rs-mode-switch button.active { border-color: rgba(var(--orange-rgb), 0.45); background: rgba(var(--orange-rgb), 0.12); color: var(--ink); }
+.rs-mode-switch button:active { transform: translateY(1px); }
+.rs-process { border-top: 1px solid var(--line); padding-top: 14px; }
+.rs-process p { font: 400 9px "JetBrains Mono", monospace; color: var(--muted); text-transform: uppercase; margin: 0 0 10px; display: flex; justify-content: space-between; }
+.rs-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.rs-steps button {
+  height: 36px; border: 1px solid var(--line); background: transparent;
+  color: var(--muted); font: 400 10px "JetBrains Mono", monospace; cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.rs-steps button:hover { border-color: var(--ink); color: var(--ink); }
+.rs-steps button.active { border-color: var(--accent); color: var(--ink); background: rgba(var(--orange-rgb), 0.12); }
+
+/* Right Bento Grid */
+.rs-bento {
+  grid-column: 3;
+  display: grid;
+  grid-template-columns: minmax(280px, 1.32fr) minmax(220px, 0.78fr);
+  grid-template-rows: 136px minmax(330px, 1fr) 104px;
+  gap: 16px;
+  min-width: 0;
+}
+.rs-card { position: relative; border: 1px solid var(--line); background: rgba(12, 13, 12, 0.88); backdrop-filter: blur(8px); overflow: hidden; }
+.rs-card-head {
+  height: 40px; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 14px; font: 400 9px "JetBrains Mono", monospace; text-transform: uppercase;
+  color: var(--muted); letter-spacing: 0.06em;
+}
+.rs-card-head i { color: var(--accent); font-style: normal; }
+.rs-skills > .rs-card-head, .rs-status > .rs-card-head {
+  height: 30px;
+  border-bottom-color: rgba(8, 9, 9, 0.24);
+  background: var(--orange);
+  color: #080909;
+}
+.rs-skills > .rs-card-head i, .rs-status > .rs-card-head i { color: #080909; }
+
+.rs-skills { grid-column: 1; grid-row: 1; background: rgba(16, 17, 16, 0.9); }
+.rs-skills-body { height: calc(100% - 30px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rs-skill { min-width: 0; padding: 10px 12px; border-right: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; }
+.rs-skill:last-child { border-right: 0; }
+.rs-skill b { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.2; margin-bottom: 5px; }
+.rs-skill span { display: block; font: 500 10px/1.45 "JetBrains Mono", monospace; color: #c4c7c1; }
+
+.rs-main { grid-column: 1; grid-row: 2 / 4; background: rgba(8, 9, 9, 0.92); }
+.rs-canvas-wrap {
+  height: calc(100% - 40px); position: relative;
+  background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.rs-canvas-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.rs-canvas-wrap canvas:active { cursor: grabbing; }
+.rs-scale { position: absolute; left: 14px; bottom: 12px; font: 400 9px "JetBrains Mono", monospace; color: var(--muted); pointer-events: none; transition: opacity 0.25s; }
+.rs-scale b { color: var(--accent); font-weight: 500; }
+.rs-main.is-final .rs-scale { opacity: 0; }
+
+.rs-status { grid-column: 2; grid-row: 1; height: 204px; align-self: start; }
+.rs-status-body { height: calc(100% - 30px); padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; }
+.rs-profile-place > span, .rs-profile-facts > div > span {
+  display: block; color: var(--muted); font: 400 8.5px/1.3 "JetBrains Mono", monospace;
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+.rs-profile-place strong { display: block; margin-top: 2px; font-size: 24px; font-weight: 400; letter-spacing: -0.045em; line-height: 1.05; }
+.rs-profile-place p { margin-top: 3px; color: #b8bbb5; font-size: 9.5px; line-height: 1.35; }
+.rs-profile-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+.rs-profile-facts > div { min-width: 0; }
+.rs-profile-facts strong, .rs-profile-facts a { display: block; margin-top: 2px; color: var(--ink); font-size: 10px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; text-decoration-color: var(--accent); text-underline-offset: 2px; }
+.rs-profile-facts a:hover { color: var(--accent); }
+
+.rs-build { grid-column: 2; grid-row: 2; margin-top: 68px; }
+.rs-build-body { height: calc(100% - 40px); padding: 14px; }
+.rs-playbook { height: 100%; min-height: 0; display: grid; grid-template-rows: auto minmax(112px, 1fr) auto; gap: 15px; }
+.rs-playbook-brief { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.rs-playbook-label { display: block; color: var(--muted); font: 400 9px/1.4 "JetBrains Mono", monospace; letter-spacing: 0.04em; text-transform: uppercase; }
+.rs-playbook-brief p { margin-top: 5px; color: var(--ink); font-size: 14px; line-height: 1.4; }
+.rs-playbook-index { flex: 0 0 34px; height: 34px; display: grid; place-items: center; background: rgba(var(--orange-rgb), 0.12); color: var(--accent); font: 500 12px "JetBrains Mono", monospace; }
+.rs-flow { position: relative; height: auto; min-height: 112px; margin: 0; overflow: hidden; }
+.rs-flow-edges { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.rs-flow-edges g#rs-flow-edges > path { fill: none; stroke: rgba(235, 235, 231, 0.42); stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+.rs-flow-edges g#rs-flow-edges > path.feedback { stroke: var(--accent); stroke-dasharray: 2 2; }
+.rs-flow-nodes { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.rs-flow-node {
+  position: absolute; left: var(--flow-x, 50%); top: var(--flow-y, 50%); z-index: 1;
+  transform: translate(-50%, -50%); width: clamp(54px, 26%, 74px); min-height: 32px; padding: 4px 3px;
+  border: 1px solid var(--line); display: grid; place-items: center; text-align: center;
+  background: var(--ground); color: var(--ink); font: 400 8.5px/1.2 "JetBrains Mono", monospace; overflow-wrap: anywhere;
+  transition: border-color 0.25s, color 0.25s, background 0.25s;
+}
+.rs-flow-node.is-current { border-color: rgba(var(--orange-rgb), 0.7); background: rgba(var(--orange-rgb), 0.08); color: var(--accent); }
+.rs-playbook-details { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rs-playbook-detail { min-width: 0; padding: 9px 10px; background: #101210; }
+.rs-playbook-detail p { margin-top: 5px; color: var(--ink); font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
+.rs-playbook-detail p.ok { color: var(--ok); }
+
+.rs-links-card { grid-column: 2; grid-row: 3; }
+.rs-links-body { height: calc(100% - 40px); display: grid; grid-template-columns: repeat(3, 1fr); }
+.rs-links-body a {
+  border-right: 1px solid var(--link-tile-border);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--link-tile-bg); color: var(--link-tile-text);
+  font: 700 10px "JetBrains Mono", monospace; text-transform: uppercase;
+  transition: background 0.2s, color 0.2s, filter 0.2s;
+}
+.rs-links-body a:last-child { border-right: 0; }
+.rs-links-body a:hover { filter: brightness(1.08); }
+
+/* Ticker */
+.tick { overflow: hidden; white-space: nowrap; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0; color: var(--muted); background: rgba(8,9,9,0.9); }
+.tick div { display: inline-block; animation: mq 42s linear infinite; }
+@keyframes mq { to { transform: translateX(-50%); } }

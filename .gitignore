@@ -1,0 +1,6 @@
+/secrets/*
+!/secrets/.gitkeep
+
+.DS_Store
+.playwright-cli/
+.taste-skill/
