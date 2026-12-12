@@ -1074,7 +1074,7 @@ return{M,view}})();
     const r = scene.getBoundingClientRect();
     const dist = Math.max(1, r.height - innerHeight);
     const p = innerWidth <= 900 ? (manualStage !== null ? manualStage : 1) : cl(-r.top / dist);
-    pv = RM ? p : pv + (p - pv) * 0.08;
+    pv = RM ? p : pv + (p - pv) * 0.06;
 
     const stg = Math.min(4, Math.floor(pv * 5));
     if (stg !== last) { last = stg; setStage(stg); }
@@ -1091,9 +1091,9 @@ return{M,view}})();
     U = Math.min(H * 0.19, W * 0.14);
 
     if (!drag) dyaw *= 0.995;
-    const turn = ez(pv);
-    yaw = 0.62 * (1 - turn) + (RM ? 0 : t * 0.11 * (1 - pv)) + dyaw + mx * 0.15 * (1 - pv);
-    pit = 0.46 + (Math.PI / 2 - 0.46) * turn + dp + my * 0.08 * (1 - pv);
+    const turn = pv * pv * (3 - 2 * pv);
+    yaw = 0.62 * (1 - turn) + (RM ? 0 : Math.sin(t * 0.35) * 0.14 * (1 - turn)) + dyaw + mx * 0.12 * (1 - turn);
+    pit = 0.46 + (Math.PI / 2 - 0.46) * turn + dp + my * 0.08 * (1 - turn);
     const uiReveal = ez(cl((pv - 0.78) / 0.22));
     const finalView = uiReveal > 0.94;
     if (mainCard) mainCard.classList.toggle('is-final', finalView);
