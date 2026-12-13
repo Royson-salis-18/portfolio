@@ -303,9 +303,13 @@
   }
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let tx = 0, ty = 0, cx = 0, cy = 0;
+  let tx = 0, ty = 0, cx = 0, cy = 0, dragLock = false;
   if (!reduce) {
-    addEventListener('pointermove', (e) => { tx = (e.clientX / innerWidth) * 2 - 1; ty = (e.clientY / innerHeight) * 2 - 1; }, { passive: true });
+    addEventListener('pointermove', (e) => {
+      if (dragLock) return;
+      tx = (e.clientX / innerWidth) * 2 - 1;
+      ty = (e.clientY / innerHeight) * 2 - 1;
+    }, { passive: true });
   }
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   (function loop(t) {
@@ -356,7 +360,7 @@
   const draggables = [...rig.querySelectorAll('.sheet, .h3d-card, .hero-contact-card')];
   let topZ = 30;
   draggables.forEach((el) => {
-    let dragging = false, rotating = false, sx = 0, sy = 0, origL = 0, origT = 0, moved = 0, dragParent = null;
+    let dragging = false, rotating = false, sx = 0, sy = 0, startX = 0, startY = 0, startRect = null, moved = 0;
     const style = getComputedStyle(el);
     const tiltDefault = (axis) => Number.parseFloat(style.getPropertyValue(`--card-tilt-${axis}`)) || 0;
     ['x', 'y', 'z'].forEach((axis) => {
@@ -379,9 +383,16 @@
       sx = e.clientX; sy = e.clientY;
       if (el.tabIndex >= 0) el.focus({ preventScroll: true });
       if (!rotating) {
-        origL = el.offsetLeft; origT = el.offsetTop;
+        const currentTranslate = getComputedStyle(el).translate;
+        const offsets = currentTranslate === 'none' ? [0, 0] : currentTranslate.split(/\s+/).map((part) => Number.parseFloat(part) || 0);
+        startX = offsets[0] || 0;
+        startY = offsets[1] || 0;
+        startRect = el.getBoundingClientRect();
+        // Freeze pointer parallax so the parent cannot drift while this card moves.
+        dragLock = true;
+        tx = cx;
+        ty = cy;
       }
-      dragParent = el.offsetParent || tilt;
       el.classList.add(rotating ? 'is-rotating' : 'is-dragging');
       el.style.zIndex = String(++topZ);
       el.setPointerCapture(e.pointerId);
@@ -400,19 +411,19 @@
         );
         return;
       }
-      const parentRect = dragParent.getBoundingClientRect();
-      const minL = -parentRect.left;
-      const minT = -parentRect.top;
-      const maxL = Math.max(minL, innerWidth - parentRect.left - el.offsetWidth);
-      const maxT = Math.max(minT, innerHeight - parentRect.top - el.offsetHeight);
-      el.style.right = 'auto';
-      el.style.bottom = 'auto';
-      el.style.left = clamp(origL + dx, minL, maxL) + 'px';
-      el.style.top = clamp(origT + dy, minT, maxT) + 'px';
+      const safeX = clamp(dx, -startRect.left, innerWidth - startRect.right);
+      const safeY = clamp(dy, -startRect.top, innerHeight - startRect.bottom);
+      // Move only the individual translate layer; keep each card's layout anchors intact.
+      el.style.translate = `${startX + safeX}px ${startY + safeY}px`;
     });
     const endDrag = () => {
       if (!dragging) return;
       dragging = false;
+      if (!rotating && moved > 6) {
+        el.dataset.userPlaced = 'true';
+        el.style.opacity = '1';
+      }
+      if (!rotating) dragLock = false;
       el.classList.remove('is-dragging');
       el.classList.remove('is-rotating');
     };
@@ -466,6 +477,7 @@
           heroPanel.style.transform = '';
         }
         seq.forEach((el) => {
+          if (el.dataset.userPlaced === 'true') return;
           el.classList.remove('is-spotlight');
           el.style.translate = '';
           el.style.scale = '';
@@ -496,7 +508,7 @@
       else if (local > 0.78) hold = 1 - easeInCubic((local - 0.78) / 0.22); // smooth glide back
 
       seq.forEach((el, idx) => {
-        if (el.classList.contains('is-dragging')) return;
+        if (el.classList.contains('is-dragging') || el.dataset.userPlaced === 'true') return;
         const isOn = idx === activeIdx;
         const rc = restCenters[idx];
         if (isOn) {

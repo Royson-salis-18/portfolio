@@ -1,4 +1,4 @@
-/* Desktop-only, opt-in original phonk-leaning EDM score and scroll introduction. */
+/* Desktop-only, opt-in original cinematic electronic-rock score and scroll introduction. */
 (() => {
   const gate = document.getElementById('experience-gate');
   const toggle = document.getElementById('soundtrack-toggle');
@@ -13,7 +13,7 @@
   let nextStepAt = 0;
   let step = 0;
   let playing = false;
-  const bpm = 140;
+  const bpm = 126;
   const stepSeconds = 60 / bpm / 4;
 
   const makeContext = () => {
@@ -30,7 +30,7 @@
       limiter.attack.value = 0.004;
       limiter.release.value = 0.18;
       master.connect(limiter).connect(context.destination);
-      // Original soft-clipped mid-bass for a louder, rougher phonk edge.
+      // Saturated bass gives the original electronic-rock score a heavier low end.
       bassSaturation = context.createWaveShaper();
       const curve = new Float32Array(2048);
       for (let i = 0; i < curve.length; i++) {
@@ -63,14 +63,15 @@
     const osc = context.createOscillator();
     const amp = context.createGain();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(118, at);
-    osc.frequency.exponentialRampToValueAtTime(42, at + 0.16);
+    osc.frequency.setValueAtTime(152, at);
+    osc.frequency.exponentialRampToValueAtTime(38, at + 0.19);
     amp.gain.setValueAtTime(0.0001, at);
-    amp.gain.exponentialRampToValueAtTime(0.66, at + 0.006);
-    amp.gain.exponentialRampToValueAtTime(0.0001, at + 0.22);
+    amp.gain.exponentialRampToValueAtTime(0.78, at + 0.005);
+    amp.gain.exponentialRampToValueAtTime(0.0001, at + 0.28);
     osc.connect(amp).connect(master);
     osc.start(at);
-    osc.stop(at + 0.24);
+    osc.stop(at + 0.3);
+    tone(1450, at, 0.018, 'triangle', 0.09, 3200);
   };
   const bassHit = (frequency, at, duration = 0.28, accent = false) => {
     const osc = context.createOscillator();
@@ -80,12 +81,12 @@
     osc.frequency.setValueAtTime(frequency, at);
     osc.detune.setValueAtTime(accent ? -5 : 4, at);
     filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(accent ? 320 : 220, at);
-    filter.frequency.exponentialRampToValueAtTime(accent ? 720 : 420, at + 0.045);
-    filter.frequency.exponentialRampToValueAtTime(150, at + duration);
+    filter.frequency.setValueAtTime(accent ? 380 : 260, at);
+    filter.frequency.exponentialRampToValueAtTime(accent ? 1050 : 640, at + 0.05);
+    filter.frequency.exponentialRampToValueAtTime(125, at + duration);
     filter.Q.value = 1.8;
     amp.gain.setValueAtTime(0.0001, at);
-    amp.gain.exponentialRampToValueAtTime(accent ? 0.2 : 0.15, at + 0.012);
+    amp.gain.exponentialRampToValueAtTime(accent ? 0.24 : 0.18, at + 0.012);
     amp.gain.exponentialRampToValueAtTime(0.0001, at + duration);
     osc.connect(filter).connect(amp).connect(bassSaturation || master);
     osc.start(at);
@@ -96,30 +97,48 @@
     sub.type = 'sine';
     sub.frequency.setValueAtTime(frequency / 2, at);
     subAmp.gain.setValueAtTime(0.0001, at);
-    subAmp.gain.exponentialRampToValueAtTime(accent ? 0.16 : 0.12, at + 0.01);
+    subAmp.gain.exponentialRampToValueAtTime(accent ? 0.2 : 0.15, at + 0.01);
     subAmp.gain.exponentialRampToValueAtTime(0.0001, at + duration * 1.2);
     sub.connect(subAmp).connect(master);
     sub.start(at);
     sub.stop(at + duration * 1.2 + 0.025);
   };
-  const cowbell = (at, note = 0) => {
-    // Two short, inharmonic square-wave partials give the hook a phonk cowbell edge.
-    [560, 845].forEach((base, index) => {
+  const anthemChord = (root, at, minor, duration, energy) => {
+    const notes = [0, minor ? 3 : 4, 7, 12];
+    notes.forEach((interval, index) => {
       const osc = context.createOscillator();
       const filter = context.createBiquadFilter();
       const amp = context.createGain();
-      osc.type = 'square';
-      osc.frequency.setValueAtTime(base * Math.pow(2, note / 12), at);
-      filter.type = 'bandpass';
-      filter.frequency.value = base * Math.pow(2, note / 12);
-      filter.Q.value = 3.2;
+      const frequency = root * 4 * Math.pow(2, interval / 12);
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(frequency, at);
+      osc.detune.setValueAtTime(index % 2 ? 5 : -5, at);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(680, at);
+      filter.frequency.exponentialRampToValueAtTime(2200, at + Math.min(0.32, duration * 0.35));
+      filter.Q.value = 0.7;
       amp.gain.setValueAtTime(0.0001, at);
-      amp.gain.exponentialRampToValueAtTime(index ? 0.042 : 0.06, at + 0.004);
-      amp.gain.exponentialRampToValueAtTime(0.0001, at + 0.12);
+      amp.gain.exponentialRampToValueAtTime(energy / notes.length, at + 0.12);
+      amp.gain.setTargetAtTime(0.0001, at + duration * 0.62, Math.max(0.08, duration * 0.2));
       osc.connect(filter).connect(amp).connect(master);
       osc.start(at);
-      osc.stop(at + 0.135);
+      osc.stop(at + duration + 0.08);
     });
+  };
+  const crash = (at) => {
+    const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * 0.9), context.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    const source = context.createBufferSource();
+    const filter = context.createBiquadFilter();
+    const amp = context.createGain();
+    source.buffer = buffer;
+    filter.type = 'highpass'; filter.frequency.value = 5200;
+    amp.gain.setValueAtTime(0.0001, at);
+    amp.gain.exponentialRampToValueAtTime(0.11, at + 0.035);
+    amp.gain.exponentialRampToValueAtTime(0.0001, at + 0.86);
+    source.connect(filter).connect(amp).connect(master);
+    source.start(at); source.stop(at + 0.9);
   };
   const hat = (at, open = false) => {
     const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * 0.06), context.sampleRate);
@@ -140,27 +159,30 @@
     const bar = Math.floor(n / 16) % 8;
     const beat = n % 16;
     const drop = bar >= 4;
-    if (beat % 4 === 0) kick(at);
-    if (beat % 2 === 0) hat(at, beat === 14);
-    if ([3, 7, 11, 14].includes(beat) && (bar % 2 === 1 || drop)) cowbell(at, [0, 3, 7, 10][(beat >> 2) % 4]);
+    if (beat % 4 === 0 && (drop || beat === 0 || beat === 8)) kick(at);
+    if (beat % 2 === 0) hat(at, drop && beat === 14);
+    if (drop && bar === 4 && beat === 0) crash(at);
     if (beat === 4 || beat === 12) {
-      tone(178, at, 0.11, 'triangle', 0.055, 900);
+      tone(185, at, 0.14, 'triangle', 0.075, 760);
       snare(at);
     }
-    if (drop && beat % 4 === 2) tone(1320, at, 0.035, 'square', 0.012, 7800);
 
-    // Original phonk/EDM score: four-on-the-floor, saturated syncopated bass and an original cowbell phrase.
-    const roots = [55, 49, 65.41, 58.27];
+    // Original cinematic electronic-rock score: minor-key pulse, broad power chords and a rising motif.
+    const roots = [55, 43.65, 65.41, 49];
     const root = roots[bar % roots.length];
-    const bassPattern = [0, null, 0, 7, null, 0, null, 10, 0, null, 7, null, 3, null, 10, null];
-    if (bassPattern[beat] !== null) bassHit(root * Math.pow(2, bassPattern[beat] / 12), at, drop ? 0.32 : 0.26, beat % 4 === 0);
-    const arp = [0, 3, 7, 10, 12, 10, 7, 3];
-    if (beat % 2 === 1) tone(root * 4 * Math.pow(2, arp[(beat >> 1) % arp.length] / 12), at, 0.14, 'triangle', 0.022, 5200);
-    if (beat === 0 || (drop && beat === 8)) {
-      const chord = [root * 2, root * 2 * Math.pow(2, 3 / 12), root * 2 * Math.pow(2, 7 / 12)];
-      chord.forEach((hz) => tone(hz, at, drop ? 0.42 : 1.55, drop ? 'sawtooth' : 'sine', drop ? 0.013 : 0.018, drop ? 2400 : 1500));
+    const minor = bar % 4 === 0;
+    if (beat === 0) {
+      anthemChord(root, at, minor, 1.42, drop ? 0.38 : 0.24);
+      if (drop) anthemChord(root, at + 0.006, minor, 1.12, 0.2);
     }
-    if (drop && beat % 2 === 1) tone(root * 8 * Math.pow(2, arp[(beat >> 1) % arp.length] / 12), at, 0.19, 'sawtooth', 0.012, 6200);
+    const bassPattern = [0, null, null, 7, null, 0, 10, null, 0, null, 7, null, 3, null, 10, null];
+    if (bassPattern[beat] !== null && (drop || beat % 8 !== 4)) bassHit(root * Math.pow(2, bassPattern[beat] / 12), at, drop ? 0.3 : 0.23, beat % 4 === 0);
+    const melody = [24, 19, 17, 15, 12, 15, 14, 12];
+    if (drop && [2, 6, 10, 14].includes(beat)) {
+      const note = melody[(bar + (beat >> 1)) % melody.length];
+      tone(55 * Math.pow(2, note / 12), at, 0.27, 'triangle', 0.042, 3400);
+      tone(55 * Math.pow(2, note / 12) * 2, at, 0.18, 'sawtooth', 0.012, 5200);
+    }
   };
   const snare = (at) => {
     const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * 0.14), context.sampleRate);
@@ -170,7 +192,7 @@
     const filter = context.createBiquadFilter();
     const amp = context.createGain();
     filter.type = 'bandpass'; filter.frequency.value = 2100; filter.Q.value = 0.8;
-    amp.gain.setValueAtTime(0.17, at);
+    amp.gain.setValueAtTime(0.22, at);
     amp.gain.exponentialRampToValueAtTime(0.0001, at + 0.13);
     source.buffer = buffer; source.connect(filter).connect(amp).connect(master);
     source.start(at); source.stop(at + 0.145);
@@ -184,7 +206,7 @@
   };
   const updateButton = () => {
     toggle.setAttribute('aria-pressed', String(playing));
-    toggle.setAttribute('aria-label', playing ? 'Pause the original heavy phonk EDM soundtrack' : 'Play the original heavy phonk EDM soundtrack');
+    toggle.setAttribute('aria-label', playing ? 'Pause the original cinematic electronic-rock soundtrack' : 'Play the original cinematic electronic-rock soundtrack');
     const label = toggle.querySelector('.music-label');
     if (label) label.textContent = playing ? 'SOUND ON' : 'SOUND OFF';
     toggle.classList.toggle('is-playing', playing);
