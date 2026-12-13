@@ -415,7 +415,7 @@ body.ready .sheet {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background-image: radial-gradient(rgba(244, 244, 240, 0.16) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(244, 244, 240, 0.06) 1px, transparent 1px);
   background-size: 14px 14px;
 }
 .sheet::after {
@@ -1406,8 +1406,8 @@ body.light .hero-contact-card {
   animation: driftSheetA 7.5s ease-in-out infinite;
 }
 .sheet.b {
-  left: 342px !important;
-  top: 132px !important;
+  left: 342px;
+  top: 132px;
   width: 318px;
   z-index: 2;
   transform: translateZ(-18px) rotateY(-19deg) rotateX(6deg) rotateZ(5deg);
@@ -1714,8 +1714,8 @@ body.light .hero-contact-card {
   transform: translateZ(48px) rotateY(-5deg) rotateX(2deg) rotateZ(-1.5deg);
 }
 .sheet.b {
-  left: 420px !important;
-  top: 118px !important;
+  left: 420px;
+  top: 118px;
   width: 356px;
   transform: translateZ(18px) rotateY(-7deg) rotateX(2deg) rotateZ(1.8deg);
 }
@@ -2296,8 +2296,373 @@ body.light .scene-hud {
   transform: translateY(-1px);
 }
 body.light .sheet::before {
-  background-image: radial-gradient(rgba(200, 225, 255, 0.2) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(200, 225, 255, 0.08) 1px, transparent 1px);
 }
 .foot {
   border-top: 1px solid rgba(255, 90, 54, 0.25) !important;
 }
+
+/* Version marker and primary controls */
+.hero-version{display:inline-flex;align-items:center;gap:12px;margin:14px 0 6px;padding:8px 12px;border:1px solid rgba(255,90,54,.48);background:rgba(255,90,54,.08);color:#ffb099;font:500 13px/1.2 "JetBrains Mono",monospace;letter-spacing:.13em}
+.hero-version b{color:#ff5a36;font-size:16px}
+.plate-btn,.plate-btn:hover{background:#ff5a36!important;color:#080909!important;border:1px solid #ff5a36!important;font-weight:700!important;box-shadow:0 8px 26px rgba(255,90,54,.17)}
+.film{padding:10px 12px;border-color:rgba(255,90,54,.56);background:rgba(7,8,8,.94);backdrop-filter:blur(14px)}
+.fbtn#fMode{min-height:44px;padding:11px 17px;background:#ff5a36;color:#080909;border:1px solid #ff5a36;font-size:12px;font-weight:700;letter-spacing:.12em;box-shadow:0 6px 22px rgba(255,90,54,.2)}
+.fbtn#fMode:hover,.fbtn#fMode[aria-pressed="true"]{background:#ff8b67;border-color:#ff8b67;color:#080909}
+#md{background:rgba(5,6,6,.985)}
+#mp{min-height:90vh}
+@media(max-width:860px){#mp{min-height:0}}
+
+/* Static, floating version marker stays visible through the hero intro, then clears for projects. */
+.hero-version {
+  position: fixed !important; top: 18px !important; right: 22px !important; left: auto !important; z-index: 9999;
+  display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 0;
+  border: 0; background: none; box-shadow: none; backdrop-filter: none;
+  color: #f4f4f0; font: 800 15px/1.2 "Manrope",sans-serif;
+  letter-spacing: .08em; text-shadow: 0 2px 14px rgba(0,0,0,.8);
+  pointer-events: none; transition: opacity .35s ease, transform .35s ease;
+}
+.hero-version b { color: #ff5a36; font-size: 16px; font-weight: 800; }
+.hero-version.is-leaving { opacity: 0; transform: translateY(-8px); }
+@media(max-width:760px) { .hero-version { top: 12px !important; right: 12px !important; font-size: 11px; } }
+
+
+/* Toolkit: compact technical catalog with clearer grouping and less visual noise. */
+#about .stk-header { margin-top: 64px; padding: 0 0 16px; border-bottom: 1px solid rgba(244,244,240,.18); }
+#about .stk-header .kicker { font-size: 13px; color: #ff8b67; }
+#about .stk-note { max-width: 58ch; color: #c8cbc6; }
+#about .stk-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-top: 18px; }
+#about .stk-box {
+  min-height: 132px; padding: 18px 18px 20px 20px !important; overflow: hidden;
+  border: 1px solid rgba(220,228,232,.18) !important; border-left: 1px solid rgba(220,228,232,.18) !important;
+  background: linear-gradient(145deg,rgba(19,24,26,.96),rgba(8,11,13,.98)) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.035); transition: border-color .22s,transform .22s,background .22s;
+}
+#about .stk-box::before { top: 17px; right: 16px; color: rgba(255,139,103,.72); font-size: 10px; }
+#about .stk-box::after { right: 0; bottom: 0; width: 26px; height: 26px; border-color: rgba(255,90,54,.65); }
+#about .stk-box:hover { border-color: rgba(255,90,54,.7) !important; background: linear-gradient(145deg,rgba(31,25,23,.98),rgba(9,11,12,.99)) !important; }
+#about .stk-k { padding: 0 44px 12px 0; border-bottom: 1px solid rgba(220,228,232,.16); font-size: 10px; letter-spacing: .12em; }
+#about .stk-k::before { width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 10px rgba(255,90,54,.55); }
+#about .stk-pills { gap: 7px; margin-top: 13px; }
+#about .stk-pills span { padding: 5px 8px; border-color: rgba(220,228,232,.16); background: rgba(220,228,232,.045); color: #e3e6e5; font-size: 11px !important; }
+#about .stk-pills span.hot { border-color: rgba(255,90,54,.55) !important; background: rgba(255,90,54,.1) !important; box-shadow: none; color: #ffb09a !important; }
+@media(max-width:980px){#about .stk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#about .stk-grid{grid-template-columns:1fr}}
+
+/* Toolkit detail pass: stronger technical hierarchy and a crisp instrument-panel finish. */
+#about .stk-header { position: relative; align-items: end; }
+#about .stk-header::after { content: "CAPABILITY INDEX  /  10 SYSTEMS"; color: rgba(255,139,103,.7); font: 500 10px "JetBrains Mono",monospace; letter-spacing: .12em; }
+#about .stk-grid { gap: 14px; }
+#about .stk-box { min-height: 146px; isolation: isolate; }
+#about .stk-box::before { content: "SYS / 0" counter(stknum); font-size: 9px; letter-spacing: .08em; }
+#about .stk-box::after { width: 34px; height: 34px; opacity: .72; }
+#about .stk-box:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -26px rgba(255,90,54,.75), inset 0 1px rgba(255,255,255,.07); }
+#about .stk-pills span { transition: transform .2s,border-color .2s,background .2s; }
+#about .stk-box:hover .stk-pills span { transform: translateY(-1px); }
+#about .stk-pills span.hot { color: #fff2ec !important; }
+@media(max-width:560px){#about .stk-header::after{width:100%;margin-top:6px}}
+
+/* Toolkit becomes a high-energy instrument wall. */
+#about .stk-header { border-bottom: 1px solid rgba(255,90,54,.5); }
+#about .stk-header .kicker { font-size: 15px; font-weight: 800; letter-spacing: .2em; text-shadow: 0 0 18px rgba(255,90,54,.38); }
+#about .stk-note { color: #f0d8d0; }
+#about .stk-grid { gap: 16px; }
+#about .stk-box {
+  min-height: 158px; padding: 21px 20px 23px !important;
+  border: 1px solid rgba(255,119,83,.54) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(255,90,54,.26),transparent 52%),
+    linear-gradient(135deg,rgba(37,20,19,.98),rgba(11,13,14,.98) 62%,rgba(10,23,29,.98)) !important;
+  box-shadow: inset 0 0 28px rgba(255,90,54,.075),0 12px 30px -25px rgba(255,90,54,.8);
+}
+#about .stk-box:nth-child(3n+2) { background:radial-gradient(ellipse at 0% 100%,rgba(255,90,54,.22),transparent 55%),linear-gradient(145deg,#171a1b,#0b0d0e 65%,#17100f) !important; }
+#about .stk-box::before { color:#ff9b7b; font-size:10px; font-weight:700; }
+#about .stk-k { color:#fff !important; border-color:rgba(255,139,103,.42); font-size:11px; }
+#about .stk-pills { gap:8px; }
+#about .stk-pills span { padding:7px 10px; border-radius:2px; font-size:11px !important; }
+#about .stk-pills span.hot { background:linear-gradient(110deg,rgba(255,90,54,.42),rgba(255,90,54,.12)) !important; color:#fff !important; box-shadow:inset 3px 0 #ff5a36,0 0 15px rgba(255,90,54,.12); }
+#about .stk-box:hover { transform:translateY(-5px) scale(1.012); box-shadow:inset 0 0 34px rgba(255,90,54,.12),0 20px 40px -22px rgba(255,90,54,.65); }
+
+/* Orange laser rails, tilted grille planes and soft color fields carry through the chapters after Toolkit. */
+#interests, #also, .joke { position:relative; isolation:isolate; overflow:hidden; }
+#interests::after, #also::after, .joke::after {
+  content:""; position:absolute; inset:-12%; z-index:-1; pointer-events:none; opacity:.82;
+  background:
+    radial-gradient(ellipse at 82% 18%,rgba(255,83,49,.22),transparent 27%),
+    radial-gradient(ellipse at 12% 84%,rgba(40,93,112,.18),transparent 30%),
+    repeating-linear-gradient(118deg,transparent 0 42px,rgba(255,90,54,.15) 43px 44px,transparent 45px 76px),
+    repeating-linear-gradient(28deg,transparent 0 60px,rgba(178,201,208,.07) 61px 62px,transparent 63px 104px);
+  transform:skewY(-5deg) scale(1.08);
+  mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);
+}
+#interests::before, #also::before {
+  content:""; position:absolute; width:min(42vw,520px); height:2px; right:-5%; top:22%;
+  z-index:-1; background:linear-gradient(90deg,transparent,#ff5a36,rgba(255,166,130,.7),transparent);
+  box-shadow:0 0 26px rgba(255,90,54,.8); transform:rotate(-21deg); pointer-events:none;
+}
+#also::after { opacity:.68; transform:skewY(7deg) scale(1.08); }
+#also::before { top:12%; right:4%; transform:rotate(17deg); }
+.joke::after { opacity:.6; background:radial-gradient(ellipse at 50% 50%,rgba(255,90,54,.2),transparent 48%),repeating-linear-gradient(135deg,transparent 0 54px,rgba(255,90,54,.12) 55px 56px,transparent 57px 92px); }
+#interests .chapter-in, #also .chapter-in, .joke .chapter-in { position:relative; z-index:1; }
+#interests .card, #also .idx li a { box-shadow:0 18px 50px -38px rgba(255,90,54,.75); }
+@media(max-width:980px){#about .stk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#about .stk-grid{grid-template-columns:1fr} #about .stk-box{min-height:0}}
+
+/* Toolkit reset: precise skills matrix with restrained orange accents and clean scan paths. */
+#about .stk-header { display:grid; grid-template-columns:auto 1fr; align-items:end; gap:8px 24px; margin-top:72px; padding:0 0 18px; border-bottom:1px solid rgba(220,228,232,.2); }
+#about .stk-header .kicker { margin:0; color:#ff7958; font-size:12px; font-weight:700; letter-spacing:.2em; text-shadow:none; }
+#about .stk-header::after { content:"10 DOMAINS  /  ENGINEERING TOOLKIT"; justify-self:end; color:rgba(220,228,232,.55); font:500 9px "JetBrains Mono",monospace; letter-spacing:.12em; }
+#about .stk-note { grid-column:1/-1; max-width:62ch; margin-top:3px; color:#b8c0c3; font-size:14px; }
+#about .stk-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:20px; }
+#about .stk-box, #about .stk-box:nth-child(3n+2) {
+  min-height:0; padding:17px 20px 19px !important; overflow:hidden; isolation:isolate;
+  border:1px solid rgba(206,218,222,.17) !important; border-left:2px solid rgba(255,90,54,.76) !important;
+  border-radius:3px !important;
+  background:linear-gradient(110deg,rgba(17,22,24,.98),rgba(9,12,13,.98) 68%) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.035); transform:none;
+  transition:border-color .2s,background .2s,transform .2s,box-shadow .2s;
+}
+#about .stk-box::before { top:17px; right:18px; color:rgba(255,139,103,.65); font:500 9px "JetBrains Mono",monospace; letter-spacing:.12em; }
+#about .stk-box::after { width:20px; height:20px; right:0; bottom:0; opacity:.5; }
+#about .stk-box:hover { transform:translateY(-2px); border-color:rgba(255,90,54,.5) !important; background:linear-gradient(110deg,rgba(25,25,24,.99),rgba(10,13,14,.99) 68%) !important; box-shadow:0 12px 26px -23px rgba(255,90,54,.7); }
+#about .stk-k { min-height:28px; padding:0 58px 11px 0; border-bottom:1px solid rgba(206,218,222,.13); color:#f1f3f1 !important; font-size:10px; letter-spacing:.13em; }
+#about .stk-k::before { width:6px; height:6px; background:#ff6948; box-shadow:0 0 8px rgba(255,90,54,.35); }
+#about .stk-pills { gap:7px; margin-top:12px; }
+#about .stk-pills span { padding:5px 9px; border:1px solid rgba(206,218,222,.14); border-radius:2px !important; background:rgba(206,218,222,.035); color:#d4dbdd; font:500 10px/1.35 "JetBrains Mono",monospace !important; }
+#about .stk-pills span.hot { border-color:rgba(255,110,77,.45) !important; background:rgba(255,90,54,.09) !important; box-shadow:none; color:#ffab94 !important; }
+#about .stk-box:hover .stk-pills span { transform:none; }
+@media(max-width:720px){#about .stk-grid{grid-template-columns:1fr} #about .stk-header{grid-template-columns:1fr} #about .stk-header::after{justify-self:start}}
+
+/* Industrial orange-on-black art direction from the supplied reference. */
+#about .stk-header { border-bottom:1px solid rgba(255,90,54,.7); }
+#about .stk-header .kicker { color:#ff5a36; font-size:14px; letter-spacing:.22em; }
+#about .stk-header::after { color:rgba(240,242,242,.54); }
+#about .stk-note { color:#d6d9d9; }
+#about .stk-box, #about .stk-box:nth-child(3n+2) {
+  position:relative; min-height:154px; overflow:hidden;
+  border:1px solid rgba(231,236,237,.22) !important; border-left:3px solid #ff5a36 !important;
+  border-radius:0 !important;
+  background:linear-gradient(120deg,#101314 0%,#090b0c 70%,#17100e 100%) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.07),0 16px 32px -28px rgba(255,90,54,.58);
+}
+#about .stk-box::after {
+  width:72px; height:72px; right:-1px; bottom:-1px; opacity:.95;
+  border:0; border-right:1px solid rgba(255,90,54,.45); border-bottom:1px solid rgba(255,90,54,.45);
+  background:linear-gradient(135deg,transparent 48%,rgba(255,90,54,.95) 49% 100%);
+  clip-path:polygon(100% 0,100% 100%,0 100%);
+}
+#about .stk-box::before { color:#ff7958; font-weight:700; }
+#about .stk-k { color:#fff !important; border-color:rgba(255,255,255,.18); }
+#about .stk-k::before { background:#ff5a36; box-shadow:0 0 12px rgba(255,90,54,.75); }
+#about .stk-pills span { border-color:rgba(231,236,237,.2); border-radius:0 !important; background:rgba(255,255,255,.04); color:#e5e8e8; }
+#about .stk-pills span.hot { border-color:#ff5a36 !important; background:#ff5a36 !important; color:#080909 !important; font-weight:800 !important; }
+#about .stk-box:hover { border-color:#ff5a36 !important; transform:translateY(-3px); box-shadow:inset 0 0 0 1px rgba(255,90,54,.26),0 20px 36px -24px rgba(255,90,54,.65); }
+
+/* Angular orange rails and dark architectural grille across the chapters after Toolkit. */
+#interests::after, #also::after, .joke::after {
+  opacity:.92;
+  background:
+    linear-gradient(132deg,transparent 0 60%,rgba(255,76,42,.96) 60.1% 60.8%,transparent 60.9%),
+    linear-gradient(132deg,transparent 0 69%,rgba(255,130,91,.7) 69.1% 69.3%,transparent 69.4%),
+    radial-gradient(ellipse at 82% 18%,rgba(255,76,42,.2),transparent 29%),
+    repeating-linear-gradient(132deg,transparent 0 46px,rgba(226,233,235,.1) 47px 48px,transparent 49px 86px),
+    repeating-linear-gradient(42deg,transparent 0 72px,rgba(255,90,54,.1) 73px 74px,transparent 75px 118px),
+    #090b0c;
+  transform:skewY(-3deg) scale(1.1);
+}
+#also::after { background-size:auto,auto,auto,auto,auto,auto; opacity:.85; transform:skewY(3deg) scale(1.1); }
+.joke::after { opacity:.72; }
+#interests::before, #also::before {
+  height:3px; background:linear-gradient(90deg,transparent,#ff5a36 20%,#ff9c79 52%,#ff5a36 78%,transparent);
+  box-shadow:0 0 18px rgba(255,90,54,.7); transform:rotate(-18deg);
+}
+#interests .card, #also .idx li a { border-radius:0; border-color:rgba(255,255,255,.18); }
+#interests .card:hover, #also .idx li a:hover { border-color:#ff5a36; box-shadow:0 18px 40px -24px rgba(255,90,54,.7); }
+
+/* Post-toolkit industrial container forms inspired by the supplied black/orange reference. */
+#interests::before, #also::before {
+  content:""; position:absolute; z-index:0; pointer-events:none;
+  top:22%; right:-3%; width:min(48vw,650px); height:48%;
+  border:1px solid rgba(231,236,237,.22);
+  background:
+    linear-gradient(90deg,transparent 0 34%,rgba(255,56,30,.05) 35%,rgba(255,56,30,.7) 43%,rgba(255,79,42,.95) 48%,rgba(255,56,30,.12) 62%,transparent 72%),
+    repeating-linear-gradient(90deg,rgba(4,6,7,.95) 0 15px,rgba(76,82,84,.45) 16px 18px,rgba(7,9,10,.98) 19px 29px),
+    linear-gradient(145deg,#181b1c,#030405 70%);
+  box-shadow:inset 0 0 60px rgba(0,0,0,.9),0 0 70px rgba(255,65,37,.1);
+  clip-path:polygon(0 8%,78% 0,100% 17%,100% 91%,19% 100%);
+  transform:rotate(-7deg); opacity:.62;
+}
+#also::before { top:18%; right:0; transform:rotate(7deg); opacity:.48; }
+#interests::after, #also::after {
+  inset:0; z-index:0; opacity:.58; transform:none; mask-image:none;
+  background:
+    linear-gradient(135deg,transparent 0 48%,rgba(255,90,54,.8) 48.1% 48.3%,transparent 48.4%),
+    repeating-linear-gradient(135deg,transparent 0 54px,rgba(214,222,225,.09) 55px 56px,transparent 57px 98px),
+    radial-gradient(ellipse at 78% 45%,rgba(255,60,34,.16),transparent 35%),
+    linear-gradient(180deg,#080a0b,rgba(8,10,11,.96));
+}
+#interests .chapter-in, #also .chapter-in { z-index:1; }
+@media(max-width:760px){#interests::before,#also::before{width:84vw;height:28%;top:12%;right:-24%;opacity:.34}}
+
+
+/* Karkala map: focused cartography HUD with industrial orange controls. */
+#map { background:#050607; }
+#mc { background:#050607; }
+#map .mtop {
+  min-height:52px; padding:14px 22px; border-bottom:1px solid rgba(255,90,54,.28);
+  background:linear-gradient(180deg,rgba(5,6,7,.98),rgba(5,6,7,.82) 72%,transparent);
+  color:#f0f2f2; letter-spacing:.16em;
+}
+#map .mtop span:first-child { color:#ff8b67; }
+#map .mtop span:last-of-type { color:rgba(240,242,242,.72); }
+#map .mctl { top:78px; right:20px; gap:7px; }
+#map .mctl .hb, #map .mtop .hb {
+  min-width:76px; border:1px solid rgba(235,240,242,.24); border-radius:0;
+  background:rgba(7,9,10,.94); color:#e8ebeb; box-shadow:0 8px 22px rgba(0,0,0,.3);
+  transition:background .18s,border-color .18s,color .18s,transform .18s;
+}
+#map .mctl .hb:hover, #map .mtop .hb:hover { border-color:#ff5a36; background:#ff5a36; color:#080909; transform:translateY(-1px); }
+#map .minfo { padding:8px 10px; border-left:2px solid #ff5a36; background:rgba(5,7,8,.82); color:#c3cbcf; }
+@media(max-width:600px){#map .mtop{padding:12px 14px;font-size:9px}#map .mctl{right:12px;top:68px}#map .mctl .hb{min-width:64px;padding:8px 9px}}
+
+/* Blueprint correction: replace the filled container art with schematic drawing layers. */
+#interests::before, #also::before {
+  content:""; position:absolute; z-index:0; pointer-events:none; top:12%; right:-3%;
+  width:min(48vw,650px); height:66%; opacity:.58; transform:none; clip-path:none;
+  border:1px solid rgba(218,230,236,.38);
+  background:
+    linear-gradient(90deg,transparent 49.8%,rgba(255,90,54,.82) 50%,transparent 50.2%),
+    linear-gradient(0deg,transparent 49.8%,rgba(218,230,236,.34) 50%,transparent 50.2%),
+    repeating-linear-gradient(90deg,transparent 0 28px,rgba(218,230,236,.12) 29px 30px),
+    repeating-linear-gradient(0deg,transparent 0 28px,rgba(218,230,236,.12) 29px 30px),
+    radial-gradient(ellipse at 50% 50%,rgba(255,90,54,.09),transparent 58%),
+    transparent;
+  box-shadow:none;
+}
+#interests::after, #also::after {
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none; opacity:.8; transform:none; mask-image:none;
+  background:
+    linear-gradient(115deg,transparent 0 71%,rgba(255,90,54,.78) 71.08% 71.16%,transparent 71.24%),
+    linear-gradient(115deg,transparent 0 75%,rgba(226,236,241,.38) 75.05% 75.12%,transparent 75.2%),
+    repeating-linear-gradient(0deg,transparent 0 47px,rgba(205,220,228,.055) 48px 49px),
+    repeating-linear-gradient(90deg,transparent 0 47px,rgba(205,220,228,.055) 48px 49px),
+    linear-gradient(180deg,#070a0d,rgba(7,9,11,.98));
+}
+#also::before { top:16%; right:1%; width:min(42vw,560px); height:58%; opacity:.46; }
+#also::after { opacity:.72; }
+#interests .chapter-in, #also .chapter-in { position:relative; z-index:1; }
+
+/* Toolkit repair: remove repeated corner wedges and use an intentional blueprint matrix. */
+#about .stk-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+#about .stk-box, #about .stk-box:nth-child(3n+2) {
+  min-height:124px; padding:17px 19px 18px !important; overflow:hidden;
+  border:1px solid rgba(205,219,226,.22) !important; border-left:2px solid #ff5a36 !important;
+  border-radius:0 !important;
+  background:
+    linear-gradient(rgba(205,219,226,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(205,219,226,.035) 1px,transparent 1px),
+    radial-gradient(ellipse at 100% 0%,rgba(255,90,54,.1),transparent 38%),
+    #090c0e !important;
+  background-size:22px 22px,22px 22px,auto,auto !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.045); transform:none;
+}
+#about .stk-box::after {
+  width:22px; height:22px; right:0; bottom:0; opacity:.78; clip-path:none;
+  border:0; border-right:1px solid #ff5a36; border-bottom:1px solid #ff5a36; background:none;
+}
+#about .stk-box:hover { transform:translateY(-2px); border-color:rgba(255,90,54,.65) !important; box-shadow:inset 0 0 0 1px rgba(255,90,54,.12),0 12px 24px -22px rgba(255,90,54,.6); }
+#about .stk-box:first-child {
+  grid-column:1/-1; min-height:104px; display:grid; grid-template-columns:190px 1fr; align-items:center; column-gap:20px;
+  background:linear-gradient(90deg,rgba(255,90,54,.13),transparent 44%),linear-gradient(rgba(205,219,226,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(205,219,226,.04) 1px,transparent 1px),#090c0e !important;
+  background-size:auto,22px 22px,22px 22px,auto !important;
+}
+#about .stk-box:first-child .stk-k { border:0; border-right:1px solid rgba(255,90,54,.36); padding-bottom:0; min-height:28px; }
+#about .stk-box:first-child .stk-pills { margin-top:0; }
+#about .stk-k { color:#f4f6f6 !important; border-bottom-color:rgba(205,219,226,.18); }
+#about .stk-pills span { background:rgba(4,6,8,.74); border-color:rgba(205,219,226,.24); color:#e5e9ea; }
+#about .stk-pills span.hot { background:rgba(255,90,54,.86) !important; color:#080909 !important; border-color:#ff5a36 !important; }
+@media(max-width:720px){#about .stk-box:first-child{grid-column:auto;display:block}#about .stk-box:first-child .stk-k{border-right:0;border-bottom:1px solid rgba(255,90,54,.36);padding-bottom:11px}#about .stk-box:first-child .stk-pills{margin-top:12px}}
+
+/* Playful CAD motion accents for the Toolkit. */
+#about .stk-box { perspective:900px; transform-style:preserve-3d; }
+#about .stk-box::after {
+  content:""; position:absolute; right:20px; bottom:19px; width:28px; height:28px;
+  border:1px solid rgba(255,90,54,.82); border-radius:2px;
+  background:
+    linear-gradient(30deg,transparent 48%,rgba(255,90,54,.8) 49% 51%,transparent 52%),
+    linear-gradient(150deg,transparent 48%,rgba(208,226,232,.54) 49% 51%,transparent 52%),
+    linear-gradient(90deg,rgba(255,90,54,.2),rgba(255,90,54,.035));
+  box-shadow:inset 0 0 10px rgba(255,90,54,.22),0 0 12px rgba(255,90,54,.14);
+  transform:rotateX(58deg) rotateZ(45deg) translateZ(12px);
+  animation:toolkit-cube-float 5.5s ease-in-out infinite;
+  transition:filter .25s,box-shadow .25s,border-color .25s;
+}
+#about .stk-box:nth-child(3n+2)::after { animation-delay:-1.8s; transform:rotateX(48deg) rotateZ(35deg) translateZ(14px); }
+#about .stk-box:nth-child(3n)::after { animation-delay:-3.4s; transform:rotateX(62deg) rotateZ(55deg) translateZ(10px); }
+#about .stk-box:hover { transform:perspective(900px) rotateX(1.3deg) rotateY(-1.3deg) translateY(-3px); }
+#about .stk-box:hover::after { border-color:#ff9b79; filter:brightness(1.35); box-shadow:inset 0 0 14px rgba(255,90,54,.35),0 0 22px rgba(255,90,54,.36); }
+#about .stk-box:first-child::after { right:24px; bottom:calc(50% - 14px); }
+@keyframes toolkit-cube-float {
+  0%,100% { margin-bottom:0; }
+  50% { margin-bottom:7px; }
+}
+@media(prefers-reduced-motion:reduce){#about .stk-box::after{animation:none}}
+
+/* Reliable mouse and touch drag for hero cards. */
+.hero-rig .sheet, .hero-rig .h3d-card, .hero-rig .hero-contact-card {
+  touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none;
+}
+.hero-rig .is-dragging { cursor:grabbing !important; }
+
+/* Clean up Toolkit accents: replace floating kite shapes with precise corner marks. */
+#about .stk-box::after {
+  content:""; position:absolute; right:0; bottom:0; width:18px; height:18px;
+  border:0; border-right:1px solid rgba(255,90,54,.72); border-bottom:1px solid rgba(255,90,54,.72);
+  border-radius:0; background:none; box-shadow:none; transform:none; animation:none; filter:none; clip-path:none;
+}
+#about .stk-box:hover::after { border-color:#ff8b67; box-shadow:none; }
+
+/* Restore the original hero card container width. */
+.hero-rig { width:min(720px,50vw); }
+
+/* Anchor the hero constellation at its original left edge and add width only to the right. */
+.hero-rig {
+  left:calc(68% - min(720px,50vw)/2);
+  right:auto;
+  transform:translateY(-52%);
+  width:min(800px,56vw);
+}
+@media(max-width:1240px) and (min-width:761px) {
+  .hero-rig { left:calc(68% - min(720px,50vw)/2); width:min(760px,58vw); transform:translateY(-52%); }
+}
+@media(max-width:760px) {
+  .hero-rig { left:50%; right:auto; width:min(94vw,620px); transform:translate(-50%,-52%); }
+}
+
+/* Match the reference composition: stagger each blueprint card across the open stage. */
+.hero-rig { left:calc(50% + 55px); right:auto; transform:translate(-50%,-52%); width:min(720px,50vw); }
+@media(max-width:1240px) and (min-width:761px){.hero-rig{left:calc(50% + 150px);width:min(650px,54vw)}}
+@media(max-width:760px){.hero-rig{left:50%;width:min(94vw,620px);transform:translate(-50%,-52%)}}
+@media(min-width:1241px){
+  .h3d-exp { left:242px; right:auto; top:38px; }
+  .h3d-stk { left:629px; right:auto; top:75px; }
+  .sheet.a { left:190px; top:184px; }
+  .sheet.b { left:552px; top:244px; }
+  .h3d-sys { left:683px; right:auto; top:733px; }
+  .hero-contact-card { left:4px; right:auto; top:681px; bottom:auto; }
+}
+
+/* Slightly wider, more compact intro panel; lift the full hero assembly. */
+#top .panel { padding:16px 24px 12px; }
+#top .kicker { margin-bottom:16px; }
+#top .pron { margin-bottom:16px; }
+#top .facts { margin-top:10px; padding-top:10px; gap:6px 16px; }
+#top .hint { margin-top:12px; }
+#top .hero-ver-row { margin-top:8px; }
+@media(min-width:1181px){#top .panel{width:min(430px,38vw)}}
+@media(max-width:1180px){#top .panel{width:min(440px,calc(100vw - 104px))}}
+@media(min-width:1241px){.hero-rig{transform:translate(-50%,calc(-52% - 100px))}}
+
+/* Let the footer's own contact links breathe; hide the fixed section dock there. */
+.top{transition:opacity .22s ease,transform .22s ease,visibility .22s ease}
+body.footer-in-view .top{opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,18px)!important}

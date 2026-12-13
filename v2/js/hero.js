@@ -314,6 +314,11 @@
     const maxP = trackEl ? Math.max(1, trackEl.offsetHeight - innerHeight) : innerHeight;
     const p = clamp(scrollY / maxP, 0, 1);
     const past = scrollY > maxP + innerHeight;
+    const versions = document.querySelectorAll(".hero-version");
+    versions.forEach((version, i) => {
+      if (i > 0) version.remove();
+      else version.classList.toggle("is-leaving", p > 0.92 || past);
+    });
     if (past) return;
     cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
     const s = t * 0.001;
@@ -335,12 +340,14 @@
   const draggables = [...rig.querySelectorAll('.sheet, .h3d-card, .hero-contact-card')];
   let topZ = 30;
   draggables.forEach((el) => {
-    let dragging = false, sx = 0, sy = 0, origL = 0, origT = 0, moved = 0;
+    let dragging = false, sx = 0, sy = 0, origL = 0, origT = 0, moved = 0, dragParent = null;
     el.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault();
       dragging = true; moved = 0;
       sx = e.clientX; sy = e.clientY;
       origL = el.offsetLeft; origT = el.offsetTop;
+      dragParent = el.offsetParent || tilt;
       el.classList.add('is-dragging');
       el.style.zIndex = String(++topZ);
       el.setPointerCapture(e.pointerId);
@@ -349,10 +356,15 @@
       if (!dragging) return;
       const dx = e.clientX - sx, dy = e.clientY - sy;
       moved += Math.abs(dx) + Math.abs(dy);
+      const parentRect = dragParent.getBoundingClientRect();
+      const minL = -parentRect.left;
+      const minT = -parentRect.top;
+      const maxL = Math.max(minL, innerWidth - parentRect.left - el.offsetWidth);
+      const maxT = Math.max(minT, innerHeight - parentRect.top - el.offsetHeight);
       el.style.right = 'auto';
       el.style.bottom = 'auto';
-      el.style.left = (origL + dx) + 'px';
-      el.style.top = (origT + dy) + 'px';
+      el.style.left = clamp(origL + dx, minL, maxL) + 'px';
+      el.style.top = clamp(origT + dy, minT, maxT) + 'px';
     });
     const endDrag = () => {
       if (!dragging) return;

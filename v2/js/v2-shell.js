@@ -129,60 +129,6 @@
     }
   });
 
-  /* Smooth arrow-key & PageUp/PageDown scrolling (eliminates discrete key-repeat jerks) */
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let targetY = scrollY;
-    let currentY = scrollY;
-    let rafId = 0;
-
-    function maxScroll() {
-      return Math.max(0, document.documentElement.scrollHeight - innerHeight);
-    }
-
-    function stopSmooth() {
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-      targetY = currentY = scrollY;
-    }
-
-    function tick() {
-      const diff = targetY - currentY;
-      if (Math.abs(diff) < 0.5) {
-        window.scrollTo(0, targetY);
-        rafId = 0;
-        return;
-      }
-      currentY += diff * 0.16;
-      window.scrollTo(0, currentY);
-      rafId = requestAnimationFrame(tick);
-    }
-
-    ['wheel', 'touchstart', 'pointerdown'].forEach((ev) =>
-      addEventListener(ev, stopSmooth, { passive: true })
-    );
-
-    addEventListener('keydown', (e) => {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if (document.body.classList.contains('lock')) return;
-      const tag = e.target && e.target.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
-
-      let delta = 0;
-      if (e.key === 'ArrowDown') delta = 96;
-      else if (e.key === 'ArrowUp') delta = -96;
-      else if (e.key === 'PageDown') delta = Math.round(innerHeight * 0.78);
-      else if (e.key === 'PageUp') delta = -Math.round(innerHeight * 0.78);
-      else return;
-
-      e.preventDefault();
-      if (!rafId) currentY = targetY = scrollY;
-      targetY = Math.max(0, Math.min(maxScroll(), targetY + delta));
-      if (!rafId) rafId = requestAnimationFrame(tick);
-    });
-  }
-
   /* Cinematic scroll-linked 3D explode-out / implode-in for Experience, Education & Chapters */
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const timeline = document.getElementById('timeline');
@@ -253,18 +199,18 @@
         const isTimeline = el.closest('#experience .timeline') !== null;
         if (isTimeline) {
           const leaving = dist < 0;
-          const exOut = leaving ? smooth(clamp((absD - 0.22) / 0.5, 0, 1)) : 0;
-          const arriving = !leaving ? smooth(clamp((absD - 0.22) / 0.5, 0, 1)) : 0;
+          const exOut = leaving ? smooth(clamp((absD - 0.34) / 0.82, 0, 1)) : 0;
+          const arriving = !leaving ? smooth(clamp((absD - 0.34) / 0.82, 0, 1)) : 0;
           const mode = i % 3;
           let tx = 0, ty = 0, tz = 0, ry = 0, rx = 0;
           // Cards stay grounded on arrival and ONLY explode off-screen as you leave them
           if (exOut > 0) {
-            if (mode === 0) { tx = -exOut * Math.max(innerWidth * 0.65, 560); ry = -exOut * 28; tz = -exOut * 240; }
-            else if (mode === 1) { tx = exOut * Math.max(innerWidth * 0.65, 560); ry = exOut * 28; tz = -exOut * 240; }
-            else { ty = -exOut * 120; rx = exOut * 22; tz = -exOut * 420; }
+            if (mode === 0) { tx = -exOut * Math.max(innerWidth * 0.28, 220); ry = -exOut * 14; tz = -exOut * 100; }
+            else if (mode === 1) { tx = exOut * Math.max(innerWidth * 0.28, 220); ry = exOut * 14; tz = -exOut * 100; }
+            else { ty = -exOut * 56; rx = exOut * 11; tz = -exOut * 170; }
           }
-          const sc = (absD < 0.26 ? 1.025 : 1) - exOut * 0.16;
-          const op = leaving ? Math.max(0, 1 - exOut * 1.12) : Math.max(0.18, 1 - arriving * 0.65);
+          const sc = (absD < 0.26 ? 1.025 : 1) - exOut * 0.07;
+          const op = leaving ? Math.max(0.32, 1 - exOut * 0.62) : Math.max(0.4, 1 - arriving * 0.48);
           el.style.transform =
             'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,' + tz.toFixed(1) + 'px) rotateY(' + ry.toFixed(2) + 'deg) rotateX(' + rx.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
           el.style.opacity = op.toFixed(3);
@@ -277,21 +223,21 @@
           if (cad) {
             const side = i % 2 === 0 ? 1 : -1;
             const cIn = arriving;
-            const cx = side * cIn * 240;
-            const cy = (mode === 2 ? 120 : -80) * cIn;
-            const cr = side * cIn * 36;
-            const cs = 1 - cIn * 0.38;
+            const cx = side * cIn * 100;
+            const cy = (mode === 2 ? 52 : -40) * cIn;
+            const cr = side * cIn * 16;
+            const cs = 1 - cIn * 0.2;
             cad.style.transform =
               'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,28px) rotate(' + cr.toFixed(1) + 'deg) scale(' + cs.toFixed(3) + ')';
           }
         } else {
           // Multi-column grid cards: vertical + Z-depth only so neighbors never overlap horizontally
           const ex = smooth(clamp((absD - 0.34) / 0.65, 0, 1));
-          const ty = (dist > 0 ? 1 : -1) * ex * 28;
-          const tz = -ex * 90;
-          const rx = (dist > 0 ? -1 : 1) * ex * 7;
-          const sc = 1 - ex * 0.06;
-          const op = Math.max(0.25, 1 - ex * 0.72);
+          const ty = (dist > 0 ? 1 : -1) * ex * 16;
+          const tz = -ex * 45;
+          const rx = (dist > 0 ? -1 : 1) * ex * 3;
+          const sc = 1 - ex * 0.035;
+          const op = Math.max(0.5, 1 - ex * 0.42);
           el.style.transform =
             'translate3d(0,' + ty.toFixed(1) + 'px,' + tz.toFixed(1) + 'px) rotateX(' + rx.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
           el.style.opacity = op.toFixed(3);
@@ -304,10 +250,10 @@
       kpiCards.forEach((el, i) => {
         const r = el.getBoundingClientRect();
         const d = (r.top + r.height * 0.5 - mid) / (vh * 0.62);
-        const ex = smooth(clamp((Math.abs(d) - 0.38) / 0.72, 0, 1));
-        const spread = (i - 1.5) * ex * 38;
-        el.style.transform = 'translate3d(' + spread.toFixed(1) + 'px,' + (ex * 24).toFixed(1) + 'px,0) scale(' + (1 - ex * 0.1).toFixed(3) + ')';
-        el.style.opacity = (1 - ex * 0.6).toFixed(3);
+        const ex = smooth(clamp((Math.abs(d) - 0.42) / 0.82, 0, 1));
+        const spread = (i - 1.5) * ex * 20;
+        el.style.transform = 'translate3d(' + spread.toFixed(1) + 'px,' + (ex * 12).toFixed(1) + 'px,0) scale(' + (1 - ex * 0.05).toFixed(3) + ')';
+        el.style.opacity = (1 - ex * 0.35).toFixed(3);
       });
     }
 
