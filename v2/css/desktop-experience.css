@@ -22,7 +22,8 @@
 .gate-kicker span:first-child { color:#ff8b67; }
 .gate-rule { height:1px; margin:22px 0 28px; background:rgba(244,244,240,.16); overflow:hidden; }
 .gate-rule i { display:block; width:38%; height:1px; background:#ff5a36; box-shadow:0 0 12px #ff5a36; }
-.gate-overline { margin:0 0 10px; color:#ff8b67; }
+.gate-overline { display:flex; align-items:center; gap:9px; margin:0 0 10px; color:#ff8b67; }
+.gate-alert-icon { display:grid; place-items:center; width:24px; height:24px; border:1px solid rgba(255,90,54,.75); color:#ff5a36; font:700 15px/1 system-ui,sans-serif; box-shadow:0 0 18px rgba(255,90,54,.14); }
 .gate-frame h2 { margin:0; font:400 clamp(48px,6.6vw,76px)/.96 'Instrument Serif',Georgia,serif; letter-spacing:-.045em; text-wrap:balance; }
 .gate-frame h2 em { color:#ff5a36; font-weight:400; }
 .gate-frame > p:not(.gate-kicker):not(.gate-overline):not(.gate-note) { max-width:54ch; margin:18px 0 0; color:#c3c7c1; font-size:15px; line-height:1.68; }

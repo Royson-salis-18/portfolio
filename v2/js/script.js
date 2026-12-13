@@ -265,7 +265,12 @@ wrap('solo',r=>{const nb=[...rect(.95,.05,-1,.8,.6),...rect(1.75,.05,-1,.8,.6),.
     ...sg([.03,.79,0],[.22,.58,-.02]),...sg([.22,.58,-.02],[.3,.42,.1]),
     ...sg([-.1,1.16,0],[-.32,1.34,.02]),...sg([-.32,1.34,.02],[-.28,1.62,.03]),
     ...sg([.1,1.16,0],[.28,1.38,0]),...sg([.28,1.38,0],[.34,1.58,.02])];
-  const climber=climberLocal.map((v,i)=>v+(i%3===0?climbX:i%3===1?climbY:sz));
+  // Transform each six-coordinate wire segment independently. Flattening each
+  // segment through Array#toString produced NaN vertices in Three.js and the plate.
+  const climber=climberLocal.map(seg=>[
+    seg[0]+climbX,seg[1]+climbY,seg[2]+sz,
+    seg[3]+climbX,seg[4]+climbY,seg[5]+sz
+  ]);
   r.parts.push(P('Ascending rank staircase',1,stair),P('Hunter climbing the rank stairs',1,climber));
   r.flows.push({pts:[[-3.2,.65,.5],[-2.75,.82,.5],[-2.52,.58,.5],[-2.28,1.08,.5],[-2.04,.98,.5],[-1.8,1.38,.5]],sp:.34,n:3,hot:1},
     {pts:[[-1.43,.3,sz],[-1.1,.48,sz],[-.8,.62,sz],[-.5,.78,sz],[-.2,.94,sz]],sp:.23,n:2,hot:1});
@@ -313,6 +318,7 @@ return adapted;
 const hexRgb=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
 const view=(cv,M0,o={})=>{const GL=o.glow??1,g=cv.getContext('2d'),acc=hexRgb(o.acc||'#ff5a36'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches,R=M0.r||3,ctr=M0.ctr||[0,0,0],parts=M0.parts;
 let W=1,H=1,dpr=1,yaw=M0.cam.yaw,pit=M0.cam.pit,ex=o.explode||0,exT=ex,hoverEx=0,hl=-1,drag=false,moved=0,lx=0,ly=0,run=false,raf=0,last=0,t=0,cx=0,cy=0,U=1,tags=[],fitX=0,fitY=0,fitU=1,fitClock=0;
+const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
 const fitModel=()=>{let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;const c=Math.cos(yaw),s=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit),perspective=R*3.4;for(const part of parts)for(const seg of part.s||[]){for(let j=0;j<6;j+=3){const x=seg[j]+(part.e?.[0]||0)*ex-ctr[0],y=seg[j+1]+(part.e?.[1]||0)*ex-ctr[1],z=seg[j+2]+(part.e?.[2]||0)*ex-ctr[2],x1=x*c+z*s,z1=-x*s+z*c,y2=y*cp-z1*sp,z2=y*sp+z1*cp,k=perspective/(perspective-z2),px=x1*k,py=-y2*k;if(Number.isFinite(px)&&Number.isFinite(py)){minX=Math.min(minX,px);maxX=Math.max(maxX,px);minY=Math.min(minY,py);maxY=Math.max(maxY,py)}}}if(!Number.isFinite(minX))return;const spanX=Math.max(.1,maxX-minX),spanY=Math.max(.1,maxY-minY);fitU=Math.min(W*.78/spanX,H*.58/spanY);fitU=Math.max(1,Math.min(fitU,Math.min(W,H)*.3));fitX=-(minX+maxX)*.5*fitU;fitY=-(minY+maxY)*.5*fitU};
 const size=()=>{dpr=Math.min(o.dpr||2,devicePixelRatio||1);const b=cv.getBoundingClientRect();W=b.width||300;H=b.height||200;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);g.setTransform(dpr,0,0,dpr,0,0);fitModel()};
 const prj=(x,y,z)=>{x-=ctr[0];y-=ctr[1];z-=ctr[2];const c=Math.cos(yaw),s=Math.sin(yaw),x1=x*c+z*s,z1=-x*s+z*c,cp=Math.cos(pit),sp=Math.sin(pit),y2=y*cp-z1*sp,z2=y*sp+z1*cp,k=R*3.4/(R*3.4-z2);return[cx+x1*U*k,cy-y2*U*k,z2]};

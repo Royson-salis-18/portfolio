@@ -244,7 +244,7 @@ nav a:hover{color:var(--acc)}
 .minfo{position:absolute;left:22px;bottom:18px;z-index:2;color:var(--dim);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
 .hb{background:rgba(7,8,8,.85);border:1px solid var(--line);color:var(--ink);padding:8px 12px;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 .hb:hover{border-color:var(--acc);color:var(--acc)}
-#md{position:fixed;inset:0;z-index:70;background:rgba(7,8,8,.96);overflow:auto}
+#md{position:fixed;inset:0;z-index:70;background:#070808;overflow:auto}
 #md[hidden]{display:none!important}
 .mp{max-width:1540px;margin:0 auto;padding:54px clamp(22px,4vw,72px) 56px;position:relative}
 .mp .mx{position:absolute;top:24px;right:22px}

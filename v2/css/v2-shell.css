@@ -2309,7 +2309,7 @@ body.light .sheet::before {
 .film{padding:10px 12px;border-color:rgba(255,90,54,.56);background:rgba(7,8,8,.94);backdrop-filter:blur(14px)}
 .fbtn#fMode{min-height:44px;padding:11px 17px;background:#ff5a36;color:#080909;border:1px solid #ff5a36;font-size:12px;font-weight:700;letter-spacing:.12em;box-shadow:0 6px 22px rgba(255,90,54,.2)}
 .fbtn#fMode:hover,.fbtn#fMode[aria-pressed="true"]{background:#ff8b67;border-color:#ff8b67;color:#080909}
-#md{background:rgba(5,6,6,.985)}
+#md{z-index:10030!important;background:#050606!important}
 #mp{min-height:90vh}
 @media(max-width:860px){#mp{min-height:0}}
 
