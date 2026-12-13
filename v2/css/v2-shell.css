@@ -2697,6 +2697,8 @@ body.light .sheet::before {
     top:auto !important; bottom:auto !important; width:100% !important; min-width:0;
     height:auto; margin:0; transform:none !important; translate:none !important; scale:none !important;
     opacity:1 !important; animation:none !important; pointer-events:auto;
+    touch-action:pan-y pinch-zoom !important; cursor:auto;
+    user-select:auto; -webkit-user-select:auto;
   }
   .hero-rig .sheet { grid-column:span 1; }
   .hero-rig .sh-view, .hero-rig .sh-view.short { height:clamp(145px,24vw,220px); }
