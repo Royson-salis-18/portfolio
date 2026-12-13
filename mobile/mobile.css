@@ -39,6 +39,8 @@ a{color:inherit}
 .m-footer a{color:var(--m-ink);font:400 10px 'JetBrains Mono',monospace;text-decoration:none}
 .m-links{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:18px}
 .m-links a{color:var(--m-muted);font-size:13px;text-decoration:none}
+.m-links a.m-instagram{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.m-links a.m-instagram small{color:var(--m-muted);font-size:10px;line-height:1.4;opacity:.78}
 .m-availability{margin-top:20px;padding:14px 0;border-top:1px solid var(--m-line);border-bottom:1px solid var(--m-line);color:#c5c6c1;font-size:13px}
 .m-availability b{color:var(--m-orange);font-weight:500}
 @media(max-width:420px){.m-wrap{padding-left:16px;padding-right:16px}.m-nav{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;gap:7px}.m-nav-links{gap:9px}.m-nav-links a,.m-version{font-size:8px}.m-grid{grid-template-columns:1fr}.m-row{grid-template-columns:88px minmax(0,1fr)}.m-timeline li{grid-template-columns:68px minmax(0,1fr);gap:9px}}

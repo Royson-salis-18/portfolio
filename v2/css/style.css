@@ -86,6 +86,8 @@ nav a:hover{color:var(--acc)}
 .links{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:14px 26px}
 .links a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px}
 .links a:hover{color:var(--acc);border-color:var(--acc)}
+.links .instagram-link{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.links .instagram-link small{color:var(--dim);font-size:10px;line-height:1.4;letter-spacing:.01em}
 
 /* Rail: one tick per scene */
 .rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;gap:12px;align-items:center}
