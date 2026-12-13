@@ -248,7 +248,27 @@ wrap('saas',r=>{const meter=[...dial(2.05,1.65,.92,.34,12,'z'),...needle(2.05,1.
 wrap('resume',r=>{const en=[],ch=[];for(let i=0;i<3;i++)en.push(...box(-2.4+i*.35,2.7,1,.3,.2,.02),...poly([[-2.55+i*.35,2.8,1.01],[-2.4+i*.35,2.7,1.01],[-2.25+i*.35,2.8,1.01]]));for(let i=0;i<8;i++){const a=i/8*T;ch.push(...rectV(-.9+Math.cos(a)*1.5,2.9+Math.sin(a)*.1,Math.sin(a)*1.5,.4,.14))}r.parts.push(P('Inbox envelopes',0,en,[-2.2,3,1]),P('Skill-tag chips',0,ch,[-.9,3.1,1.5]))});
 wrap('fund',r=>{const po=[...box(-1.1,1.6,-1.3,1.4,1,.05),...cyl(-1.7,.6,-1.3,.03,1.2,6),...cyl(-.5,.6,-1.3,.03,1.2,6),...rectV(-1.1,1.6,-1.27,1.3,.9),...rectV(-1.3,1.6,-1.26,.5,.5),...textV(-.8,1.7,-1.26,.4,4,.1,3)],bl=[...cone(3,1.1,1.2,.22,.06,.4,14,3),...sphere(3,.85,1.2,.06,3,5),...torus(3,1.35,1.2,.05,.015,10,4)];r.parts.push(P('Event poster board',0,po,[-1.1,2.2,-1.3]),P('Approval notification bell',0,bl,[3,1.5,1.2]))});
 wrap('doc',r=>{const tk=[];for(let i=0;i<14;i++)tk.push(...box(-.7+i*.11,.82,.55,.08+rnd(i)*.04,.06,.1));const pw=[...pipe([[3.15,.2,.5],[3.8,.05,1.2],[4,.05,2]],.03,8,.15),...box(4.1,.5,2.1,.3,.5,.06),...circ(4.1,.55,2.14,.04,6,'z'),...circ(4.1,.45,2.14,.04,6,'z')];r.parts.push(P('Token stream',0,tk,[-.2,1.1,.55]),P('Power cable and socket',0,pw,[4.1,.9,2.1]))});
-wrap('solo',r=>{const nb=[...rect(.95,.05,-1,.8,.6),...rect(1.75,.05,-1,.8,.6),...text(.95,.06,-1,.6,7,.07,2),...text(1.75,.06,-1,.6,7,.07,5),...cyl(1.2,.12,-.6,.02,.6,8,{ax:'x'})],wt=[...torus(-2.2,.4,1,.25,.03,16,5),...box(-2.2,.4,1.25,.25,.06,.2),...rect(-2.2,.44,1.25,.2,.15),...text(-2.2,.45,1.25,.14,2,.06,3)];r.parts.push(P('Reflection journal',0,nb,[1.3,.4,-1]),P('Smartwatch tracker',0,wt,[-2.2,.8,1]))});
+wrap('solo',r=>{const nb=[...rect(.95,.05,-1,.8,.6),...rect(1.75,.05,-1,.8,.6),...text(.95,.06,-1,.6,7,.07,2),...text(1.75,.06,-1,.6,7,.07,5),...cyl(1.2,.12,-.6,.02,.6,8,{ax:'x'})],wt=[...torus(-2.2,.4,1,.25,.03,16,5),...box(-2.2,.4,1.25,.25,.06,.2),...rect(-2.2,.44,1.25,.2,.15),...text(-2.2,.45,1.25,.14,2,.06,3)];r.parts.push(P('Reflection journal',0,nb,[1.3,.4,-1]),P('Smartwatch tracker',0,wt,[-2.2,.8,1]));
+  // A small wireframe hunter climbs a six-step rank ladder in front of the app blueprint.
+  const stair=[],sx=-1.55,sz=1.22,stepW=.31,stepH=.15;
+  for(let i=0;i<7;i++){
+    const x=sx+i*stepW,h=(i+1)*stepH;
+    stair.push(...box(x+stepW/2,h/2,sz,stepW,h,.72),...sg([x,h,sz-.38],[x+stepW,h,sz-.38]));
+    stair.push(...circ(x+stepW/2,h+.035,sz-.22,.025,8));
+  }
+  stair.push(...pipe([[sx-.06,.05,sz-.37],[sx+7*stepW,.05+7*stepH,sz-.37]],.012,5,.12),...sg([sx-.06,.05,sz+.38],[sx+7*stepW,.05+7*stepH,sz+.38]));
+  const climber=[...sphere(0,1.42,0,.115,4,7),...box(0,1.0,0,.25,.42,.13),
+    ...sg([0,1.25,0],[-.12,1.02,0]),...sg([-.12,1.02,0],[-.24,.84,.02]),
+    ...sg([0,1.25,0],[.16,1.08,0]),...sg([.16,1.08,0],[.24,.91,.04]),
+    ...sg([-.03,.79,0],[-.2,.47,.03]),...sg([-.2,.47,.03],[.02,.28,.12]),
+    ...sg([.03,.79,0],[.22,.58,-.02]),...sg([.22,.58,-.02],[.3,.42,.1]),
+    ...sg([-.1,1.16,0],[-.32,1.34,.02]),...sg([-.32,1.34,.02],[-.28,1.62,.03]),
+    ...sg([.1,1.16,0],[.28,1.38,0]),...sg([.28,1.38,0],[.34,1.58,.02])];
+  r.parts.push(P('Ascending rank staircase',1,stair,[0,0,0]),P('Hunter climbing the rank stairs',1,climber,[-1.43,.17,sz]));
+  r.flows.push({pts:[[-3.2,.65,.5],[-2.75,.82,.5],[-2.52,.58,.5],[-2.28,1.08,.5],[-2.04,.98,.5],[-1.8,1.38,.5]],sp:.34,n:3,hot:1},
+    {pts:[[-1.43,.3,sz],[-1.1,.48,sz],[-.8,.62,sz],[-.5,.78,sz],[-.2,.94,sz]],sp:.23,n:2,hot:1});
+  r.rings.push({c:[-.2,1.22,sz],r0:.08,r1:.42,per:2.1,ax:'z'});
+});
 wrap('map',r=>{const rt=[...box(2.4,.12,2.6,.8,.14,.5),...cyl(2.1,.35,2.6,.02,.4,6),...cyl(2.4,.35,2.6,.02,.4,6),...cyl(2.7,.35,2.6,.02,.4,6)];for(let i=0;i<5;i++)rt.push(...circ(2.15+i*.15,.2,2.86,.015,6));const up=[...box(3,.2,2.6,.9,.4,.6),...rect(3,.41,2.6,.8,.5),...box(3,.2,2.91,.3,.1,.02),...text(3,.42,2.6,.5,2,.1,3)];r.parts.push(P('Firewall router with antennas',0,rt,[2.4,.8,2.6]),P('UPS power backup',0,up,[3,.6,2.6]))});
 wrap('aris',r=>{const gp=[...cyl(2.2,.15,-.8,.2,.1,18),...circ(2.2,.2,-.8,.14,14),...sphere(2.2,.2,-.8,.14,2,6)],lr=[...pipe([[1.58,2.3,-.25],[1.58,3.1,-.25]],.01,6,.15),...circ(1.58,3.1,-.25,.04,8)],fu=[];for(let i=0;i<4;i++)fu.push(...box(-.95+i*.14,.19,.65,.08,.06,.06),...cyl(-.95+i*.14,.2,.7,.02,.06,6));r.parts.push(P('GPS puck antenna',0,gp,[2.2,.5,-.8]),P('Lightning rod',0,lr,[1.58,3.2,-.25]),P('Fuse and relay row',0,fu,[-.8,.35,.67]))});
 wrap('armor',r=>{const dp=[...box(2.8,.3,-2.6,.8,.5,.6),...rectV(2.8,.3,-2.29,.5,.3),sg([2.8,.2,-2.28],[2.8,.4,-2.28]),sg([2.7,.3,-2.28],[2.9,.3,-2.28]),...cyl(2.8,.65,-2.6,.12,.2,10),...sphere(2.8,.8,-2.6,.12,3,6)],ct=[...rectV(2.2,2.4,-2.6,1.4,1.1)];for(let i=0;i<3;i++)ct.push(...rectV(2.2,2.7-i*.3,-2.59,1.25,.24),...circ(1.7,2.7-i*.3,-2.58,.07,8,'z'),...textV(2.3,2.7-i*.3,-2.58,.7,2,.07,i+3));r.parts.push(P('Emergency dispatch beacon',1,dp,[2.8,1,-2.6]),P('SOS contact list',0,ct,[2.2,3.1,-2.6]))});
@@ -456,9 +476,9 @@ const nx=W-80,ny=150;x.beginPath();x.arc(nx,ny,26,0,7);x.moveTo(nx,ny-34);x.line
 const lat=iy(V.my),kmpx=111.32*Math.cos(lat*Math.PI/180)/k,tg=kmpx*140,nice=[.05,.1,.2,.5,1,2,5,10,20,50,100,200,500,1000].reduce((a,b)=>b<=tg?b:a,.05),bl=nice/kmpx,bx=W-bl-34,by=H-60;
 x.fillStyle='#fff';x.fillRect(bx,by,bl/2,4);x.strokeRect(bx+.5,by+.5,bl,4);x.font='10px "JetBrains Mono",monospace';x.fillText('0',bx-3,by-6);x.fillText(nice+' km',bx+bl-14,by-6);
 x.fillStyle='rgba(255,255,255,.6)';{const tl=(ST&&k>3000?'© OPENSTREETMAP CONTRIBUTORS · ODbL':'SHEET M-01 · NATURAL EARTH 1:10M')+' · MERCATOR · 1 PX = '+(kmpx*1000).toFixed(kmpx*1000<10?1:0)+' M';x.fillText(tl,W-34-x.measureText(tl).width,H-24)}};
-const loop=ms=>{if(!run)return;requestAnimationFrame(loop);if(anim){const t=clamp((ms-anim.t0)/anim.d),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,e2=1-Math.pow(1-t,2.4);V.k=anim.k0*Math.pow(anim.k1/anim.k0,e);V.lon=anim.a+(anim.b-anim.a)*e2;V.my=anim.c+(anim.d2-anim.c)*e2;if(t>=1)anim=null}draw(ms)};
-const fly=(lon,la,k,d)=>{anim={t0:performance.now(),d,k0:V.k,k1:k,a:V.lon,b:lon,c:V.my,d2:my(la)}};
-const home=()=>fly(HOME[0],HOME[1],W<580?30000:44000,1800),india=()=>fly(78.5,15.5,Math.min(W/27,H/22),2200);
+const loop=ms=>{if(!run)return;requestAnimationFrame(loop);if(anim){const t=clamp((ms-anim.t0)/anim.d),e=t*t*(3-2*t),s=Math.sin(Math.PI*t),move=e*e*(3-2*e);V.k=anim.k0*Math.pow(anim.k1/anim.k0,e)/Math.pow(2,(anim.arc||0)*s);V.lon=anim.a+(anim.b-anim.a)*move+(anim.arcX||0)*s;V.my=anim.c+(anim.d2-anim.c)*move+(anim.arcY||0)*s;if(t>=1)anim=null}draw(ms)};
+const fly=(lon,la,k,d,arc=0,arcX=0,arcY=0)=>{anim={t0:performance.now(),d,k0:V.k,k1:k,a:V.lon,b:lon,c:V.my,d2:my(la),arc,arcX,arcY}};
+const home=()=>fly(HOME[0],HOME[1],W<580?30000:44000,5600,1.05,-.42,.13),india=()=>fly(78.5,15.5,Math.min(W/27,H/22),2200);
 const zoomAt=(px,py,f)=>{anim=null;const lo=V.lon+(px-W/2)/V.k,m=V.my-(py-H/2)/V.k,k2=clamp(V.k*f,kmin(),KMAX);V.lon=lo-(px-W/2)/k2;V.my=m+(py-H/2)/k2;V.k=k2};
 const ptr=new Map();let pd=0;
 c.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,[e.clientX,e.clientY]);c.setPointerCapture(e.pointerId);anim=null;c.style.cursor='grabbing';if(ptr.size==2){const[a,b]=[...ptr.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
@@ -1059,16 +1079,20 @@ window.openMap=(cx,cy)=>{mp.style.setProperty('--cx',cx+'px');mp.style.setProper
       const activeIdx = (hoverA === A && hoverPt && hoverPt.key === A.key) ? hoverPt.idx : (A.chipHover ? A.chipIdx : A.selectedIdx);
       const hasActive = activeIdx >= 0;
       A.parts.forEach(pt=>{
+        const climbingFigure = A.key === 'solo' && pt.line.userData.name === 'Hunter climbing the rank stairs';
+        const climbCycle = (time % 14);
+        const climb = climbingFigure ? (climbCycle < 9 ? smooth(climbCycle / 9) : 1) : 0;
+        const resetFade = climbingFigure && climbCycle > 11 ? 1 - smooth((climbCycle - 11) / 3) : 1;
         pt.line.position.set(
-          pt.basePos.x + pt.e.x * exScale,
-          pt.basePos.y + pt.e.y * exScale,
+          pt.basePos.x + pt.e.x * exScale + (climbingFigure ? climb * 1.45 : 0),
+          pt.basePos.y + pt.e.y * exScale + (climbingFigure ? climb * 1.02 + Math.sin(time * 7) * 0.035 : 0),
           pt.basePos.z + pt.e.z * exScale
         );
         pt.line.rotation.set(0, 0, 0);
         const isOn = hasActive && pt.idx === activeIdx;
         const flick = pt.accent ? 0.85 + 0.15*Math.sin(time*6 + pt.e.x*9) : 1;
         const baseOp = isOn ? 1 : (hasActive ? 0.28 : (pt.accent ? 0.96 : 0.56) * flick);
-        pt.mat.opacity = baseOp * visFade;
+        pt.mat.opacity = baseOp * visFade * resetFade;
         pt.mat.color.setHex(isOn ? 0xff8b67 : (pt.accent ? ACC : (themeL ? 0xffffff : 0xf4f4f0)));
       });
 
@@ -1243,7 +1267,7 @@ window.openMap=(cx,cy)=>{mp.style.setProperty('--cx',cx+'px');mp.style.setProper
   let v = 0;
   const tick = setInterval(()=>{
     v = Math.min(100, v + 6 + Math.random()*6);
-    if(count) count.textContent = String(Math.round(v)).padStart(3,'0');
+    // The loader is a cheeky scroll warning now; keep progress internal.
     if(v >= 100){
       clearInterval(tick);
       setTimeout(()=>{ if(loader) loader.classList.add('gone'); document.body.classList.add('ready'); }, 250);

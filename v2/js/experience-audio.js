@@ -1,0 +1,193 @@
+/* Desktop-only, opt-in original synth score and scroll experience introduction. */
+(() => {
+  const gate = document.getElementById('experience-gate');
+  const toggle = document.getElementById('soundtrack-toggle');
+  if (!gate || !toggle) return;
+
+  const desktop = matchMedia('(min-width: 821px)');
+  let context = null;
+  let master = null;
+  let scheduler = 0;
+  let nextStepAt = 0;
+  let step = 0;
+  let playing = false;
+  const bpm = 122;
+  const stepSeconds = 60 / bpm / 4;
+
+  const makeContext = () => {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return false;
+    context ||= new Audio();
+    if (!master) {
+      master = context.createGain();
+      master.gain.value = 0;
+      master.connect(context.destination);
+      master.gain.setTargetAtTime(0.36, context.currentTime, 0.45);
+    }
+    return true;
+  };
+  const tone = (frequency, start, duration, type, volume, filterHz = 12000) => {
+    const osc = context.createOscillator();
+    const amp = context.createGain();
+    const filter = context.createBiquadFilter();
+    osc.type = type;
+    osc.frequency.setValueAtTime(frequency, start);
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(filterHz, start);
+    amp.gain.setValueAtTime(0.0001, start);
+    amp.gain.exponentialRampToValueAtTime(Math.max(0.0002, volume), start + 0.012);
+    amp.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+    osc.connect(filter).connect(amp).connect(master);
+    osc.start(start);
+    osc.stop(start + duration + 0.03);
+  };
+  const kick = (at) => {
+    const osc = context.createOscillator();
+    const amp = context.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(118, at);
+    osc.frequency.exponentialRampToValueAtTime(42, at + 0.16);
+    amp.gain.setValueAtTime(0.0001, at);
+    amp.gain.exponentialRampToValueAtTime(0.5, at + 0.008);
+    amp.gain.exponentialRampToValueAtTime(0.0001, at + 0.22);
+    osc.connect(amp).connect(master);
+    osc.start(at);
+    osc.stop(at + 0.24);
+  };
+  const hat = (at, open = false) => {
+    const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * 0.06), context.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    const source = context.createBufferSource();
+    const filter = context.createBiquadFilter();
+    const amp = context.createGain();
+    source.buffer = buffer;
+    filter.type = 'highpass';
+    filter.frequency.value = open ? 6500 : 8200;
+    amp.gain.setValueAtTime(open ? 0.055 : 0.025, at);
+    amp.gain.exponentialRampToValueAtTime(0.0001, at + (open ? 0.16 : 0.045));
+    source.connect(filter).connect(amp).connect(master);
+    source.start(at);
+  };
+  const scheduleStep = (n, at) => {
+    const bar = Math.floor(n / 16) % 4;
+    const beat = n % 16;
+    if (beat % 4 === 0) kick(at);
+    if (beat % 2 === 0) hat(at, beat === 14);
+    if (beat === 4 || beat === 12) tone(178, at, 0.11, 'triangle', 0.055, 900);
+
+    // A restrained, four-bar minor-key sequence: rounded bass and a soft, bright arp.
+    const roots = [55, 49, 65.41, 58.27];
+    const root = roots[bar];
+    const bassPattern = [0, null, 0, null, 7, null, 0, null, 3, null, 7, null, 10, null, 7, null];
+    if (bassPattern[beat] !== null) tone(root * Math.pow(2, bassPattern[beat] / 12), at, 0.22, 'sawtooth', 0.075, 360);
+    const arp = [0, 3, 7, 10, 12, 10, 7, 3];
+    if (beat % 2 === 1) tone(root * 4 * Math.pow(2, arp[(beat >> 1) % arp.length] / 12), at, 0.14, 'triangle', 0.022, 5200);
+    if (beat === 0) {
+      const chord = [root * 2, root * 2 * Math.pow(2, 3 / 12), root * 2 * Math.pow(2, 7 / 12)];
+      chord.forEach((hz) => tone(hz, at, 1.55, 'sine', 0.018, 1500));
+    }
+  };
+  const pump = () => {
+    while (nextStepAt < context.currentTime + 0.12) {
+      scheduleStep(step++, nextStepAt);
+      nextStepAt += stepSeconds;
+    }
+  };
+  const updateButton = () => {
+    toggle.setAttribute('aria-pressed', String(playing));
+    toggle.setAttribute('aria-label', playing ? 'Pause the original EDM soundtrack' : 'Play the original EDM soundtrack');
+    const label = toggle.querySelector('.music-label');
+    if (label) label.textContent = playing ? 'SOUND ON' : 'SOUND OFF';
+    toggle.classList.toggle('is-playing', playing);
+  };
+  const startMusic = async () => {
+    if (!desktop.matches || !makeContext()) return false;
+    await context.resume();
+    master.gain.cancelScheduledValues(context.currentTime);
+    master.gain.setTargetAtTime(0.36, context.currentTime, 0.22);
+    nextStepAt = context.currentTime + 0.05;
+    step = 0;
+    playing = true;
+    scheduler = window.setInterval(pump, 25);
+    updateButton();
+    return true;
+  };
+  const stopMusic = () => {
+    if (!playing) return;
+    playing = false;
+    window.clearInterval(scheduler);
+    if (master && context) master.gain.setTargetAtTime(0.0001, context.currentTime, 0.12);
+    updateButton();
+  };
+  toggle.addEventListener('click', () => playing ? stopMusic() : startMusic());
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && playing) stopMusic();
+  });
+
+  const closeGate = (target) => {
+    gate.hidden = true;
+    sessionStorage.setItem('rs-desktop-intro-seen', '1');
+    document.body.classList.remove('intro-open');
+    if (target) {
+      document.querySelector(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      document.getElementById('top')?.setAttribute('tabindex', '-1');
+      document.getElementById('top')?.focus({ preventScroll: true });
+    }
+  };
+  gate.querySelector('[data-gate-start]')?.addEventListener('click', () => closeGate());
+  gate.querySelector('[data-gate-projects]')?.addEventListener('click', () => closeGate('#rca'));
+  gate.querySelector('[data-gate-sound]')?.addEventListener('click', async () => {
+    await startMusic();
+    closeGate();
+  });
+  gate.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeGate();
+  });
+  const showGate = () => {
+    if (!desktop.matches || sessionStorage.getItem('rs-desktop-intro-seen')) return;
+    gate.hidden = false;
+    document.body.classList.add('intro-open');
+    requestAnimationFrame(() => gate.querySelector('[data-gate-start]')?.focus({ preventScroll: true }));
+  };
+  if (document.body.classList.contains('ready')) showGate();
+  else document.addEventListener('portfolio:ready', showGate, { once: true });
+  const readyWatch = new MutationObserver(() => {
+    if (document.body.classList.contains('ready')) {
+      readyWatch.disconnect();
+      showGate();
+    }
+  });
+  if (!document.body.classList.contains('ready')) readyWatch.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+  const menu = document.querySelector('.nav-rail-toggle');
+  const nav = document.querySelector('.top');
+  menu?.addEventListener('click', () => {
+    const expanded = nav.classList.toggle('is-expanded');
+    document.body.classList.toggle('nav-menu-open', expanded);
+    menu.setAttribute('aria-expanded', String(expanded));
+    menu.setAttribute('aria-label', expanded ? 'Collapse section menu' : 'Expand section menu');
+  });
+  nav?.querySelectorAll('.nav-links a').forEach((link) => link.addEventListener('click', () => {
+    nav.classList.remove('is-expanded');
+    document.body.classList.remove('nav-menu-open');
+    menu?.setAttribute('aria-expanded', 'false');
+    menu?.setAttribute('aria-label', 'Expand section menu');
+  }));
+  document.addEventListener('pointerdown', (event) => {
+    if (!nav?.classList.contains('is-expanded') || event.target.closest('.top')) return;
+    nav.classList.remove('is-expanded');
+    document.body.classList.remove('nav-menu-open');
+    menu?.setAttribute('aria-expanded', 'false');
+    menu?.setAttribute('aria-label', 'Expand section menu');
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !nav?.classList.contains('is-expanded')) return;
+    nav.classList.remove('is-expanded');
+    document.body.classList.remove('nav-menu-open');
+    menu?.setAttribute('aria-expanded', 'false');
+    menu?.setAttribute('aria-label', 'Expand section menu');
+    menu?.focus();
+  });
+})();

@@ -356,16 +356,25 @@
   const draggables = [...rig.querySelectorAll('.sheet, .h3d-card, .hero-contact-card')];
   let topZ = 30;
   draggables.forEach((el) => {
-    let dragging = false, sx = 0, sy = 0, origL = 0, origT = 0, moved = 0, dragParent = null;
+    let dragging = false, rotating = false, sx = 0, sy = 0, origL = 0, origT = 0, moved = 0, dragParent = null, baseAngle = 0;
     el.addEventListener('pointerdown', (e) => {
-      if (innerWidth <= 1240) return;
+      if (innerWidth <= 820) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       e.preventDefault();
-      dragging = true; moved = 0;
+      dragging = true; rotating = e.shiftKey || e.altKey; moved = 0;
       sx = e.clientX; sy = e.clientY;
-      origL = el.offsetLeft; origT = el.offsetTop;
+      if (rotating) {
+        baseAngle = Number(el.dataset.userRotate || 0);
+        if (!el.dataset.userRotate) {
+          const current = getComputedStyle(el).rotate;
+          const parsed = Number.parseFloat(current);
+          if (Number.isFinite(parsed)) baseAngle = parsed;
+        }
+      } else {
+        origL = el.offsetLeft; origT = el.offsetTop;
+      }
       dragParent = el.offsetParent || tilt;
-      el.classList.add('is-dragging');
+      el.classList.add(rotating ? 'is-rotating' : 'is-dragging');
       el.style.zIndex = String(++topZ);
       el.setPointerCapture(e.pointerId);
     });
@@ -373,6 +382,12 @@
       if (!dragging) return;
       const dx = e.clientX - sx, dy = e.clientY - sy;
       moved += Math.abs(dx) + Math.abs(dy);
+      if (rotating) {
+        const angle = baseAngle + dx * 0.72 - dy * 0.18;
+        el.dataset.userRotate = String(angle);
+        el.style.rotate = `${angle}deg`;
+        return;
+      }
       const parentRect = dragParent.getBoundingClientRect();
       const minL = -parentRect.left;
       const minT = -parentRect.top;
@@ -387,6 +402,7 @@
       if (!dragging) return;
       dragging = false;
       el.classList.remove('is-dragging');
+      el.classList.remove('is-rotating');
     };
     el.addEventListener('pointerup', endDrag);
     el.addEventListener('pointercancel', endDrag);
@@ -396,6 +412,15 @@
         e.stopPropagation();
       }
     }, true);
+    if (!el.matches('a,button,[tabindex]')) el.tabIndex = 0;
+    el.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() !== 'r' || e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      const angle = Number(el.dataset.userRotate || 0) + (e.shiftKey ? -12 : 12);
+      el.dataset.userRotate = String(angle);
+      el.style.rotate = `${angle}deg`;
+      el.style.zIndex = String(++topZ);
+    });
   });
 
   /* ---------- Cinematic scroll-linked center spotlight sequence on sticky hero stage ---------- */
