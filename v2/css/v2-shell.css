@@ -2754,6 +2754,55 @@ body.light .sheet::before {
   .film, .totop { bottom:calc(60px + env(safe-area-inset-bottom)) !important; }
 }
 
+/* Phone portfolio: a focused, text-first version with no CAD deck or cinematic shell. */
+.mobile-site { display:none; }
+@media (max-width:820px) {
+  #desktop-site, .top, .rail, body > .ver-group, #stage, .hero-version, .film, .totop, #progress, .loader { display:none !important; }
+  body { overflow-x:hidden; background:var(--bg); }
+  .mobile-site {
+    display:block; width:100%; max-width:760px; margin:0 auto; padding:0 22px;
+    color:var(--ink); background:var(--bg); overflow:hidden;
+  }
+  .mobile-nav {
+    position:sticky; z-index:8; top:0; display:flex; align-items:center; justify-content:space-between;
+    gap:14px; height:58px; margin:0 -22px; padding:0 22px;
+    border-bottom:1px solid var(--line); background:rgba(7,8,8,.96);
+    font:500 11px/1 'JetBrains Mono',ui-monospace,monospace; letter-spacing:.08em; text-transform:uppercase;
+  }
+  .mobile-nav a, .mobile-footer a { color:inherit; text-decoration:none; }
+  .mobile-brand { display:grid; place-items:center; width:34px; height:34px; flex:none; border:1px solid var(--acc); color:var(--acc)!important; font:italic 20px 'Instrument Serif',serif; letter-spacing:-.04em; }
+  .mobile-nav nav { display:flex; justify-content:center; gap:clamp(12px,5vw,30px); flex:1; }
+  .mobile-nav nav a { color:var(--dim); }
+  .mobile-nav > span { color:var(--acc); flex:none; }
+  .mobile-hero { padding:clamp(50px,12vw,88px) 0 32px; }
+  .mobile-eyebrow, .mobile-section-head, .mobile-project-no { margin:0; color:var(--acc); font:500 10px/1.5 'JetBrains Mono',ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase; }
+  .mobile-eyebrow span { color:var(--dim); }
+  .mobile-hero h1 { margin:22px 0 18px; font:400 clamp(64px,17vw,100px)/.78 'Instrument Serif',Georgia,serif; letter-spacing:-.045em; }
+  .mobile-hero h1 em { color:var(--acc); }
+  .mobile-lede { max-width:34ch; margin:0; color:#deded9; font-size:clamp(17px,4.5vw,20px); line-height:1.55; font-weight:300; }
+  .mobile-actions { display:flex; align-items:center; gap:22px; margin-top:24px; font:500 11px 'JetBrains Mono',ui-monospace,monospace; letter-spacing:.08em; text-transform:uppercase; }
+  .mobile-actions a { color:var(--ink); text-decoration:none; }
+  .mobile-actions .mobile-primary { display:inline-flex; align-items:center; gap:18px; padding:13px 15px; color:#080909; background:var(--acc); font-weight:600; }
+  .mobile-primary span { font-size:15px; }
+  .mobile-proof { display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:30px; padding-top:15px; border-top:1px solid var(--line); color:var(--dim); font-size:11px; }
+  .mobile-proof span + span::before { content:"/"; margin-right:16px; color:var(--acc); }
+  .mobile-section { padding:26px 0 8px; }
+  .mobile-section-head { display:flex; justify-content:space-between; gap:12px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+  .mobile-section-head span:last-child { color:var(--dim); }
+  .mobile-project { padding:19px 0 20px; border-bottom:1px solid var(--line); }
+  .mobile-project h2, .mobile-footer h2 { margin:7px 0 5px; font:400 clamp(25px,7vw,34px)/1.05 'Instrument Serif',Georgia,serif; }
+  .mobile-project p, .mobile-about > p { max-width:54ch; margin:0; color:#b8b9b4; font-size:14px; line-height:1.6; }
+  .mobile-tags, .mobile-stack { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+  .mobile-tags span, .mobile-stack span { padding:5px 8px; border:1px solid var(--line); color:var(--dim); font:400 9px 'JetBrains Mono',ui-monospace,monospace; letter-spacing:.04em; text-transform:uppercase; }
+  .mobile-about { padding-top:28px; }
+  .mobile-about > p { padding-top:15px; }
+  .mobile-footer { padding:30px 0 calc(26px + env(safe-area-inset-bottom)); margin-top:28px; border-top:1px solid var(--line); }
+  .mobile-footer h2 { max-width:13ch; margin:20px 0 14px; font-size:clamp(32px,9vw,44px); }
+  .mobile-email { display:inline-block; color:var(--ink); font:500 12px 'JetBrains Mono',ui-monospace,monospace; text-decoration:underline!important; text-decoration-color:var(--acc)!important; text-underline-offset:5px; overflow-wrap:anywhere; }
+  .mobile-footer nav { display:flex; flex-wrap:wrap; gap:14px 20px; margin-top:22px; color:var(--dim); font-size:13px; }
+  .mobile-footer small { display:block; margin-top:30px; color:var(--dim); font:400 9px 'JetBrains Mono',ui-monospace,monospace; letter-spacing:.06em; text-transform:uppercase; }
+}
+
 /* Let the footer's own contact links breathe; hide the fixed section dock there. */
 .top{transition:opacity .22s ease,transform .22s ease,visibility .22s ease}
 body.footer-in-view .top{opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,18px)!important}
