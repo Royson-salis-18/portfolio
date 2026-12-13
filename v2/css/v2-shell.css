@@ -2746,6 +2746,9 @@ body.light .sheet::before {
   #top .panel { padding:18px 15px 15px; }
   #top .facts { grid-template-columns:66px minmax(0,1fr); font-size:11px; }
   #top .hero-keys { font-size:9px; }
+  .mobile-profile-facts > div { grid-template-columns:74px minmax(0,1fr); gap:8px; }
+  .mobile-experience > li { grid-template-columns:68px minmax(0,1fr); gap:8px; }
+  .mobile-skill-list > div { grid-template-columns:96px minmax(0,1fr); gap:8px; }
   .hero-3d-nav { grid-template-columns:1fr; }
   .hero-3d-nav .h3d-card:last-child { grid-column:auto; }
   .top { width:calc(100vw - 16px); padding-left:7px; }
@@ -2761,7 +2764,7 @@ body.light .sheet::before {
   body { overflow-x:hidden; background:var(--bg); }
   .mobile-site {
     display:block; width:100%; max-width:760px; margin:0 auto; padding:0 22px;
-    color:var(--ink); background:var(--bg); overflow:hidden;
+    color:var(--ink); background:var(--bg); overflow-x:clip;
   }
   .mobile-nav {
     position:sticky; z-index:8; top:0; display:flex; align-items:center; justify-content:space-between;
@@ -2796,11 +2799,38 @@ body.light .sheet::before {
   .mobile-tags span, .mobile-stack span { padding:5px 8px; border:1px solid var(--line); color:var(--dim); font:400 9px 'JetBrains Mono',ui-monospace,monospace; letter-spacing:.04em; text-transform:uppercase; }
   .mobile-about { padding-top:28px; }
   .mobile-about > p { padding-top:15px; }
+  .mobile-profile-facts { margin-top:17px; border-top:1px solid var(--line); }
+  .mobile-profile-facts > div { display:grid; grid-template-columns:86px minmax(0,1fr); gap:10px; padding:10px 0; border-bottom:1px solid var(--line); }
+  .mobile-profile-facts span, .mobile-experience > li > span { color:var(--acc); font:500 9px 'JetBrains Mono',ui-monospace,monospace; letter-spacing:.08em; text-transform:uppercase; }
+  .mobile-profile-facts b, .mobile-experience b { font-size:12px; line-height:1.5; font-weight:500; }
+  .mobile-subhead { display:flex; justify-content:space-between; gap:10px; margin-top:26px; padding-bottom:9px; border-bottom:1px solid var(--line); color:var(--acc); font:500 10px 'JetBrains Mono',ui-monospace,monospace; letter-spacing:.1em; text-transform:uppercase; }
+  .mobile-subhead span:last-child { color:var(--dim); }
+  .mobile-experience { display:grid; gap:0; padding:0; margin:0; list-style:none; }
+  .mobile-experience > li { display:grid; grid-template-columns:78px minmax(0,1fr); gap:10px; padding:13px 0; border-bottom:1px solid var(--line); }
+  .mobile-experience > li > span { padding-top:3px; color:var(--dim); font-size:8px; }
+  .mobile-experience p { margin:3px 0 0; color:#aeb0aa; font-size:12px; line-height:1.55; }
+  .mobile-education-note { margin:12px 0 0!important; color:var(--dim)!important; font-size:11px!important; }
+  .mobile-skills-head { margin-top:26px; }
+  .mobile-skill-details { margin-top:14px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .mobile-skill-details summary { padding:12px 0; color:var(--ink); cursor:pointer; font:500 10px 'JetBrains Mono',ui-monospace,monospace; letter-spacing:.08em; text-transform:uppercase; }
+  .mobile-skill-list { display:grid; gap:0; margin:0; padding:0 0 6px; }
+  .mobile-skill-list > div { display:grid; grid-template-columns:112px minmax(0,1fr); gap:10px; padding:8px 0; border-top:1px solid var(--line); }
+  .mobile-skill-list dt { color:var(--acc); font:500 8px/1.5 'JetBrains Mono',ui-monospace,monospace; letter-spacing:.05em; text-transform:uppercase; }
+  .mobile-skill-list dd { margin:0; color:#b8b9b4; font-size:11px; line-height:1.55; }
+  .mobile-certs ul { display:grid; gap:10px; margin:0; padding:0 0 14px; list-style:none; }
+  .mobile-certs li { display:grid; gap:3px; }
+  .mobile-certs li b { font-size:11px; font-weight:500; }
+  .mobile-certs li span { color:var(--dim); font-size:10px; }
   .mobile-footer { padding:30px 0 calc(26px + env(safe-area-inset-bottom)); margin-top:28px; border-top:1px solid var(--line); }
   .mobile-footer h2 { max-width:13ch; margin:20px 0 14px; font-size:clamp(32px,9vw,44px); }
   .mobile-email { display:inline-block; color:var(--ink); font:500 12px 'JetBrains Mono',ui-monospace,monospace; text-decoration:underline!important; text-decoration-color:var(--acc)!important; text-underline-offset:5px; overflow-wrap:anywhere; }
   .mobile-footer nav { display:flex; flex-wrap:wrap; gap:14px 20px; margin-top:22px; color:var(--dim); font-size:13px; }
   .mobile-footer small { display:block; margin-top:30px; color:var(--dim); font:400 9px 'JetBrains Mono',ui-monospace,monospace; letter-spacing:.06em; text-transform:uppercase; }
+}
+@media (max-width:420px) {
+  .mobile-profile-facts > div { grid-template-columns:74px minmax(0,1fr); gap:8px; }
+  .mobile-experience > li { grid-template-columns:68px minmax(0,1fr); gap:8px; }
+  .mobile-skill-list > div { grid-template-columns:96px minmax(0,1fr); gap:8px; }
 }
 
 /* Let the footer's own contact links breathe; hide the fixed section dock there. */
