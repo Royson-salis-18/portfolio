@@ -2,569 +2,706 @@
 <html lang="en">
 
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Royson Salis — Systems &amp; Full-Stack Engineer</title>
-  <meta name="description"
-    content="Royson Salis is a Systems and Full-Stack Engineer in Karkala, Karnataka. Building distributed observability systems, full-stack web apps, and ESP32 edge hardware.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet">
-  <meta name="theme-color" content="#080909">
-  <meta property="og:title" content="Royson Salis — Systems &amp; Full-Stack Engineer">
-  <meta property="og:description"
-    content="Nine shipped systems, drawn as built: observability, ESP32 edge hardware, local AI and full-stack products.">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary">
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080909'/%3E%3Cpath d='M6 24V8h9a5 5 0 010 10H6m9 0l8 6' fill='none' stroke='%23ff5a36' stroke-width='2.6'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/hero.css">
-  <link rel="stylesheet" href="css/sections.css">
-  <link rel="stylesheet" href="css/polish.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Royson Salis: Systems &amp; Full-Stack Engineer</title>
+<meta name="description" content="Royson Salis is a Systems and Full-Stack Engineer in Karkala, Karnataka. Ten shipped systems drawn as built, observability, ESP32 edge hardware, local AI and full-stack products.">
+<meta property="og:title" content="Royson Salis: Systems &amp; Full-Stack Engineer">
+<meta property="og:description" content="Ten shipped systems, drawn as built: observability, ESP32 edge hardware, local AI and full-stack products.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#070808">
+<meta name="portfolio-version" content="2.27">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070808'/%3E%3Cpath d='M6 24V8h9a5 5 0 010 10H6m9 0l8 6' fill='none' stroke='%23ff5a36' stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="v2/css/style.css">
+<link rel="stylesheet" href="v2/css/v2-shell.css">
 </head>
 
 <body>
-  <a class="skip" href="#plates">Skip to projects</a>
-  <canvas id="bg" aria-hidden="true"></canvas>
-  <div class="bar" id="bar"></div>
-  <div id="cmd" hidden role="dialog" aria-modal="true" aria-label="Command palette">
-    <div class="cm">
-      <input id="ci" placeholder="Jump to… plates, experience, ARIS, ARMOR, blueprint" autocomplete="off"
-        aria-label="Jump to">
-      <ul id="cl"></ul>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <span class="count" id="count">000</span>
+  <span class="cap">Drawing the blueprint · v2.27</span>
+</div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#top">Home</a>
+      <a href="#rca">Systems</a>
+      <a href="#contact">Contact</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">Stack</a>
+      <a href="#interests">Interests</a>
+      <a href="#joke">Off-script</a>
+      <a href="#also">Experiments</a>
+    </nav>
+    <div class="ver-group">
+      <span class="ver-pill" title="Current version">v2.27</span>
+      <button class="ver-btn" type="button" data-open-legacy aria-label="Open portfolio version 1.5.3 archive">v1.5.3
+        ↗</button>
     </div>
+  </header>
+
+  <nav class="rail" aria-label="Progress">
+    <a href="#top">Home</a>
+    <a href="#rca">System 01</a>
+    <a href="#aris">System 02</a>
+    <a href="#armor">System 03</a>
+    <a href="#nutri">System 04</a>
+    <a href="#saas">System 05</a>
+    <a href="#resume">System 06</a>
+    <a href="#doc">System 07</a>
+    <a href="#fund">System 08</a>
+    <a href="#solo">System 09</a>
+    <a href="#pie">System 10</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="ver-group">
+    <span class="ver-pill" title="Current version">v2.19</span>
+    <button class="ver-btn" type="button" data-open-legacy aria-label="Open portfolio version 1.5.3 archive">v1.5.3 ↗</button>
   </div>
-  <div id="rl" aria-hidden="true"><i></i></div>
-  <div id="sheet" class="mono" aria-hidden="true"></div>
+</header>
 
-  <main id="top">
-    <!-- HERO: Bento + Interactive 3D Blueprint Assembly (from files/ hero UI) -->
-    <div class="rs-scroll" id="rs-scroll">
-      <aside class="rs-rail" aria-label="Site navigation">
-        <a class="rs-mark" href="#top" aria-label="Royson Salis — Back to top"><b>RS</b></a>
-        <nav class="rs-nav" aria-label="Primary sections">
-          <a class="active" href="#top" data-sec="top" aria-label="Hero" title="01 · Hero">01</a>
-          <a href="#plates" data-sec="plates" aria-label="Selected Systems" title="02 · Systems">02</a>
-          <a href="#experience" data-sec="experience" aria-label="Experience &amp; Research"
-            title="03 · Experience">03</a>
-          <a href="#about" data-sec="about" aria-label="Profile &amp; Stack" title="04 · Stack">04</a>
-          <a href="#contact" data-sec="contact" aria-label="Contact &amp; Globe" title="05 · Contact">05</a>
-        </nav>
-        <div class="rs-rail-tools">
-          <button class="rs-tool-btn" id="bpb" type="button" title="Toggle Blueprint Mode (B)"
-            aria-label="Toggle Blueprint Mode">B</button>
-          <button class="rs-tool-btn" id="cb" type="button" title="Command Palette (/)"
-            aria-label="Open Command Palette">/</button>
+<nav class="rail" aria-label="Progress">
+  <a href="#top">Hero</a>
+  <a href="#rca">System 01</a>
+  <a href="#aris">System 02</a>
+  <a href="#armor">System 03</a>
+  <a href="#nutri">System 04</a>
+  <a href="#saas">System 05</a>
+  <a href="#resume">System 06</a>
+  <a href="#doc">System 07</a>
+  <a href="#fund">System 08</a>
+  <a href="#solo">System 09</a>
+  <a href="#pie">System 10</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+  <!-- ============ HERO (sticky scroll intro stage) ============ -->
+  <div class="hero-stage-track" id="heroTrack">
+  <section id="top" class="scene left" data-scene>
+    <div class="panel">
+      <span class="kicker" data-reveal>Systems &amp; full-stack engineer · v2.27</span>
+      <button class="pron" id="pron" type="button" title="Hear the pronunciation">ROY-son SAH-lis</button>
+      <h1 data-reveal>Royson <em>Salis.</em></h1>
+      <p class="lede" data-reveal>I turn complex requirements into clear architecture, connected components, and products that can be tested, deployed, and understood.</p>
+      <dl class="facts" data-reveal>
+        <dt>Based</dt><dd>Karkala, Karnataka · 13.21° N</dd>
+        <dt>Shipped</dt><dd>10 systems · 345 tests · 33 public repos</dd>
+        <dt>Now</dt><dd><a href="https://intellectaflow.com/" target="_blank" rel="noopener">DevOps intern, Intellectaflow LLP ↗</a><br><a href="https://sylvedha.com" target="_blank" rel="noopener">CEO, Sylvedha LLP ↗</a></dd>
+        <dt>Milestones</dt><dd>BTS ’26 stall · ₹4L NAIN 2.0 grant · RCA paper under review</dd>
+        <dt>Open to</dt><dd>Full-stack, systems, AI/ML and DevOps roles or internships</dd>
+      </dl>
+      <a class="hint scroll-notice" href="#rca"><i class="sn-dot"></i>Scroll to see projects<span class="sn-arrow">↓</span></a>
+      <div class="hero-ver-row"><button class="hero-ver-link" type="button" data-open-legacy>View v1.5.3 (Bento Archive) ↗</button></div>
+      <div class="hero-keys" aria-label="Keyboard shortcuts">
+        <span><kbd>B</kbd> Blue blueprint</span>
+        <span><kbd>/</kbd> Quick jump</span>
+        <span>Drag 3D cards</span>
+      </div>
+    </div>
+  <div class="hero-rig" id="heroRig" aria-label="Quick profile">
+    <div class="rig-glow"></div>
+    <div class="tilt" id="heroTilt">
+      <div class="hero-orbit" aria-hidden="true">
+        <svg viewBox="0 0 600 600" fill="none">
+          <ellipse cx="300" cy="300" rx="286" ry="270" stroke="rgba(255,90,54,0.48)" stroke-width="1.4" stroke-dasharray="10 6"/>
+          <ellipse cx="300" cy="300" rx="242" ry="228" stroke="rgba(244,244,240,0.16)" stroke-width="0.9"/>
+          <circle class="orb-sat" cx="300" cy="30" r="6" fill="#ff5a36"/>
+        </svg>
+      </div>
+      <div class="hero-rig" id="heroRig" aria-label="Quick profile">
+        <div class="rig-glow"></div>
+        <div class="tilt" id="heroTilt">
+          <div class="hero-orbit" aria-hidden="true">
+            <svg viewBox="0 0 600 600" fill="none">
+              <ellipse cx="300" cy="300" rx="286" ry="270" stroke="rgba(255,90,54,0.48)" stroke-width="1.4"
+                stroke-dasharray="10 6" />
+              <ellipse cx="300" cy="300" rx="242" ry="228" stroke="rgba(244,244,240,0.16)" stroke-width="0.9" />
+              <circle class="orb-sat" cx="300" cy="30" r="6" fill="#ff5a36" />
+            </svg>
+          </div>
+          <nav class="hero-3d-nav" aria-label="Quick 3D section previews">
+            <a class="h3d-card h3d-exp" href="#experience">
+              <span class="h3d-ico" aria-hidden="true">◈</span>
+              <span class="h3d-k">01 · Jump</span>
+              <b>Experience</b>
+              <small>Intellectaflow · Sylvedha · ₹4L Grant</small>
+            </a>
+            <a class="h3d-card h3d-stk" href="#about">
+              <span class="h3d-ico" aria-hidden="true">⬡</span>
+              <span class="h3d-k">02 · Jump</span>
+              <b>Tech Stack</b>
+              <small>React · Python · ESP32 · Docker</small>
+            </a>
+            <a class="h3d-card h3d-sys is-hot" href="#rca">
+              <span class="h3d-ico" aria-hidden="true">◎</span>
+              <span class="h3d-k">03 · Jump</span>
+              <b>10 Systems</b>
+              <small>RCA · ARIS · ARMOR · PIE-auto</small>
+            </a>
+          </nav>
+
+      <article class="sheet a" style="--d:.2s">
+        <header class="sh-head"><span>Sheet A-01 · Specialties</span><i>Focused</i></header>
+        <div class="sh-view">
+          <canvas data-hero="board" aria-label="Rotating CAD wireframe of an ESP32 board"></canvas>
+          <svg class="dimx" viewBox="0 0 400 190" aria-hidden="true">
+            <g class="dl"><path d="M28 168H372M28 160V176M372 160V176"/><text x="200" y="162" text-anchor="middle">86.0 mm</text></g>
+            <g class="dl"><path d="M16 26V150M8 26H24M8 150H24"/><text x="12" y="92" transform="rotate(-90 12 92)" text-anchor="middle">52.0</text></g>
+            <g class="lead"><path d="M300 40L338 22H388"/><circle cx="300" cy="40" r="2.4"/><text x="344" y="18">ML · RCA CORE</text></g>
+            <g class="lead"><path d="M96 120L64 140H20"/><circle cx="96" cy="120" r="2.4"/><text x="22" y="136">ESP32 · RS485</text></g>
+          </svg>
+          <span class="vtag">XR · LIVE MODEL</span>
         </div>
-        <span class="rs-rail-status">SYS / 2026</span>
-      </aside>
-      <div class="rs-hero">
-        <section class="rs-copy" aria-label="Introduction">
-          <div>
-            <div class="rs-meta-row">
-              <p class="rs-location">Karkala, Karnataka · 13.21° N</p>
-              <button class="rs-pronounce" id="pronounce" type="button" title="Click to hear/see pronunciation">ROY-son
-                SAH-lis</button>
-            </div>
-            <h1 class="rs-title">Royson <em>Salis.</em></h1>
-            <p class="rs-role">Systems &amp; Full-Stack Engineer</p>
-            <p class="rs-deck">I turn complex requirements into clear architecture, connected components, and products
-              that can be tested, deployed, and understood.</p>
-            <ul class="rs-facts" aria-label="At a glance">
-              <li><b>Open to</b><span>Full-stack, systems, AI/ML and DevOps roles or internships</span></li>
-              <li><b>Proof</b><span>10 shipped systems · 345 tests · 33 public repos</span></li>
-              <li><b>Now</b><span><a class="rs-employer" href="https://intellectaflow.com/" target="_blank"
-                    rel="noopener">DevOps intern · Intellectaflow LLP ↗</a><br><a class="rs-employer"
-                    href="https://sylvedha.com" target="_blank" rel="noopener">CEO · Sylvedha LLP ↗</a></span></li>
-            </ul>
-            <div class="rs-actions">
-              <a class="rs-btn-primary" href="#plates">Explore systems</a>
-              <a href="#experience">See how I work</a>
-            </div>
-            <blockquote class="rs-quip">“Yes, it looks like I clicked ‘Select all’ on the skills section. I didn't. I've
-              just worked with a lot of these. Do I know everything about each? No. But I've learned that ‘I don't know
-              how yet’ is a temporary condition. Give me a problem, a deadline and the documentation. I'll manage the
-              rest. Probably.”</blockquote>
-          </div>
-          <div>
-            <div class="rs-mode-switch" role="tablist" aria-label="Choose a build process">
-              <button class="active" data-mode="systems" role="tab" aria-selected="true" aria-controls="rs-scroll"
-                type="button">Intelligent systems</button>
-              <button data-mode="websites" role="tab" aria-selected="false" aria-controls="rs-scroll"
-                type="button">Websites</button>
-            </div>
-            <div class="rs-process">
-              <p>Build process · <span id="rs-stage-hint">Intelligent systems</span></p>
-              <div class="rs-steps" id="blueprint" role="tablist" aria-label="Build process steps">
-                <button class="active" data-stage="0" role="tab" aria-selected="true" type="button">01</button>
-                <button data-stage="1" role="tab" aria-selected="false" type="button">02</button>
-                <button data-stage="2" role="tab" aria-selected="false" type="button">03</button>
-                <button data-stage="3" role="tab" aria-selected="false" type="button">04</button>
-                <button data-stage="4" role="tab" aria-selected="false" type="button">05</button>
-              </div>
+        <div class="sh-body">
+          <div class="sk"><b>ML &amp; Systems Design</b><span>Applied ML · RCA · Local LLMs · Architecture</span></div>
+          <div class="sk"><b>Embedded Systems</b><span>ESP32 · Firmware · Sensors · RS485</span></div>
+          <div class="sk"><b>Full-Stack &amp; DevOps</b><span>React · TypeScript · Node · Docker · CI/CD</span></div>
+        </div>
+        <footer class="tb"><span>DRWN <b>RS</b></span><span>SCALE <b>1:2</b></span><span>REV <b>2.27</b></span><span>SHEET <b>1/2</b></span></footer>
+      </article>
+
+      <article class="sheet b" style="--d:.55s">
+        <header class="sh-head"><span>Sheet B-02 · Profile snapshot</span><i class="live">Open to work</i></header>
+        <div class="sh-view short">
+          <canvas data-hero="stack" aria-label="Rotating CAD wireframe of a layered system stack"></canvas>
+          <svg class="dimx" viewBox="0 0 400 140" aria-hidden="true">
+            <g class="lead"><path d="M320 30L350 14H392"/><circle cx="320" cy="30" r="2.4"/><text x="352" y="11">4 MILESTONES</text></g>
+            <g class="lead"><path d="M84 112L56 126H14"/><circle cx="84" cy="112" r="2.4"/><text x="16" y="122">KARKALA · 13.21°N</text></g>
+          </svg>
+          <span class="vtag">XR · LIVE MODEL</span>
+        </div>
+        <div class="sh-body pf">
+          <div><span>Based in</span><b>Karkala, Karnataka</b></div>
+          <div><span>Education</span><b>B.E. AI &amp; ML · MITE (7.9)</b></div>
+          <div><span>Venture</span><a href="https://sylvedha.com/" target="_blank" rel="noopener">CEO · Sylvedha LLP ↗</a></div>
+          <div><span>Internship</span><a href="https://intellectaflow.com/" target="_blank" rel="noopener">DevOps · Intellectaflow ↗</a></div>
+          <div><span>Grant</span><b>₹4L NAIN 2.0 · KITS</b></div>
+          <div><span>Open to</span><b>Full-stack · AI/ML · DevOps</b></div>
+        </div>
+        <footer class="tb"><span>DRWN <b>RS</b></span><span>SCALE <b>NTS</b></span><span>REV <b>2.27</b></span><span>SHEET <b>2/2</b></span></footer>
+      </article>
+
+          <div class="hero-contact-card" aria-label="Quick contact links">
+            <span class="hcc-k">Quick Contact</span>
+            <div class="hcc-btns">
+              <a class="hcc-btn hcc-email"
+                href="mailto:roysonsalis2005@gmail.com?subject=Engineering%20opportunity"><span>Email
+                  Me</span><i>↗</i></a>
+              <a class="hcc-btn hcc-gh" href="https://github.com/Royson-salis-18" target="_blank"
+                rel="noopener"><span>GitHub</span><i>↗</i></a>
+              <a class="hcc-btn hcc-li" href="https://www.linkedin.com/in/royson-salis-3ab32628a/" target="_blank"
+                rel="noopener"><em class="hcc-pulse"></em><span>LinkedIn</span><i>↗</i></a>
+              <a class="hcc-btn hcc-co" href="https://sylvedha.com/" target="_blank"
+                rel="noopener"><span>Sylvedha</span><i>↗</i></a>
             </div>
           </div>
-        </section>
 
-        <section class="rs-bento" aria-label="Engineering overview and 3D assembly">
-          <article class="rs-card rs-skills">
-            <header class="rs-card-head"><span>Specialties</span><i>Focused</i></header>
-            <div class="rs-skills-body">
-              <div class="rs-skill">
-                <b>ML &amp; Systems Design</b>
-                <span>Applied ML · RCA<br>Local LLMs · evaluation<br>Architecture · data flow</span>
-              </div>
-              <div class="rs-skill">
-                <b>Embedded Systems</b>
-                <span>ESP32 · firmware<br>Sensors · RS485<br>Connected edge devices</span>
-              </div>
-              <div class="rs-skill">
-                <b>Full-Stack &amp; DevOps</b>
-                <span>React · TypeScript<br>Node · Python · Kotlin<br>Docker · CI/CD · Linux</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="rs-card rs-main">
-            <header class="rs-card-head"><span id="rs-stage-name">01 / Sense &amp; Edge</span><i
-                id="rs-canvas-hint">Drag to rotate</i></header>
-            <div class="rs-canvas-wrap">
-              <canvas id="rs-canvas" aria-label="Interactive 3D blueprint assembly. Scroll or drag to rotate."></canvas>
-              <div class="rs-final" id="rs-final" aria-hidden="true"></div>
-              <span class="rs-scale">SCALE 1:4 / ISO 60° · <b id="rs-part-label">INTERFACE</b></span>
-            </div>
-          </article>
-
-          <article class="rs-card rs-status">
-            <header class="rs-card-head"><span>Profile snapshot</span><i class="rs-live">Open to work</i></header>
-            <div class="rs-status-body">
-              <div class="rs-profile-place">
-                <span>Based in</span>
-                <strong>Karkala</strong>
-                <p>Karnataka, India · 13.21° N</p>
-              </div>
-              <div class="rs-profile-facts">
-                <div><span>Education</span><strong>B.E. AI &amp; ML · MITE (7.9)</strong></div>
-                <div><span>Venture</span><a href="https://sylvedha.com" target="_blank" rel="noopener">CEO · Sylvedha LLP ↗</a></div>
-                <div><span>Internship</span><a href="https://intellectaflow.com/" target="_blank" rel="noopener">DevOps · Intellectaflow ↗</a></div>
-                <div><span>Grant</span><strong>₹4L NAIN 2.0 · KITS</strong></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="rs-card rs-build">
-            <header class="rs-card-head"><span id="rs-log-title">Engineering playbook</span><i id="rs-build-hint">Phase
-                01 / 05</i></header>
-            <div class="rs-build-body">
-              <div class="rs-playbook">
-                <div class="rs-playbook-brief">
-                  <div>
-                    <span class="rs-playbook-label">Current objective</span>
-                    <p id="rs-layer-val">Instrument real signals first</p>
-                  </div>
-                  <span class="rs-playbook-index" id="rs-playbook-index">01</span>
-                </div>
-                <div class="rs-flow" role="group" aria-label="Connected actions in this phase">
-                  <svg class="rs-flow-edges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                    <defs>
-                      <marker id="rs-flow-arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="3" markerHeight="3"
-                        orient="auto">
-                        <path d="M0 0L6 3L0 6Z" fill="#8b8e88"></path>
-                      </marker>
-                      <marker id="rs-flow-arrow-feedback" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="3"
-                        markerHeight="3" orient="auto">
-                        <path d="M0 0L6 3L0 6Z" fill="#ff5a36"></path>
-                      </marker>
-                    </defs>
-                    <g id="rs-flow-edges">
-                      <path d="M18 50Q34 34 50 20"></path>
-                      <path d="M18 50Q34 66 50 80"></path>
-                      <path d="M50 20L82 20"></path>
-                      <path d="M50 80L82 80"></path>
-                      <path d="M82 20Q90 50 82 80"></path>
-                    </g>
-                  </svg>
-                  <ol class="rs-flow-nodes" id="rs-flow-nodes">
-                    <li class="rs-flow-node">Scope</li>
-                    <li class="rs-flow-node">Probe</li>
-                    <li class="rs-flow-node is-current">Calibrate</li>
-                    <li class="rs-flow-node">Timestamp</li>
-                    <li class="rs-flow-node">Baseline</li>
-                  </ol>
-                </div>
-                <div class="rs-playbook-details">
-                  <div class="rs-playbook-detail">
-                    <span class="rs-playbook-label">Tools / output</span>
-                    <p id="rs-stack-val">ESP32 · SIM7600X · RS485</p>
-                  </div>
-                  <div class="rs-playbook-detail">
-                    <span class="rs-playbook-label">Quality target</span>
-                    <p class="ok" id="rs-proof-val">Hardware telemetry is verifiable</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="rs-card rs-links-card">
-            <header class="rs-card-head"><span>Direct links</span><i>Available</i></header>
-            <div class="rs-links-body">
-              <a href="mailto:roysonsalis2005@gmail.com?subject=Engineering%20opportunity">Email</a>
-              <a href="https://github.com/Royson-salis-18" target="_blank" rel="noopener">GitHub ↗</a>
-              <a href="https://www.linkedin.com/in/royson-salis-3ab32628a/" target="_blank" rel="noopener">LinkedIn
-                ↗</a>
-            </div>
-          </article>
-        </section>
+          <div class="readout mono" id="heroRead">X +0.00 · Y +0.00 · Z 090</div>
+        </div>
       </div>
-    </div>
+    </section>
+  </div>
 
-    <div class="tick mono" id="tick">
-      <div>OBSERVABILITY ▪ ROOT CAUSE ANALYSIS ▪ AI / ML ▪ IoT &amp; ESP32 ▪ FULL-STACK ▪ DOCKER ▪ NODE.JS ▪ PYTHON ▪
-        REACT + TYPESCRIPT ▪ KOTLIN ▪ </div>
-    </div>
-
-    <!-- 02: PLATES -->
-    <section id="plates" class="sec">
-      <div class="sh rv">
-        <p class="mono mut" data-scr>02 — Selected Systems</p>
-        <h2>Ten systems, <em>drawn as built.</em></h2>
-        <p class="lede">Every project below is real, shipped, or benchmarked. Click any plate to inspect its
-          architecture diagram, data flow, and test metrics.</p>
+    <!-- ============ TEN SYSTEMS: each one assembles as the camera reaches it ============ -->
+    <section id="rca" class="scene right" data-scene data-model="map">
+      <div class="panel">
+        <span class="kicker" data-reveal>System 01 · Observability · Research</span>
+        <h2 data-reveal>Microservice <em>Mapper.</em></h2>
+        <p class="lede" data-reveal>Failure prediction and root-cause analysis for Docker microservices.</p>
+        <p data-reveal>Telemetry comes in through OpenTelemetry. Anomalies are scored with Isolation Forest and a
+          dynamic Z-score, then probabilistic propagation over a call graph ranks the likely origins. The LLM layer
+          explains the findings, but only from the evidence.</p>
+        <p class="tags" data-reveal>React 19 · Three.js · Node.js · Python · Neo4j · OpenTelemetry</p>
+        <p class="metric" data-reveal>345 automated tests · 15/15 security checks · co-authored paper under review</p>
+        <ul class="parts" aria-label="Named parts of this system"></ul>
+        <div class="card-links"><a href="https://github.com/Royson-salis-18/profesional-ui-final-" target="_blank"
+            rel="noopener">Repository ↗</a></div>
       </div>
-      <div class="grid" id="grid"></div>
     </section>
 
-    <!-- 03: EXPERIENCE & RESEARCH -->
-    <section id="experience" class="sec">
-      <div class="sh-row rv">
-        <div class="sh" style="margin-bottom:0">
-          <p class="mono mut" data-scr>03 — Experience &amp; Engineering</p>
-          <h2>Roles, leadership &amp; <em>how I work.</em></h2>
-          <p class="lede">From co-founding an AgriTech LLP and interning in DevOps to publishing microservice RCA
-            research.</p>
-        </div>
-        <div class="exp-filters mono" role="tablist" aria-label="Filter experience">
+    <section id="aris" class="scene left" data-scene data-model="aris">
+      <div class="panel">
+        <span class="kicker" data-reveal>System 02 · IoT · Agriculture</span>
+        <h2 data-reveal>ARIS <em>field telemetry.</em></h2>
+        <p class="lede" data-reveal>Seven ESP32 subsystems, one cloud pipeline, three live dashboards.</p>
+        <p data-reveal>Dual ESP32 nodes read more than ten sensors over RS485, drive automated irrigation and lighting,
+          and send everything through Cloudflare Workers for ingestion and validation. Telegram alerts fire when
+          something fails.</p>
+        <p class="tags" data-reveal>ESP32 · SIM7600X · RS485 · React · Android · Python</p>
+        <p class="metric" data-reveal>Lead engineer across node firmware, live dashboard and Android app</p>
+        <ul class="parts" aria-label="Named parts of this system"></ul>
+        <div class="card-links"><a href="https://aris-dashboard-h6jz.onrender.com/#/system" target="_blank"
+            rel="noopener">Live dashboard ↗</a></div>
+      </div>
+    </section>
+
+    <section id="armor" class="scene right" data-scene data-model="armor">
+      <div class="panel">
+        <span class="kicker" data-reveal>System 03 · Safety · Offline-first</span>
+        <h2 data-reveal>ARMOR <em>safety core.</em></h2>
+        <p class="lede" data-reveal>A rider safety app that keeps working with no internet.</p>
+        <p data-reveal>A hard impact starts a 30 second countdown, and the escalation runs from warn to check to SOS.
+          SOS goes out by SMS with a map link. The group is tracked inside a boundary ring, and a rider who separates is
+          flagged.</p>
+        <p class="tags" data-reveal>Kotlin · Jetpack Compose · Room · Firebase</p>
+        <p class="metric" data-reveal>Built the offline Kotlin safety core and its 100 tests</p>
+        <ul class="parts" aria-label="Named parts of this system"></ul>
+        <div class="card-links"><a href="https://github.com/Royson-salis-18/Armour" target="_blank"
+            rel="noopener">Repository ↗</a></div>
+      </div>
+    </section>
+
+    <section id="nutri" class="scene left" data-scene data-model="nutri">
+      <div class="panel">
+        <span class="kicker" data-reveal>System 04 · AgriTech · Full-stack</span>
+        <h2 data-reveal>NutriTech <em>chamber.</em></h2>
+        <p class="lede" data-reveal>A sealed growing chamber with sensors, a monitoring stack and a field unit.</p>
+        <p data-reveal>I led the architecture, the chamber CAD, and the hardware-software integration. A scikit-learn
+          decision tree recommends crops from the soil data. The project is backed by a ₹4L NAIN 2.0 grant and was shown
+          at the NAIN Innovation Conclave, IIIT Bangalore.</p>
+        <p class="tags" data-reveal>React · Flask · Streamlit · MySQL · ESP32 · Fusion 360</p>
+        <p class="metric" data-reveal>Technical lead: architecture, hardware vendors, API and ML service</p>
+        <ul class="parts" aria-label="Named parts of this system"></ul>
+      </div>
+    </section>
+
+    <section id="saas" class="scene right" data-scene data-model="saas">
+      <div class="panel">
+        <span class="kicker" data-reveal>System 05 · Platform</span>
+        <h2 data-reveal>SaaS <em>Suite.</em></h2>
+        <p class="lede" data-reveal>A zero-dependency Node platform for small B2B apps.</p>
+        <p data-reveal>One shared spine handles sessions, CSRF protection, plan limits per account, and Stripe and
+          Razorpay billing, with SQLite storage and scheduled jobs. Each small app runs on the same platform.</p>
+        <p class="tags" data-reveal>Node.js 22 · SQLite · Stripe · Razorpay</p>
+        <p class="metric" data-reveal>165 tests passing · 0 runtime dependencies</p>
+        <ul class="parts" aria-label="Named parts of this system"></ul>
+        <div class="card-links"><a href="https://github.com/Royson-salis-18/Saas" target="_blank"
+            rel="noopener">Repository ↗</a></div>
+      </div>
+    </section>
+
+    <section id="resume" class="scene left" data-scene data-model="resume">
+      <div class="panel">
+        <span class="kicker" data-reveal>System 06 · Python · Explainable AI</span>
+        <h2 data-reveal>Resume <em>checker.</em></h2>
+        <p class="lede" data-reveal>It reads what applicants wrote, not what their files are called.</p>
+        <p data-reveal>It parses resume PDFs and an application form from a folder, matches each candidate by content,
+          and scores them 0 to 100 per criterion, so each score can be explained. Parsed resumes are cached by content
+          hash.</p>
+        <p class="tags" data-reveal>Python · pdfplumber · RapidFuzz · SQLite · Flask</p>
+        <p class="metric" data-reveal>Built the parser, matcher and explainable scorer</p>
+        <ul class="parts" aria-label="Named parts of this system"></ul>
+      </div>
+    </section>
+
+    <section id="doc" class="scene right" data-scene data-model="doc">
+      <div class="panel">
+        <span class="kicker" data-reveal>System 07 · Local AI</span>
+        <h2 data-reveal>DocChat <em>on-device.</em></h2>
+        <p class="lede" data-reveal>Ask questions of your own PDFs, answered on your machine.</p>
+        <p data-reveal>Pages are chunked into passages, indexed, and matched to the question. A local model writes the
+          answer. No external API is called, so the cable can be cut and it still works.</p>
+        <p class="tags" data-reveal>Python · Streamlit · Ollama</p>
+        <p class="metric" data-reveal>Built the chunking, retrieval and local-model pipeline</p>
+        <ul class="parts" aria-label="Named parts of this system"></ul>
+      </div>
+    </section>
+
+    <section id="fund" class="scene left" data-scene data-model="fund">
+      <div class="panel">
+        <span class="kicker" data-reveal>System 08 · Web app</span>
+        <h2 data-reveal>MITE <em>Fundraiser.</em></h2>
+        <p class="lede" data-reveal>Browse college events, add to a cart, pay by UPI, and get the payment confirmed by
+          an admin.</p>
+        <p data-reveal>Students submit a UTR number and a screenshot as payment proof. The admin panel reviews each one
+          and confirms it, and payment status is stored in MongoDB behind JWT sessions.</p>
+        <p class="tags" data-reveal>React · Express · MongoDB · JWT</p>
+        <p class="metric" data-reveal>Built the student, payment-proof and admin flows</p>
+        <ul class="parts" aria-label="Named parts of this system"></ul>
+      </div>
+    </section>
+
+    <section id="solo" class="scene right" data-scene data-model="solo">
+      <div class="panel">
+        <span class="kicker" data-reveal>System 09 · Gamified self-development</span>
+        <h2 data-reveal>Solo <em>Leveling.</em></h2>
+        <p class="lede" data-reveal>Self-development as a dungeon: clear tasks, level up, climb from E rank to S rank.
+        </p>
+        <p data-reveal>Five tasks clear a level. Power rating and XP segments show progress, and the S-rank gate sits at
+          the top of the climb.</p>
+        <p class="tags" data-reveal>React · TypeScript · Supabase · Flask · Flutter</p>
+        <p class="metric" data-reveal>The same idea built three ways: Flask, TypeScript, Flutter</p>
+        <ul class="parts" aria-label="Named parts of this system"></ul>
+      </div>
+    </section>
+
+    <section id="pie" class="scene left" data-scene data-model="pie">
+      <div class="panel">
+        <span class="kicker" data-reveal>System 10 · AgriTech · Controlled environment</span>
+        <h2 data-reveal>PIE-auto <em>climate.</em></h2>
+        <p class="lede" data-reveal>Controlled-environment automation, validated on A-RIS hardware.</p>
+        <p data-reveal>An ESP32 drives climate control in a growth chamber, validated on an A-RIS node. Readings are
+          encrypted and synced to the cloud for analytics, and the same telemetry pipeline feeds a dataset.</p>
+        <p class="tags" data-reveal>ESP32 · Climate control · Encrypted cloud · A-RIS</p>
+        <p class="metric" data-reveal>Architected the automation, A-RIS validation, and encrypted cloud sync</p>
+        <ul class="parts" aria-label="Named parts of this system"></ul>
+      </div>
+    </section>
+
+    <!-- ============ LOCATION & CONTACT: merged 3D globe scene ============ -->
+    <section id="contact" class="scene right" data-scene>
+      <div class="panel">
+        <span class="kicker" data-reveal>Location &amp; Contact</span>
+        <h2 data-reveal>Systems that <em>hold up.</em></h2>
+        <p class="lede" data-reveal>Open to full-stack, systems, AI/ML and DevOps roles, or ambitious collaborations.
+          Drag the globe to spin it or tap the orange Karkala pin.</p>
+        <dl class="facts" data-reveal>
+          <dt>Home</dt>
+          <dd>Karkala, Karnataka, India · 13.215° N, 74.9925° E</dd>
+          <dt>College</dt>
+          <dd>MITE, Moodbidri · B.E. AI &amp; ML</dd>
+          <dt>Showcase</dt>
+          <dd>Bengaluru Tech Summit 2026 · ARIS stall, sponsored by IIIT Bangalore</dd>
+        </dl>
+        <p data-reveal style="margin-top:18px"><span class="addr">roysonsalis2005@gmail.com</span><button class="copy"
+            data-copy="roysonsalis2005@gmail.com" type="button">Copy</button></p>
+        <ul class="links" data-reveal>
+          <li><a href="https://github.com/Royson-salis-18" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/royson-salis-3ab32628a/" target="_blank" rel="noopener">LinkedIn
+              ↗</a></li>
+          <li><a href="https://instagram.com/royson._" target="_blank" rel="noopener">Instagram ↗</a></li>
+        </ul>
+        <button type="button" class="plate-btn mono map-btn" id="open-map-btn">Open Karkala map ↗</button>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTERS: the full record ============ -->
+
+    <section id="experience" class="chapter">
+      <div class="chapter-in">
+        <span class="kicker" data-reveal>Experience &amp; engineering</span>
+        <h2 data-reveal>Roles, leadership &amp; <em>how I work.</em></h2>
+        <p class="chapter-lede" data-reveal>From co-founding an AgriTech LLP and interning in DevOps to publishing
+          microservice RCA research.</p>
+
+        <div class="xp-filters" role="tablist" aria-label="Filter experience" data-reveal>
           <button class="active" data-exp="all" role="tab" aria-selected="true" type="button">All</button>
           <button data-exp="industry" role="tab" aria-selected="false" type="button">Leadership &amp;
-            Internships</button>
+            internships</button>
           <button data-exp="showcase" role="tab" aria-selected="false" type="button">Showcase</button>
-          <button data-exp="grant" role="tab" aria-selected="false" type="button">Grant</button>
           <button data-exp="research" role="tab" aria-selected="false" type="button">Research</button>
+          <button data-exp="grant" role="tab" aria-selected="false" type="button">Grant</button>
           <button data-exp="education" role="tab" aria-selected="false" type="button">Education</button>
         </div>
-      </div>
 
-      <ul class="xp-stats rv" aria-label="Experience at a glance">
-        <li><b>01</b><span>Venture founded</span></li>
-        <li><b>01</b><span>DevOps internship</span></li>
-        <li><b>01</b><span>Paper under review</span></li>
-        <li><b>2027</b><span>B.E. AI &amp; ML</span></li>
-      </ul>
-
-      <div class="exp-layout rv">
-        <ol class="exp-timeline" id="exp-timeline">
-          <li class="exp-item" data-cat="industry" data-kind="Internship">
-            <div class="exp-dot" aria-hidden="true"></div>
-            <div class="exp-head">
-              <span class="mono acc">DevOps Intern · <a href="https://intellectaflow.com/" target="_blank" rel="noopener">Intellectaflow LLP ↗</a></span>
-              <span class="mono mut">2026 – 2027 · DevOps</span>
-            </div>
+        <ol class="timeline" id="timeline">
+          <li data-cat="industry">
+            <div class="when"><span class="acc">DevOps intern · Intellectaflow LLP</span><span class="mut">2026 –
+                2027</span></div>
             <h3>Intellectaflow LLP</h3>
-            <p class="exp-org">DevOps &amp; Infrastructure Automation</p>
-            <p class="exp-desc">Working on containerization, CI/CD pipelines, deployment reliability, and observability workflows in production environments.</p>
-            <div class="exp-tags mono"><span>Docker</span><span>CI/CD</span><span>Linux</span><span>Observability</span></div>
+            <p class="org">DevOps &amp; infrastructure automation</p>
+            <p class="desc">Working on containerization, CI/CD pipelines, deployment reliability, and observability
+              workflows in production environments.</p>
+            <div class="tagrow"><span>Docker</span><span>CI/CD</span><span>Linux</span><span>Observability</span></div>
           </li>
-
-          <li class="exp-item" data-cat="showcase" data-kind="Showcase">
-            <div class="exp-dot" aria-hidden="true"></div>
-            <div class="exp-head">
-              <span class="mono acc">Bengaluru Tech Summit 2026</span>
-              <span class="mono mut">2026 · Sponsored by IIITB</span>
-            </div>
-            <h3>ARIS Showcase — Bengaluru Tech Summit 2026</h3>
-            <p class="exp-org">Sylvedha LLP · Stall Sponsored by IIIT Bangalore</p>
-            <p class="exp-desc">Exhibited ARIS by Sylvedha at Bengaluru Tech Summit 2026 through a dedicated stall sponsored by IIIT Bangalore (IIITB), demonstrating live dual-ESP32 field telemetry and the Android app.</p>
-            <div class="exp-tags mono"><span>Bengaluru Tech Summit 2026</span><span>IIITB Sponsored</span><span>ARIS</span></div>
+          <li data-cat="industry">
+            <div class="when"><span class="acc">CEO &amp; co-founder · Startup</span><span class="mut">Jan 2026 –
+                present · MITE incubation</span></div>
+            <h3>Sylvedha LLP: ARIS &amp; embedded R&amp;D</h3>
+            <p class="org">AgriTech · 7 ESP32 subsystems &amp; cloud pipelines</p>
+            <p class="desc">Architected and deployed 7 ESP32-based IoT subsystems integrating 10+ sensors, RS485,
+              automated irrigation and lighting, Cloudflare Workers ingestion and validation, Telegram failure alerts,
+              and 3 real-time React and Python dashboards.</p>
+            <div class="tagrow"><span>ESP32</span><span>RS485</span><span>Cloudflare
+                Workers</span><span>React</span><span>Python</span></div>
           </li>
-
-          <li class="exp-item" data-cat="research" data-kind="Research">
-            <div class="exp-dot" aria-hidden="true"></div>
-            <div class="exp-head">
-              <span class="mono acc">Co-Author · Major Project &amp; Paper</span>
-              <span class="mono mut">2025 – 2026</span>
+          <li data-cat="showcase">
+            <div class="when"><span class="acc">Bengaluru Tech Summit 2026</span><span class="mut">Stall sponsored by
+                IIIT Bangalore</span></div>
+            <h3>ARIS showcase</h3>
+            <p class="org">Sylvedha LLP</p>
+            <p class="desc">Exhibited ARIS at Bengaluru Tech Summit 2026, demonstrating live dual-ESP32 field telemetry
+              and the Android app.</p>
+            <div class="tagrow"><span>Bengaluru Tech Summit 2026</span><span>IIITB sponsored</span><span>ARIS</span>
             </div>
-            <h3>Probabilistic Cascading Failure RCA</h3>
-            <p class="exp-org">OpenTelemetry · Neo4j · Reversed PageRank · LLM</p>
-            <p class="exp-desc">Built an observability-driven failure prediction and RCA system for Docker microservices using OpenTelemetry, Prometheus, Grafana, Jaeger, Neo4j, Isolation Forest + Dynamic Z-Score, probabilistic graph propagation, and an evidence-constrained LLM layer.</p>
-            <div class="exp-tags mono"><span>OpenTelemetry</span><span>Neo4j</span><span>Python</span><span>Docker</span><span>React</span></div>
           </li>
-
-          <li class="exp-item" data-cat="industry" data-kind="Co-founder">
-            <div class="exp-dot" aria-hidden="true"></div>
-            <div class="exp-head">
-              <span class="mono acc">CEO &amp; Co-Founder · Startup</span>
-              <span class="mono mut">Jan 2026 – Present · MITE Incubation</span>
-            </div>
-            <h3>Sylvedha LLP — ARIS &amp; Embedded R&amp;D</h3>
-            <p class="exp-org">AgriTech · 7 ESP32 Subsystems &amp; Cloud Pipelines</p>
-            <p class="exp-desc">Architected and deployed 7 ESP32-based IoT subsystems integrating 10+ sensors, RS485, automated irrigation/lighting, Cloudflare Workers ingestion/validation, Telegram failure alerts, and 3 real-time React + Python dashboards (ARIS, PIE-auto, Field Sync, Garden Sync).</p>
-            <div class="exp-tags mono"><span>ESP32</span><span>RS485</span><span>Cloudflare Workers</span><span>React</span><span>Python</span></div>
+          <li data-cat="showcase">
+            <div class="when"><span class="acc">NAIN Innovation Conclave</span><span class="mut">2025 · IIIT
+                Bangalore</span></div>
+            <h3>NutriTech at the NAIN Innovation Conclave</h3>
+            <p class="org">NutriTech · project under Sylvedha LLP</p>
+            <p class="desc">Presented NutriTech, pitching the smart agriculture platform to founders and mentors and
+              gathering early product validation.</p>
+            <div class="tagrow"><span>IIIT Bangalore</span><span>NAIN Conclave</span><span>NutriTech</span></div>
           </li>
-
-          <li class="exp-item" data-cat="showcase" data-kind="Showcase">
-            <div class="exp-dot" aria-hidden="true"></div>
-            <div class="exp-head">
-              <span class="mono acc">IIIT Bangalore Showcase</span>
-              <span class="mono mut">2025 · NAIN Innovation Conclave</span>
-            </div>
-            <h3>NAIN Innovation Conclave — IIIT Bangalore</h3>
-            <p class="exp-org">NutriTech · Project under Sylvedha LLP</p>
-            <p class="exp-desc">Presented NutriTech at the NAIN Innovation Conclave, IIIT Bangalore, pitching the smart agriculture platform to founders and mentors and gathering early product validation.</p>
-            <div class="exp-tags mono"><span>IIIT Bangalore</span><span>NAIN Conclave</span><span>NutriTech</span></div>
+          <li data-cat="research">
+            <div class="when"><span class="acc">Co-author · major project &amp; paper</span><span class="mut">2025 –
+                2026</span></div>
+            <h3>Probabilistic cascading failure RCA</h3>
+            <p class="org">OpenTelemetry · Neo4j · reversed PageRank · LLM</p>
+            <p class="desc">An observability-driven failure prediction and RCA system for Docker microservices, using
+              Isolation Forest with dynamic Z-score, probabilistic graph propagation, and an evidence-constrained LLM
+              layer.</p>
+            <div class="tagrow">
+              <span>OpenTelemetry</span><span>Neo4j</span><span>Python</span><span>Docker</span><span>React</span></div>
           </li>
-
-          <li class="exp-item" data-cat="grant" data-kind="Grant">
-            <div class="exp-dot" aria-hidden="true"></div>
-            <div class="exp-head">
-              <span class="mono acc">₹4 Lakhs Govt. Funding</span>
-              <span class="mono mut">2025 · NAIN 2.0 · KITS</span>
-            </div>
-            <h3>NAIN 2.0 Grant — Govt. of Karnataka</h3>
-            <p class="exp-org">Karnataka Startup Policy 2022–27 · KITS &amp; MITE NAIN Cell</p>
-            <p class="exp-desc">Secured approval and ₹4 Lakhs funding under NAIN 2.0 (supported by KITS, Dept. of Electronics, IT, BT &amp; ST, Govt. of Karnataka) for NutriTech: AI-Powered Smart Agriculture Monitoring and Advisory System.</p>
-            <div class="exp-tags mono"><span>₹4L Grant</span><span>NAIN 2.0</span><span>KITS</span><span>Govt. of Karnataka</span></div>
+          <li data-cat="grant">
+            <div class="when"><span class="acc">₹4 lakh government funding</span><span class="mut">2025 · NAIN 2.0 ·
+                KITS</span></div>
+            <h3>NAIN 2.0 grant, Govt. of Karnataka</h3>
+            <p class="org">Karnataka Startup Policy 2022–27 · KITS &amp; MITE NAIN Cell</p>
+            <p class="desc">Secured approval and ₹4 lakh funding under NAIN 2.0 for NutriTech: AI-powered smart
+              agriculture monitoring and advisory.</p>
+            <div class="tagrow"><span>₹4L grant</span><span>NAIN 2.0</span><span>KITS</span><span>Govt. of
+                Karnataka</span></div>
           </li>
-
-          <li class="exp-item" data-cat="industry" data-kind="Project Lead">
-            <div class="exp-dot" aria-hidden="true"></div>
-            <div class="exp-head">
-              <span class="mono acc">Team Manager &amp; System Engineer</span>
-              <span class="mono mut">2024 · AgriTech</span>
-            </div>
+          <li data-cat="industry">
+            <div class="when"><span class="acc">Team manager &amp; system engineer</span><span class="mut">2024 ·
+                AgriTech</span></div>
             <h3>NutriTech</h3>
-            <p class="exp-org">Controlled Environment Experimental Platform · Sylvedha LLP</p>
-            <p class="exp-desc">Led system architecture, CAD, and hardware-software integration for an experimental controlled-environment agricultural chamber with ESP32 sensors, Python, Streamlit, Flask, React, MySQL, and a live webcam feed.</p>
-            <div class="exp-tags mono"><span>ESP32</span><span>CAD</span><span>Flask</span><span>Streamlit</span><span>MySQL</span></div>
+            <p class="org">Controlled environment experimental platform · Sylvedha LLP</p>
+            <p class="desc">Led system architecture, CAD, and hardware-software integration for an experimental
+              controlled-environment chamber with ESP32 sensors, Streamlit, Flask, React, MySQL, and a live webcam feed.
+            </p>
+            <div class="tagrow">
+              <span>ESP32</span><span>CAD</span><span>Flask</span><span>Streamlit</span><span>MySQL</span></div>
           </li>
-
-          <li class="exp-item" data-cat="industry" data-kind="Internship">
-            <div class="exp-dot" aria-hidden="true"></div>
-            <div class="exp-head">
-              <span class="mono acc">Project Intern</span>
-              <span class="mono mut">Jul 2024 – Oct 2024 · Karkala</span>
+          <li data-cat="industry">
+            <div class="when"><span class="acc">Project intern</span><span class="mut">Jul – Oct 2024 · Karkala</span>
             </div>
             <h3>Saara IT Solutions Pvt. Ltd.</h3>
-            <p class="exp-org">Software Development · ASP.NET MVC (C#)</p>
-            <p class="exp-desc">Developed an HR Management System (HRMS) using ASP.NET MVC (C#), working across feature integration, debugging, testing, and the professional software development lifecycle.</p>
-            <div class="exp-tags mono"><span>ASP.NET MVC</span><span>C#</span><span>SQL</span><span>SDLC</span></div>
+            <p class="org">Software development · ASP.NET MVC (C#)</p>
+            <p class="desc">Developed an HR management system using ASP.NET MVC, working across feature integration,
+              debugging, testing, and the software development lifecycle.</p>
+            <div class="tagrow"><span>ASP.NET MVC</span><span>C#</span><span>SQL</span><span>SDLC</span></div>
           </li>
-
-          <li class="exp-item" data-cat="education" data-kind="Education">
-            <div class="exp-dot" aria-hidden="true"></div>
-            <div class="exp-head">
-              <span class="mono acc">B.E. AI &amp; ML · CGPA 7.9/10</span>
-              <span class="mono mut">2023 – Present · Moodbidri</span>
-            </div>
+          <li data-cat="industry">
+            <div class="when"><span class="acc">AI/ML intern</span><span class="mut">Internship</span></div>
+            <h3>Cikitsa.ai</h3>
+            <p class="org">Applied machine learning in healthcare</p>
+            <p class="desc">Worked on designing and refining models for smart diagnostics and patient data handling,
+              building a real-world understanding of applied AI pipelines.</p>
+          </li>
+          <li data-cat="education">
+            <div class="when"><span class="acc">B.E. AI &amp; ML · CGPA 7.9 / 10</span><span class="mut">2023 – present
+                · Moodbidri</span></div>
             <h3>Mangalore Institute of Technology &amp; Engineering</h3>
-            <p class="exp-org">Dept. of Artificial Intelligence &amp; Machine Learning</p>
-            <p class="exp-desc">MSME Hackathon 5.0 Round 1 Finalist (2025), Smart India Hackathon (SIH) Internal Shortlist (2024 &amp; 2025), SAP HackFest (2024), and MITE-FIRST Innovation Bootcamp.</p>
-            <div class="exp-tags mono"><span>CGPA 7.9</span><span>MSME Finalist</span><span>SIH 2024/25</span><span>SAP HackFest</span></div>
+            <p class="org">Dept. of Artificial Intelligence &amp; Machine Learning</p>
+            <p class="desc">MSME Hackathon 5.0 Round 1 finalist (2025), Smart India Hackathon internal shortlist (2024
+              &amp; 2025), SAP HackFest (2024), and MITE-FIRST Innovation Bootcamp.</p>
+            <div class="tagrow"><span>CGPA 7.9</span><span>MSME finalist</span><span>SIH 2024/25</span><span>SAP
+                HackFest</span></div>
           </li>
-
-          <li class="exp-item" data-cat="education" data-kind="Education">
-            <div class="exp-dot" aria-hidden="true"></div>
-            <div class="exp-head">
-              <span class="mono acc">12th (PUC) · P.C.M.C.</span>
-              <span class="mono mut">2021 – 2023 · Karkala</span>
-            </div>
+          <li data-cat="education">
+            <div class="when"><span class="acc">12th (PUC) · P.C.M.C.</span><span class="mut">2021 – 2023 ·
+                Karkala</span></div>
             <h3>Karkala Jnanasudha P.U. College</h3>
-            <p class="exp-org">Pre-University · Physics, Chemistry, Mathematics, Computer Science</p>
-            <p class="exp-desc">Completed P.C.M.C. stream with 89.5% aggregate.</p>
-            <div class="exp-tags mono"><span>89.5%</span><span>P.C.M.C.</span></div>
+            <p class="org">Physics, chemistry, mathematics, computer science</p>
+            <p class="desc">Completed the P.C.M.C. stream with 89.5% aggregate.</p>
           </li>
-
-          <li class="exp-item" data-cat="education" data-kind="Education">
-            <div class="exp-dot" aria-hidden="true"></div>
-            <div class="exp-head">
-              <span class="mono acc">SSLC (10th)</span>
-              <span class="mono mut">2018 – 2021 · Karkala</span>
-            </div>
+          <li data-cat="education">
+            <div class="when"><span class="acc">SSLC (10th)</span><span class="mut">2018 – 2021 · Karkala</span></div>
             <h3>Karkala Jnanasudha English Medium High School</h3>
-            <p class="exp-org">Secondary Schooling</p>
-            <p class="exp-desc">Completed SSLC (10th) with 96.96%.</p>
-            <div class="exp-tags mono"><span>96.96%</span><span>SSLC</span></div>
+            <p class="org">Secondary schooling</p>
+            <p class="desc">Completed SSLC with 96.96%.</p>
           </li>
         </ol>
 
-        <aside class="exp-bench" aria-labelledby="playbook-title">
-          <div class="exp-bench-head">
-            <div class="exp-bench-heading">
-              <h3 id="playbook-title">Engineering playbook</h3>
-              <p>Research, design, implementation, and validation; each stage has a defined output.</p>
-            </div>
-            <span class="pb-phase-count">4 delivery stages</span>
-          </div>
-          <div class="exp-bench-body" id="playbook-body">
-            <div class="pb-tabs" id="pb-tabs" role="tablist" aria-label="Engineering playbook phases">
-              <button class="active" id="pb-tab-0" role="tab" aria-selected="true" aria-controls="pb-detail"
-                type="button">Discover</button>
-              <button id="pb-tab-1" role="tab" aria-selected="false" aria-controls="pb-detail"
-                type="button">Design</button>
-              <button id="pb-tab-2" role="tab" aria-selected="false" aria-controls="pb-detail"
-                type="button">Build</button>
-              <button id="pb-tab-3" role="tab" aria-selected="false" aria-controls="pb-detail"
-                type="button">Deliver</button>
-            </div>
-            <section id="pb-detail" class="pb-detail" role="tabpanel" aria-labelledby="pb-tab-0" tabindex="0">
-              <div class="pb-detail-head">
-                <span id="pb-phase-label">Discover</span>
-                <span>Engineering playbook</span>
-              </div>
-              <h4 id="pb-detail-title">Define the outcome first.</h4>
-              <p class="pb-detail-summary" id="pb-detail-summary">Understand the audience, context, and constraints
-                before deciding what to build.</p>
-              <div class="pb-detail-grid">
-                <div><span>Activities</span>
-                  <p id="pb-actions">Research user needs, review existing workflows, and agree on measurable goals.</p>
-                </div>
-                <div><span>Deliverable</span>
-                  <p id="pb-output">A prioritized brief with scope, constraints, and acceptance criteria.</p>
-                </div>
-              </div>
-              <p class="pb-quality"><span>Quality bar</span><span id="pb-quality">Every requirement connects to a real
-                  need and a way to verify it.</span></p>
-            </section>
-            <section class="pb-creds" aria-labelledby="pb-creds-title">
-              <div class="pb-creds-heading">
-                <h4 id="pb-creds-title">Credentials &amp; milestones</h4>
-                <span>Selected proof</span>
-              </div>
-              <ul class="pb-cred-list">
-                <li><div><b>Bengaluru Tech Summit 2026</b><span>ARIS Stall · Sponsored by IIITB</span></div></li>
-                <li><div><b>NAIN 2.0 Grant · IIITB</b><span>₹4L KITS Funding · NutriTech Showcase</span></div></li>
-                <li><div><b>DeepLearning.AI (Feb 2025)</b><span>Neural Networks &amp; Deep Learning</span></div></li>
-                <li><div><b>IBM · Coursera (Jan 2025)</b><span>Exploratory Data Analysis for ML</span></div></li>
-              </ul>
-            </section>
-          </div>
-        </aside>
       </div>
     </section>
 
-    <!-- 04: PROFILE & STACK -->
-    <section id="about" class="sec about">
-      <div class="spec rv">
-        <p class="mono mut" data-scr>04 — Profile &amp; Stack</p>
-        <h2>An engineer who <em>ships the full stack.</em></h2>
-        <p class="lede">I design around the joins between layers: how a device reports, services reason about its data,
-          operations keep it healthy, and people make sense of the result. Everything below is what I’ve tried and worked with across software, hardware, and 3D.</p>
-        <div class="kp">
+    <section id="about" class="chapter">
+      <div class="chapter-in">
+        <span class="kicker" data-reveal>Profile &amp; stack</span>
+        <h2 data-reveal>An engineer who <em>ships the full stack.</em></h2>
+        <p class="chapter-lede" data-reveal>I design around the joins between layers: how a device reports, services
+          reason about its data, operations keep it healthy, and people make sense of the result.</p>
+        <blockquote class="quip" data-reveal>“Yes, it looks like I clicked ‘Select all’ on the skills section. I didn't.
+          I've just worked with a lot of these. Do I know everything about each? No. But ‘I don't know how yet’ is a
+          temporary condition. Give me a problem, a deadline and the documentation. I'll manage the rest. Probably.”
+        </blockquote>
+
+        <div class="kp" data-reveal>
           <div><b>33</b><small>public repositories</small></div>
           <div><b>10</b><small>featured systems</small></div>
-          <div><b>345</b><small>RCA suite tests</small></div>
+          <div><b>₹4L</b><small>NAIN 2.0 govt. grant</small></div>
           <div><b>1</b><small>paper under review</small></div>
         </div>
-        <dl>
-          <dt>Languages</dt><dd>C, C++, Python, TypeScript, JavaScript, C#, Kotlin</dd>
-          <dt>Frontend</dt><dd>React 19, Vite, Tailwind, Three.js, Streamlit</dd>
-          <dt>Backend</dt><dd>Node.js, Flask, Express, ASP.NET MVC, Cloudflare Workers</dd>
-          <dt>Mobile</dt><dd>Kotlin (Jetpack Compose), Flutter</dd>
-          <dt>Data &amp; Graph</dt><dd>PostgreSQL, MySQL, SQLite, MongoDB, Supabase, Neo4j</dd>
-          <dt>Observability &amp; ML</dt><dd>OpenTelemetry, Prometheus, Grafana, Jaeger, scikit-learn, Local LLMs</dd>
-          <dt>Embedded &amp; IoT</dt><dd>ESP32, Raspberry Pi, Arduino UNO, RS485, SIM7600X GSM</dd>
-          <dt>CAD &amp; 3D</dt><dd>Blender, Fusion 360 (enclosures, chamber &amp; product design)</dd>
-          <dt>Location</dt><dd>Karkala, Karnataka, India</dd>
-        </dl>
-      </div>
-      <div class="hudw rv">
-        <svg class="hud" viewBox="0 0 400 400" aria-label="Observe, detect, trace, explain">
-          <g class="r1">
-            <circle cx="200" cy="200" r="188" stroke-dasharray="1 10.2" style="stroke-width:7;stroke:#555" />
-          </g>
-          <g class="r2">
-            <circle cx="200" cy="200" r="160" stroke-dasharray="2 6" />
-            <circle cx="200" cy="40" r="4" class="af" />
-          </g>
-          <g class="r3">
-            <circle cx="200" cy="200" r="130" stroke-dasharray="300 517" style="stroke-width:2" />
-            <circle cx="200" cy="70" r="5" style="fill:#080909" />
-          </g>
-          <g class="r4">
-            <circle cx="200" cy="200" r="95" stroke-dasharray="40 14 4 14" />
-          </g>
-          <circle cx="200" cy="200" r="60" style="stroke:#555" />
-          <circle cx="200" cy="200" r="4" class="af" />
-          <path d="M200 0V400M0 200H400" style="stroke:#333" />
-          <text x="200" y="16" text-anchor="middle">01 SENSE</text><text x="392" y="204" text-anchor="end">02
-            BUILD</text><text x="200" y="394" text-anchor="middle">03 MODEL</text><text x="8" y="204">04 EXPLAIN</text>
-        </svg>
-      </div>
-    </section>
-    <!-- 05: ALSO BUILT -->
-    <section id="also" class="sec">
-      <div class="sh rv">
-        <p class="mono mut" data-scr>05 — Also Built</p>
-        <h2>Smaller <em>experiments.</em></h2>
-      </div>
-      <ul class="idx rv">
-        <li><a href="https://github.com/Royson-salis-18/Recent-anime-release-app" target="_blank" rel="noopener"><span
-              class="mono">01</span><b>Anime Release Tracker</b><em>Desktop Tkinter app pulling live releases and
-              posters from the Kitsu API</em><span class="mono">Python ↗</span></a></li>
-        <li><a href="https://github.com/Royson-salis-18/Bird-data-ML-app" target="_blank" rel="noopener"><span
-              class="mono">02</span><b>Bird Data ML</b><em>Machine learning classifier with an interactive Streamlit
-              visualization</em><span class="mono">ML ↗</span></a></li>
-        <li><a href="https://github.com/Royson-salis-18/agrichat-bot-using-dhenu-api" target="_blank"
-            rel="noopener"><span class="mono">03</span><b>AgriChat Bot</b><em>Agriculture Q&amp;A assistant built on the
-              Dhenu API</em><span class="mono">Python ↗</span></a></li>
-        <li><a href="https://github.com/Royson-salis-18/Arise-flutter-app" target="_blank" rel="noopener"><span
-              class="mono">04</span><b>Arise</b><em>Flutter habit tracker for daily self-development</em><span
-              class="mono">Flutter ↗</span></a></li>
-        <li><a href="https://github.com/Royson-salis-18/Nutritech-Dashboard" target="_blank" rel="noopener"><span
-              class="mono">05</span><b>NutriTech Dashboard</b><em>Telemetry dashboard and web interface for NutriTech
-              field units</em><span class="mono">Web ↗</span></a></li>
-        <li><a href="https://github.com/Royson-salis-18/kaggle-workshop" target="_blank" rel="noopener"><span
-              class="mono">06</span><b>Kaggle &amp; ML Notebooks</b><em>ML pipeline practice and feature engineering
-              notebooks in Jupyter</em><span class="mono">Notebooks ↗</span></a></li>
-      </ul>
-    </section>
 
-    <!-- 06: CONTACT + INTERACTIVE GLOBE -->
-    <section id="contact" class="sec contact">
-      <div class="contact__l">
-        <p class="mono mut rv" data-scr>06 — Contact</p>
-        <h2 class="rv">Systems that<br><em>hold up.</em></h2>
-        <p class="lede rv" style="margin-top:16px">Open to full-stack, systems, AI/ML, and DevOps roles or ambitious
-          collaborations.</p>
-        <a class="mail rv"
-          href="mailto:roysonsalis2005@gmail.com?subject=Engineering%20enquiry">roysonsalis2005@gmail.com</a>
-        <div class="soc mono rv">
-          <a href="https://github.com/Royson-salis-18" target="_blank" rel="noopener">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/royson-salis-3ab32628a/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a href="https://instagram.com/royson._" target="_blank" rel="noopener">Instagram ↗</a>
+        <div class="grid-2" data-reveal>
+          <article class="card"><span class="n">Specialty</span>
+            <h3>ML &amp; systems design</h3>
+            <p>Applied ML · RCA</p>
+            <p>Local LLMs · evaluation</p>
+            <p>Architecture · data flow</p>
+          </article>
+          <article class="card"><span class="n">Specialty</span>
+            <h3>Embedded systems</h3>
+            <p>ESP32 · firmware</p>
+            <p>Sensors · RS485</p>
+            <p>Connected edge devices</p>
+          </article>
+          <article class="card"><span class="n">Specialty</span>
+            <h3>Full-stack &amp; DevOps</h3>
+            <p>React · TypeScript</p>
+            <p>Node · Python · Kotlin</p>
+            <p>Docker · CI/CD · Linux</p>
+          </article>
+        </div>
+
+        <div class="stk-header" data-reveal>
+          <span class="kicker">Toolkit</span>
+          <p class="stk-note">Things I’ve worked with and tried across hardware, AI, cloud and full-stack builds.</p>
+        </div>
+        <div class="stk-grid" data-reveal>
+          <div class="stk-box"><span class="stk-k">Languages</span>
+            <div class="stk-pills"><span class="hot">Python</span><span
+                class="hot">TypeScript</span><span>JavaScript</span><span>C</span><span>C++</span><span>C#</span><span>Kotlin</span>
+            </div>
+          </div>
+          <div class="stk-box"><span class="stk-k">Frontend</span>
+            <div class="stk-pills"><span class="hot">React 19</span><span>Vite</span><span>Tailwind</span><span
+                class="hot">Three.js</span><span class="hot">Streamlit</span></div>
+          </div>
+          <div class="stk-box"><span class="stk-k">Backend</span>
+            <div class="stk-pills"><span class="hot">Node.js</span><span>Flask</span><span>Express</span><span>ASP.NET
+                MVC</span><span>Cloudflare Workers</span></div>
+          </div>
+          <div class="stk-box"><span class="stk-k">Mobile</span>
+            <div class="stk-pills"><span class="hot">Kotlin · Compose</span><span>Flutter</span></div>
+          </div>
+          <div class="stk-box"><span class="stk-k">DevOps &amp; cloud</span>
+            <div class="stk-pills"><span class="hot">AWS</span><span
+                class="hot">Docker</span><span>SSH</span><span>CI/CD</span><span>Linux Servers</span></div>
+          </div>
+          <div class="stk-box"><span class="stk-k">Observability &amp; ML</span>
+            <div class="stk-pills"><span class="hot">Grafana</span><span class="hot">Prometheus</span><span
+                class="hot">Loki</span><span class="hot">OpenTelemetry</span><span>Jaeger</span><span>scikit-learn</span><span>Local
+                LLMs</span></div>
+          </div>
+          <div class="stk-box"><span class="stk-k">Data &amp; graph</span>
+            <div class="stk-pills"><span
+                class="hot">PostgreSQL</span><span>Neo4j</span><span>MySQL</span><span>SQLite</span><span>MongoDB</span><span>Supabase</span>
+            </div>
+          </div>
+          <div class="stk-box"><span class="stk-k">Embedded &amp; IoT</span>
+            <div class="stk-pills"><span class="hot">ESP32</span><span class="hot">Raspberry Pi</span><span>RS485</span><span>SIM7600X
+                GSM</span><span>Arduino UNO</span></div>
+          </div>
+          <div class="stk-box"><span class="stk-k">CAD &amp; 3D</span>
+            <div class="stk-pills"><span class="hot">Fusion 360</span><span
+                class="hot">Blender</span><span>Enclosures</span><span>Growth chambers</span></div>
+          </div>
+          <div class="stk-box"><span class="stk-k">Operating systems</span>
+            <div class="stk-pills"><span class="hot">Linux</span><span>macOS</span><span>Windows</span></div>
+          </div>
         </div>
       </div>
-      <div class="gw">
-        <canvas id="globe"
-          aria-label="Interactive wireframe globe. Click the red marker on Karkala to open a local map."></canvas>
-        <p class="mono mut gh">Drag to spin · click the red Karkala marker to open the local map · arcs link nearby tech
-          hubs</p>
-      </div>
-      <div class="tb mono rv">
-        <div><small>Title</small>Royson Salis — Systems &amp; Full-Stack</div>
-        <div><small>Location</small>Karkala, IN (13.21° N)</div>
-        <div><small>Shortcuts</small>[B] Blueprint · [/] Jump</div>
-        <div><small>Sheet</small>01 / 01</div>
+    </section>
+
+    <section id="interests" class="chapter">
+      <div class="chapter-in">
+        <span class="kicker" data-reveal>Interests</span>
+        <h2 data-reveal>Complex systems <em>&amp; real-world builds.</em></h2>
+        <p class="chapter-lede" data-reveal>Exploring how architecture, motion, hardware, and custom logic come together
+          into practical tools.</p>
+        <div class="grid-2" data-reveal>
+          <article class="card"><span class="n">01</span>
+            <h3>Complex systems &amp; architecture</h3>
+            <p>Mapping how services, data flows, and failure boundaries fit together cleanly before writing the code.</p>
+          </article>
+          <article class="card"><span class="n">02</span>
+            <h3>3D graphics &amp; interactive motion</h3>
+            <p>Exploring real-time 3D visuals, CAD-inspired layouts, and fluid site animations that make technical
+              interfaces intuitive.</p>
+          </article>
+          <article class="card"><span class="n">03</span>
+            <h3>Hardware, robotics &amp; embedded ML</h3>
+            <p>Working close to sensors, microcontrollers, and robotics — pairing physical hardware with lightweight
+              on-device ML.</p>
+          </article>
+          <article class="card"><span class="n">04</span>
+            <h3>Custom logic &amp; algorithms</h3>
+            <p>Building decision logic and algorithms from first principles rather than treating every problem as a black
+              box.</p>
+          </article>
+          <article class="card wide"><span class="n">05</span>
+            <h3>End-to-end real-world solutions</h3>
+            <p>Taking ideas from early prototype to deployed software and hardware for everyday problems — including
+              practical agri-tech systems when the field calls for it.</p>
+          </article>
+        </div>
+        <p class="bigline" data-reveal>“Build from first principles, test in the real world, keep the interface honest.”</p>
       </div>
     </section>
+
+    <!-- ============ OFF-SCRIPT ============ -->
+    <section id="joke" class="chapter joke">
+      <div class="chapter-in">
+        <span class="kicker" data-reveal>Off-script</span>
+        <p class="joke-text"
+          data-text="“Most of my best debugging happens somewhere between a terminal, a breadboard, and a 3D viewport at 1 AM. Half the time it’s a missing config flag, the other half it’s a loose wire on pin 14. Either way, you learn how the whole stack actually behaves—not just how the docs say it should.”">
+          “Most of my best debugging happens somewhere between a terminal, a breadboard, and a 3D viewport at 1 AM. Half
+          the time it’s a missing config flag, the other half it’s a loose wire on pin 14. Either way, you learn how the
+          whole stack actually behaves—not just how the docs say it should.”</p>
+        <p class="joke-sign" data-reveal>Royson · somewhere between software &amp; hardware</p>
+      </div>
+    </section>
+
+    <section id="also" class="chapter">
+      <div class="chapter-in">
+        <span class="kicker" data-reveal>Also built &amp; certifications</span>
+        <h2 data-reveal>Smaller <em>experiments &amp; certs.</em></h2>
+        <ul class="idx" data-reveal>
+          <li><a href="https://github.com/Royson-salis-18/Recent-anime-release-app" target="_blank" rel="noopener"><span
+                class="label">01 · Python ↗</span><b>Anime Release Tracker</b><em>Desktop Tkinter app pulling live
+                releases and posters from the Kitsu API</em></a></li>
+          <li><a href="https://github.com/Royson-salis-18/Bird-data-ML-app" target="_blank" rel="noopener"><span
+                class="label">02 · ML ↗</span><b>Bird Data ML</b><em>Machine learning classifier with an interactive
+                Streamlit visualization</em></a></li>
+          <li><a href="https://github.com/Royson-salis-18/agrichat-bot-using-dhenu-api" target="_blank"
+              rel="noopener"><span class="label">03 · Python ↗</span><b>AgriChat Bot</b><em>Agriculture Q&amp;A
+                assistant built on the Dhenu API</em></a></li>
+          <li><a href="https://github.com/Royson-salis-18/Arise-flutter-app" target="_blank" rel="noopener"><span
+                class="label">04 · Flutter ↗</span><b>Arise</b><em>Flutter habit tracker for daily
+                self-development</em></a></li>
+          <li><a href="https://github.com/Royson-salis-18/Nutritech-Dashboard" target="_blank" rel="noopener"><span
+                class="label">05 · Web ↗</span><b>NutriTech Dashboard</b><em>Telemetry dashboard and web interface for
+                NutriTech field units</em></a></li>
+          <li><a href="https://github.com/Royson-salis-18/kaggle-workshop" target="_blank" rel="noopener"><span
+                class="label">06 · Notebooks ↗</span><b>Kaggle &amp; ML notebooks</b><em>ML pipeline practice and
+                feature engineering notebooks in Jupyter</em></a></li>
+        </ul>
+        <div class="certs-strip" data-reveal aria-label="Certifications">
+          <div class="cert-item"><span>DeepLearning.AI</span><b>Neural Networks &amp; Deep Learning</b><small>Feb
+              2025</small></div>
+          <div class="cert-item"><span>IBM · Coursera</span><b>Exploratory Data Analysis for ML</b><small>Jan
+              2025</small></div>
+          <div class="cert-item"><span>Short courses</span><b>AI pipelines, IoT &amp; modern
+              web</b><small>Ongoing</small></div>
+          <div class="cert-item"><span>In progress</span><b>AWS &amp; GCP cloud certifications</b><small>Target
+              2026</small></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>Royson Salis · Karkala, India · v2.27</span>
+      <a href="v1.5.3.html" data-open-legacy>v1.5.3 Archive ↗</a>
+      <a href="mailto:roysonsalis2005@gmail.com?subject=Engineering%20enquiry">Email</a>
+      <a href="https://github.com/Royson-salis-18" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="#top">Back to top ↑</a>
+    </footer>
   </main>
-  <button class="totop mono" id="totop" type="button" aria-label="Back to top">↑ Top</button>
-  <div id="md" hidden role="dialog" aria-modal="true" aria-label="Project details">
-    <div class="mp" id="mp"></div>
-  </div>
+
+  <!-- Local map (old site): opens from the Karkala marker -->
   <div id="map" role="dialog" aria-modal="true" aria-hidden="true"
     aria-label="Blueprint map of Karkala and the Indian west coast">
     <canvas id="mc"></canvas>
@@ -573,15 +710,54 @@
     <div class="mctl mono"><button class="hb" id="mz1" type="button" aria-label="Zoom in">＋</button><button class="hb"
         id="mz2" type="button" aria-label="Zoom out">－</button><button class="hb" id="mh"
         type="button">India</button><button class="hb" id="mm" type="button">Karkala</button></div>
-    <div class="minfo mono">Karkala · 13.215°N 74.9925°E. OpenStreetMap road data · scroll or pinch to zoom · drag to
-      pan · Esc to return.</div>
+    <div class="minfo mono">Karkala · 13.215°N 74.9925°E. Scroll or pinch to zoom · drag to pan · Esc to return.</div>
   </div>
-  <script src="js/globe-data.js" defer></script>
-  <script src="js/helpers.js" defer></script>
-  <script src="js/hero-system.js" defer></script>
-  <script src="js/plates.js" defer></script>
-  <script src="js/globe-map.js" defer></script>
-  <script src="js/ui.js" defer></script>
+  <!-- Plate modal: the interactive 3D model -->
+  <div id="md" hidden role="dialog" aria-modal="true" aria-label="Project plate">
+    <div class="mp" id="mp"></div>
+  </div>
+
+<div class="film" id="film" role="toolbar" aria-label="Film mode">
+  <button class="fbtn" id="fMode" type="button" aria-pressed="false">Film mode</button>
+  <span class="fctl">
+    <button class="fbtn" id="fPlay" type="button" aria-pressed="false">Play</button>
+    <button class="fbtn" id="fSpeed" type="button" aria-label="Pace of the film">Slow</button>
+    <span class="fpct" id="fPct" aria-live="off">0%</span>
+  </span>
+  <span class="fbar"><span class="ffill" id="fFill"></span></span>
+</div>
+
+<button class="totop" id="totop" type="button" aria-label="Back to top">↑ Top</button>
+
+<!-- Legacy v1.5.3 Archive Overlay -->
+<div id="legacy-archive" class="legacy-modal" hidden role="dialog" aria-modal="true" aria-hidden="true" aria-label="Portfolio v1.5.3 Archive">
+  <div class="legacy-bar">
+    <div class="legacy-title"><i>v1.5.3</i><span>Legacy Bento &amp; Playbook Portfolio</span></div>
+    <div class="legacy-actions">
+      <a href="v1.5.3.html" target="_blank" rel="noopener">Open standalone ↗</a>
+      <button type="button" class="legacy-close" id="legacy-close">Back to v2.27 ✕</button>
+    </div>
+  </div>
+  <iframe id="legacy-frame" class="legacy-frame" data-src="v1.5.3.html" title="Royson Salis Portfolio v1.5.3"></iframe>
+</div>
+
+<!-- Quick Jump Command Palette (/) -->
+<div id="cmd-palette" class="cmd-modal" hidden role="dialog" aria-modal="true" aria-hidden="true" aria-label="Quick jump shortcuts">
+  <div class="cmd-box">
+    <div class="cmd-head">
+      <span>/</span>
+      <input id="cmd-input" type="text" placeholder="Jump to section or action…" aria-label="Filter sections or actions">
+      <button id="cmd-close" type="button">Esc</button>
+    </div>
+    <ul class="cmd-list" id="cmd-list"></ul>
+  </div>
+</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="v2/js/script.js"></script>
+  <script src="v2/js/xr-interactive.js"></script>
+  <script src="v2/js/hero.js"></script>
+  <script src="v2/js/v2-shell.js"></script>
 </body>
 
 </html>

@@ -1068,8 +1068,12 @@ return{M,view}})();
     if (on !== finOn) { finOn = on; fin.classList.toggle('on', on); }
   };
 
+  let heroVisible = true;
+  new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; }, { threshold: 0 }).observe(cv);
+
   const f = ms => {
     requestAnimationFrame(f);
+    if (!heroVisible || window.heroPaused) return;
     const t = ms / 1000;
     const r = scene.getBoundingClientRect();
     const dist = Math.max(1, r.height - innerHeight);

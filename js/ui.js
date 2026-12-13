@@ -178,3 +178,6 @@ let cur='';const up=()=>{const l=document.querySelector('.rs-nav a.active');if(l
 (()=>{const b=document.getElementById('totop');if(b){const f=()=>b.classList.toggle('on',scrollY>innerHeight*.9);addEventListener('scroll',f,{passive:true});f();b.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 if(matchMedia('(hover:hover)').matches)document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.cd,.rs-card,.exp-item');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
 document.documentElement.classList.add('ready')})();
+
+(()=>{const b=document.getElementById('rs-pause');if(!b)return;
+b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent=on?'Play 3D':'Pause 3D';window.heroPaused=on};})();
