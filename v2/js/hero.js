@@ -377,6 +377,7 @@
       e.preventDefault();
       dragging = true; rotating = e.shiftKey || e.altKey; moved = 0;
       sx = e.clientX; sy = e.clientY;
+      if (el.tabIndex >= 0) el.focus({ preventScroll: true });
       if (!rotating) {
         origL = el.offsetLeft; origT = el.offsetTop;
       }
@@ -425,14 +426,13 @@
     }, true);
     if (!el.matches('a,button,[tabindex]')) el.tabIndex = 0;
     el.addEventListener('keydown', (e) => {
-      if (e.key.toLowerCase() !== 'r' || e.ctrlKey || e.metaKey) return;
+      const axis = e.key.toLowerCase();
+      if (!e.shiftKey || !'xyz'.includes(axis) || e.ctrlKey || e.metaKey) return;
       e.preventDefault();
-      const step = e.shiftKey ? -10 : 10;
-      writeTilt(
-        readTilt('x') + (e.altKey ? 0 : step),
-        readTilt('y') + (e.altKey ? step : 0),
-        readTilt('z')
-      );
+      const step = e.altKey ? -10 : 10;
+      const angles = { x: readTilt('x'), y: readTilt('y'), z: readTilt('z') };
+      angles[axis] += step;
+      writeTilt(angles.x, angles.y, angles.z);
       el.style.zIndex = String(++topZ);
     });
   });

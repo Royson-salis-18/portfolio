@@ -134,6 +134,9 @@ body.nav-menu-open::after { content:""; position:fixed; inset:0; z-index:10009; 
   }
 }
 
+/* Keep the large project sheets clean: the scanning beam obscures the two hero models. */
+.hero-rig .sheet.a::after,.hero-rig .sheet.b::after { display:none !important; animation:none !important; }
+
 @media (min-width:821px) and (max-width:1400px) {
   .hero-rig .sheet.a { width:calc(50% - 12px); }
   .hero-rig .sheet.b { left:calc(50% + 12px); width:calc(50% - 12px); }

@@ -1,4 +1,4 @@
-/* Desktop-only, opt-in original synth score and scroll experience introduction. */
+/* Desktop-only, opt-in original phonk-leaning EDM score and scroll introduction. */
 (() => {
   const gate = document.getElementById('experience-gate');
   const toggle = document.getElementById('soundtrack-toggle');
@@ -23,13 +23,13 @@
       master = context.createGain();
       master.gain.value = 0;
       limiter = context.createDynamicsCompressor();
-      limiter.threshold.value = -10;
-      limiter.knee.value = 8;
-      limiter.ratio.value = 5;
+      limiter.threshold.value = -8;
+      limiter.knee.value = 6;
+      limiter.ratio.value = 8;
       limiter.attack.value = 0.004;
       limiter.release.value = 0.18;
       master.connect(limiter).connect(context.destination);
-      master.gain.setTargetAtTime(0.58, context.currentTime, 0.45);
+      master.gain.setTargetAtTime(0.76, context.currentTime, 0.45);
     }
     return true;
   };
@@ -61,6 +61,55 @@
     osc.start(at);
     osc.stop(at + 0.24);
   };
+  const bassHit = (frequency, at, duration = 0.28, accent = false) => {
+    const osc = context.createOscillator();
+    const filter = context.createBiquadFilter();
+    const amp = context.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(frequency, at);
+    osc.detune.setValueAtTime(accent ? -5 : 4, at);
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(accent ? 320 : 220, at);
+    filter.frequency.exponentialRampToValueAtTime(accent ? 720 : 420, at + 0.045);
+    filter.frequency.exponentialRampToValueAtTime(150, at + duration);
+    filter.Q.value = 1.8;
+    amp.gain.setValueAtTime(0.0001, at);
+    amp.gain.exponentialRampToValueAtTime(accent ? 0.2 : 0.15, at + 0.012);
+    amp.gain.exponentialRampToValueAtTime(0.0001, at + duration);
+    osc.connect(filter).connect(amp).connect(master);
+    osc.start(at);
+    osc.stop(at + duration + 0.025);
+    // A clean sub layer keeps the distorted mid-bass punchy on small speakers.
+    const sub = context.createOscillator();
+    const subAmp = context.createGain();
+    sub.type = 'sine';
+    sub.frequency.setValueAtTime(frequency / 2, at);
+    subAmp.gain.setValueAtTime(0.0001, at);
+    subAmp.gain.exponentialRampToValueAtTime(accent ? 0.16 : 0.12, at + 0.01);
+    subAmp.gain.exponentialRampToValueAtTime(0.0001, at + duration * 1.2);
+    sub.connect(subAmp).connect(master);
+    sub.start(at);
+    sub.stop(at + duration * 1.2 + 0.025);
+  };
+  const cowbell = (at, note = 0) => {
+    // Two short, inharmonic square-wave partials give the hook a phonk cowbell edge.
+    [560, 845].forEach((base, index) => {
+      const osc = context.createOscillator();
+      const filter = context.createBiquadFilter();
+      const amp = context.createGain();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(base * Math.pow(2, note / 12), at);
+      filter.type = 'bandpass';
+      filter.frequency.value = base * Math.pow(2, note / 12);
+      filter.Q.value = 3.2;
+      amp.gain.setValueAtTime(0.0001, at);
+      amp.gain.exponentialRampToValueAtTime(index ? 0.025 : 0.035, at + 0.004);
+      amp.gain.exponentialRampToValueAtTime(0.0001, at + 0.12);
+      osc.connect(filter).connect(amp).connect(master);
+      osc.start(at);
+      osc.stop(at + 0.135);
+    });
+  };
   const hat = (at, open = false) => {
     const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * 0.06), context.sampleRate);
     const data = buffer.getChannelData(0);
@@ -82,17 +131,18 @@
     const drop = bar >= 4;
     if (beat % 4 === 0) kick(at);
     if (beat % 2 === 0) hat(at, beat === 14);
+    if ([2, 6, 10, 14].includes(beat) && (bar % 2 === 1 || drop)) cowbell(at, [0, 3, 7, 10][(beat >> 2) % 4]);
     if (beat === 4 || beat === 12) {
       tone(178, at, 0.11, 'triangle', 0.055, 900);
       snare(at);
     }
     if (drop && beat % 4 === 2) tone(1320, at, 0.035, 'square', 0.012, 7800);
 
-    // Original minor-key electro: four-on-the-floor, a rounded bassline, then a brighter second-half drop.
+    // Original phonk-leaning EDM: hard four-on-the-floor, syncopated distorted bass and a cowbell hook.
     const roots = [55, 49, 65.41, 58.27];
     const root = roots[bar % roots.length];
-    const bassPattern = [0, null, 0, null, 7, null, 0, null, 3, null, 7, null, 10, null, 7, null];
-    if (bassPattern[beat] !== null) tone(root * Math.pow(2, bassPattern[beat] / 12), at, 0.22, 'sawtooth', 0.075, 360);
+    const bassPattern = [0, null, 0, null, 3, null, 7, null, 0, null, 10, null, 7, null, 3, null];
+    if (bassPattern[beat] !== null) bassHit(root * Math.pow(2, bassPattern[beat] / 12), at, drop ? 0.3 : 0.24, beat % 4 === 0);
     const arp = [0, 3, 7, 10, 12, 10, 7, 3];
     if (beat % 2 === 1) tone(root * 4 * Math.pow(2, arp[(beat >> 1) % arp.length] / 12), at, 0.14, 'triangle', 0.022, 5200);
     if (beat === 0 || (drop && beat === 8)) {
@@ -123,7 +173,7 @@
   };
   const updateButton = () => {
     toggle.setAttribute('aria-pressed', String(playing));
-    toggle.setAttribute('aria-label', playing ? 'Pause the original EDM soundtrack' : 'Play the original EDM soundtrack');
+    toggle.setAttribute('aria-label', playing ? 'Pause the original phonk EDM soundtrack' : 'Play the original phonk EDM soundtrack');
     const label = toggle.querySelector('.music-label');
     if (label) label.textContent = playing ? 'SOUND ON' : 'SOUND OFF';
     toggle.classList.toggle('is-playing', playing);
@@ -132,7 +182,7 @@
     if (!desktop.matches || !makeContext()) return false;
     await context.resume();
     master.gain.cancelScheduledValues(context.currentTime);
-    master.gain.setTargetAtTime(0.58, context.currentTime, 0.22);
+    master.gain.setTargetAtTime(0.76, context.currentTime, 0.22);
     nextStepAt = context.currentTime + 0.05;
     step = 0;
     playing = true;
@@ -155,7 +205,6 @@
   const closeGate = (target) => {
     if (gate.hidden) return;
     gate.hidden = true;
-    sessionStorage.setItem('rs-desktop-intro-seen', '1');
     document.body.classList.remove('intro-open');
     if (target) {
       document.querySelector(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -189,13 +238,16 @@
     requestAnimationFrame(() => window.scrollBy({ top: delta, behavior: 'smooth' }));
   });
   gate.addEventListener('keydown', (event) => {
-    if (!['ArrowDown', 'PageDown', ' '].includes(event.key)) return;
-    event.preventDefault();
-    closeGate();
-    requestAnimationFrame(() => window.scrollBy({ top: innerHeight * 0.72, behavior: 'smooth' }));
+    if (event.key === 'Tab' || event.key.startsWith('Arrow') || event.key === 'PageDown' || event.key === ' ') {
+      event.preventDefault();
+      closeGate();
+      requestAnimationFrame(() => window.scrollBy({ top: innerHeight * 0.72, behavior: 'smooth' }));
+      return;
+    }
+    if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) closeGate();
   });
   const showGate = () => {
-    if (!desktop.matches || sessionStorage.getItem('rs-desktop-intro-seen')) return;
+    if (!desktop.matches) return;
     gate.hidden = false;
     document.body.classList.add('intro-open');
     requestAnimationFrame(() => gate.querySelector('[data-gate-start]')?.focus({ preventScroll: true }));
