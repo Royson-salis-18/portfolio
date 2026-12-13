@@ -416,7 +416,12 @@
     el.addEventListener('keydown', (e) => {
       if (e.key.toLowerCase() !== 'r' || e.altKey || e.ctrlKey || e.metaKey) return;
       e.preventDefault();
-      const angle = Number(el.dataset.userRotate || 0) + (e.shiftKey ? -12 : 12);
+      let current = Number(el.dataset.userRotate || 0);
+      if (!el.dataset.userRotate) {
+        const parsed = Number.parseFloat(getComputedStyle(el).rotate);
+        if (Number.isFinite(parsed)) current = parsed;
+      }
+      const angle = current + (e.shiftKey ? -12 : 12);
       el.dataset.userRotate = String(angle);
       el.style.rotate = `${angle}deg`;
       el.style.zIndex = String(++topZ);

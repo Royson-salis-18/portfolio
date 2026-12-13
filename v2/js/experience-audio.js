@@ -70,23 +70,43 @@
     source.start(at);
   };
   const scheduleStep = (n, at) => {
-    const bar = Math.floor(n / 16) % 4;
+    const bar = Math.floor(n / 16) % 8;
     const beat = n % 16;
+    const drop = bar >= 4;
     if (beat % 4 === 0) kick(at);
     if (beat % 2 === 0) hat(at, beat === 14);
-    if (beat === 4 || beat === 12) tone(178, at, 0.11, 'triangle', 0.055, 900);
+    if (beat === 4 || beat === 12) {
+      tone(178, at, 0.11, 'triangle', 0.055, 900);
+      snare(at);
+    }
+    if (drop && beat % 4 === 2) tone(1320, at, 0.035, 'square', 0.012, 7800);
 
-    // A restrained, four-bar minor-key sequence: rounded bass and a soft, bright arp.
+    // Original minor-key electro: four-on-the-floor, a rounded bassline, then a brighter second-half drop.
     const roots = [55, 49, 65.41, 58.27];
-    const root = roots[bar];
+    const root = roots[bar % roots.length];
     const bassPattern = [0, null, 0, null, 7, null, 0, null, 3, null, 7, null, 10, null, 7, null];
     if (bassPattern[beat] !== null) tone(root * Math.pow(2, bassPattern[beat] / 12), at, 0.22, 'sawtooth', 0.075, 360);
     const arp = [0, 3, 7, 10, 12, 10, 7, 3];
     if (beat % 2 === 1) tone(root * 4 * Math.pow(2, arp[(beat >> 1) % arp.length] / 12), at, 0.14, 'triangle', 0.022, 5200);
-    if (beat === 0) {
+    if (beat === 0 || (drop && beat === 8)) {
       const chord = [root * 2, root * 2 * Math.pow(2, 3 / 12), root * 2 * Math.pow(2, 7 / 12)];
-      chord.forEach((hz) => tone(hz, at, 1.55, 'sine', 0.018, 1500));
+      chord.forEach((hz) => tone(hz, at, drop ? 0.42 : 1.55, drop ? 'sawtooth' : 'sine', drop ? 0.013 : 0.018, drop ? 2400 : 1500));
     }
+    if (drop && beat % 2 === 1) tone(root * 8 * Math.pow(2, arp[(beat >> 1) % arp.length] / 12), at, 0.19, 'sawtooth', 0.012, 6200);
+  };
+  const snare = (at) => {
+    const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * 0.14), context.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    const source = context.createBufferSource();
+    const filter = context.createBiquadFilter();
+    const amp = context.createGain();
+    filter.type = 'bandpass'; filter.frequency.value = 1900; filter.Q.value = 0.8;
+    amp.gain.setValueAtTime(0.12, at);
+    amp.gain.exponentialRampToValueAtTime(0.0001, at + 0.13);
+    source.buffer = buffer; source.connect(filter).connect(amp).connect(master);
+    source.start(at); source.stop(at + 0.145);
+    tone(145, at, 0.12, 'triangle', 0.045, 500);
   };
   const pump = () => {
     while (nextStepAt < context.currentTime + 0.12) {
@@ -126,6 +146,7 @@
   });
 
   const closeGate = (target) => {
+    if (gate.hidden) return;
     gate.hidden = true;
     sessionStorage.setItem('rs-desktop-intro-seen', '1');
     document.body.classList.remove('intro-open');
@@ -142,8 +163,29 @@
     await startMusic();
     closeGate();
   });
+  gate.addEventListener('click', () => closeGate());
+  gate.addEventListener('wheel', (event) => {
+    if (gate.hidden) return;
+    const delta = event.deltaY || 40;
+    closeGate();
+    requestAnimationFrame(() => window.scrollBy({ top: delta, behavior: 'smooth' }));
+  }, { passive: true });
+  let touchStartY = null;
+  gate.addEventListener('touchstart', (event) => { touchStartY = event.touches[0]?.clientY ?? null; }, { passive: true });
+  gate.addEventListener('touchend', (event) => {
+    if (gate.hidden || touchStartY == null) return;
+    const touchEndY = event.changedTouches[0]?.clientY ?? touchStartY;
+    const delta = touchStartY - touchEndY;
+    touchStartY = null;
+    if (Math.abs(delta) < 12) return;
+    closeGate();
+    requestAnimationFrame(() => window.scrollBy({ top: delta, behavior: 'smooth' }));
+  });
   gate.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeGate();
+    if (!['ArrowDown', 'PageDown', ' '].includes(event.key)) return;
+    event.preventDefault();
+    closeGate();
+    requestAnimationFrame(() => window.scrollBy({ top: innerHeight * 0.72, behavior: 'smooth' }));
   });
   const showGate = () => {
     if (!desktop.matches || sessionStorage.getItem('rs-desktop-intro-seen')) return;

@@ -257,14 +257,16 @@ wrap('solo',r=>{const nb=[...rect(.95,.05,-1,.8,.6),...rect(1.75,.05,-1,.8,.6),.
     stair.push(...circ(x+stepW/2,h+.035,sz-.22,.025,8));
   }
   stair.push(...pipe([[sx-.06,.05,sz-.37],[sx+7*stepW,.05+7*stepH,sz-.37]],.012,5,.12),...sg([sx-.06,.05,sz+.38],[sx+7*stepW,.05+7*stepH,sz+.38]));
-  const climber=[...sphere(0,1.42,0,.115,4,7),...box(0,1.0,0,.25,.42,.13),
+  const climbX=-1.43,climbY=-.13;
+  const climberLocal=[...sphere(0,1.42,0,.115,4,7),...box(0,1.0,0,.25,.42,.13),
     ...sg([0,1.25,0],[-.12,1.02,0]),...sg([-.12,1.02,0],[-.24,.84,.02]),
     ...sg([0,1.25,0],[.16,1.08,0]),...sg([.16,1.08,0],[.24,.91,.04]),
     ...sg([-.03,.79,0],[-.2,.47,.03]),...sg([-.2,.47,.03],[.02,.28,.12]),
     ...sg([.03,.79,0],[.22,.58,-.02]),...sg([.22,.58,-.02],[.3,.42,.1]),
     ...sg([-.1,1.16,0],[-.32,1.34,.02]),...sg([-.32,1.34,.02],[-.28,1.62,.03]),
     ...sg([.1,1.16,0],[.28,1.38,0]),...sg([.28,1.38,0],[.34,1.58,.02])];
-  r.parts.push(P('Ascending rank staircase',1,stair,[0,0,0]),P('Hunter climbing the rank stairs',1,climber,[-1.43,.17,sz]));
+  const climber=climberLocal.map((v,i)=>v+(i%3===0?climbX:i%3===1?climbY:sz));
+  r.parts.push(P('Ascending rank staircase',1,stair),P('Hunter climbing the rank stairs',1,climber));
   r.flows.push({pts:[[-3.2,.65,.5],[-2.75,.82,.5],[-2.52,.58,.5],[-2.28,1.08,.5],[-2.04,.98,.5],[-1.8,1.38,.5]],sp:.34,n:3,hot:1},
     {pts:[[-1.43,.3,sz],[-1.1,.48,sz],[-.8,.62,sz],[-.5,.78,sz],[-.2,.94,sz]],sp:.23,n:2,hot:1});
   r.rings.push({c:[-.2,1.22,sz],r0:.08,r1:.42,per:2.1,ax:'z'});
@@ -298,7 +300,7 @@ Object.entries(sourceModels).forEach(([sourceKey,entry])=>{
       p.s.forEach(q=>{x+=q[0]+q[3];y+=q[1]+q[4];z+=q[2]+q[5]});
       const anchor=[x/(2*n||1),y/(2*n||1),z/(2*n||1)];
       const d=[anchor[0]-ctr[0],anchor[1]-ctr[1]+.4,anchor[2]-ctr[2]],len=Math.hypot(...d)||1;
-      return {n:p.n,c:p.hot?1:0,s:p.s,a:anchor,e:d.map(v=>v/len*1.1)};
+      return {n:p.n,c:(p.hot ?? p.c)?1:0,s:p.s,a:anchor,e:d.map(v=>v/len*1.1)};
     });
     return {r:sourceKey==='nutri'?4.15:entry.r,ctr,cam:{yaw:entry.yaw,pit:entry.pit},parts,
       flows:(data.flows||[]).map(f=>({...f,c:f.c==null?(f.hot?1:0):f.c})),
@@ -325,7 +327,7 @@ const hg=g.createRadialGradient(cx,cy,0,cx,cy,Math.max(W,H)*.62);hg.addColorStop
 g.globalCompositeOperation='lighter';g.lineCap='round';g.lineJoin='round';
 const fy=(M0.floor??0);[.5,.8,1.05].forEach((k,i)=>{g.beginPath();for(let j=0;j<=72;j++){const a=j/72*T,p=prj(ctr[0]+Math.cos(a)*R*k,fy-.05-ex*.2,ctr[2]+Math.sin(a)*R*k);j?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.lineWidth=.8;g.strokeStyle=col(WH,.1-i*.025);g.stroke()});
 g.beginPath();for(let j=0;j<24;j++){const a=j/24*T+t*.05,p=prj(ctr[0]+Math.cos(a)*R*1.05,fy-.05-ex*.2,ctr[2]+Math.sin(a)*R*1.05),q=prj(ctr[0]+Math.cos(a)*R*1.14,fy-.05-ex*.2,ctr[2]+Math.sin(a)*R*1.14);g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1])}g.lineWidth=1;g.strokeStyle=col(WH,.18);g.stroke();
-const dim=hl>=0;parts.forEach((p,i)=>{const off=[p.e[0]*ex,p.e[1]*ex,p.e[2]*ex],on=!dim||hl===i;draw(p.s,off,p.c||hl===i?acc:WH,on?1:.28,hl===i?1.35:1)});
+const dim=hl>=0;parts.forEach((p,i)=>{const climbing=p.n==='Hunter climbing the rank stairs',cycle=t%14,progress=cycle<9?smooth(cycle/9):1,fade=climbing&&cycle>11?1-smooth((cycle-11)/3):1,off=[p.e[0]*ex+(climbing?progress*1.95:0),p.e[1]*ex+(climbing?progress*1.02+Math.sin(t*7)*.035:0),p.e[2]*ex],on=!dim||hl===i;draw(p.s,off,p.c||hl===i?acc:WH,(on?1:.28)*fade,hl===i?1.35:1)});
 (M0.flows||[]).forEach(f=>{for(let k=0;k<f.n;k++){const u=((t*f.sp+k/f.n)%1);for(let q=0;q<6;q++){const uu=((u-q*.012)+1)%1,p=polyAt(f.pts,uu),s=prj(p[0],p[1]+ex*.15,p[2]);g.fillStyle=col(f.c?acc:WH,(1-q/6)*.7,q?0:.5);g.beginPath();g.arc(s[0],s[1],q?1.6-q*.15:2.4,0,T);g.fill()}const p=polyAt(f.pts,u),s=prj(p[0],p[1]+ex*.15,p[2]),gr=g.createRadialGradient(s[0],s[1],0,s[0],s[1],9);gr.addColorStop(0,col(f.c?acc:WH,.5*GL));gr.addColorStop(1,col(f.c?acc:WH,0));g.fillStyle=gr;g.fillRect(s[0]-9,s[1]-9,18,18)}});
 (M0.rings||[]).forEach(r=>{for(let k=0;k<3;k++){const u=((t/r.per)+k/3)%1,rad=r.r0+(r.r1-r.r0)*u;g.beginPath();for(let j=0;j<=48;j++){const a=j/48*T,q=mp(r.ax,r.c[0],r.c[1]+ex*.15,r.c[2],Math.cos(a)*rad,0,Math.sin(a)*rad),s=prj(q[0],q[1],q[2]);j?g.lineTo(s[0],s[1]):g.moveTo(s[0],s[1])}g.lineWidth=2.4;g.strokeStyle=col(acc,(1-u)*.18*GL);g.stroke();g.lineWidth=1;g.strokeStyle=col(acc,(1-u)*.85,.2);g.stroke()}});
 g.globalCompositeOperation='source-over';tags=[];
@@ -931,9 +933,10 @@ window.openMap=(cx,cy)=>{mp.style.setProperty('--cx',cx+'px');mp.style.setProper
   const camKeys = scenes.map((el,k)=>{
     const right = el.classList.contains('right');
     const off = right ? (el.id === 'saas' ? 4.5 : (el.id === 'contact' ? 2.8 : 1.9)) : -1.9;
+    const soloFocus = el.id === 'solo' ? -0.55 : 0;
     const a = assemblies.find(x=>x.scene === k);
     const cx = k*SP, cy = a ? a.ctr.y : 0;
-    return {p: new T.Vector3(cx - off*0.35, cy + 3.3, el.id === 'contact' ? 9.5 : 9.2), l: new T.Vector3(cx + off*0.65, cy, 0)};
+    return {p: new T.Vector3(cx - off*0.35 + soloFocus, cy + 3.3, el.id === 'contact' ? 9.5 : 9.2), l: new T.Vector3(cx + off*0.65 + soloFocus, cy, 0)};
   });
 
   /* ---------- scroll mapping: s = k + 0.5 means scene k is centred ---------- */
@@ -1084,9 +1087,9 @@ window.openMap=(cx,cy)=>{mp.style.setProperty('--cx',cx+'px');mp.style.setProper
         const climb = climbingFigure ? (climbCycle < 9 ? smooth(climbCycle / 9) : 1) : 0;
         const resetFade = climbingFigure && climbCycle > 11 ? 1 - smooth((climbCycle - 11) / 3) : 1;
         pt.line.position.set(
-          pt.basePos.x + pt.e.x * exScale + (climbingFigure ? climb * 1.45 : 0),
-          pt.basePos.y + pt.e.y * exScale + (climbingFigure ? climb * 1.02 + Math.sin(time * 7) * 0.035 : 0),
-          pt.basePos.z + pt.e.z * exScale
+          (climbingFigure ? -1.43 + climb * 1.95 : pt.basePos.x) + pt.e.x * exScale,
+          (climbingFigure ? 0.85 + climb * 1.02 + Math.sin(time * 7) * 0.035 : pt.basePos.y) + pt.e.y * exScale,
+          (climbingFigure ? 1.22 : pt.basePos.z) + pt.e.z * exScale
         );
         pt.line.rotation.set(0, 0, 0);
         const isOn = hasActive && pt.idx === activeIdx;
