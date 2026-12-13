@@ -2663,6 +2663,95 @@ body.light .sheet::before {
 @media(max-width:1180px){#top .panel{width:min(440px,calc(100vw - 104px))}}
 @media(min-width:1241px){.hero-rig{transform:translate(-50%,calc(-52% - 100px))}}
 
+/* Responsive layout: keep the hero blueprint deck available on tablets and phones. */
+@media (max-width:1240px) {
+  .hero-stage-track { height:auto; }
+  .hero-stage-track > #top {
+    position:relative; top:auto; display:flex; flex-direction:column; align-items:center;
+    gap:22px; width:100%; height:auto; min-height:0; overflow:visible;
+    padding:88px 28px 44px;
+  }
+  #top .panel { width:min(760px,100%); margin:0; padding:22px 26px 18px; }
+  #top .panel h1 { font-size:clamp(58px,8vw,88px); }
+  #top .lede { max-width:58ch; }
+  #top .facts { grid-template-columns:minmax(78px,auto) 1fr; }
+
+  .hero-rig {
+    display:block; position:relative; inset:auto; left:auto; right:auto; top:auto;
+    transform:none; width:min(980px,100%); height:auto; margin:0 auto;
+    perspective:none; pointer-events:auto; opacity:1;
+  }
+  .hero-rig .rig-glow, .hero-rig .hero-orbit, .hero-readout { display:none !important; }
+  .hero-rig .tilt {
+    position:relative !important; inset:auto !important; left:0 !important; top:0 !important;
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;
+    width:100%; height:auto; transform:none !important; transform-style:flat;
+  }
+  .hero-3d-nav {
+    position:relative; inset:auto; left:auto; right:auto; top:auto; bottom:auto;
+    grid-column:1 / -1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:12px; pointer-events:auto; transform:none;
+  }
+  .hero-rig .sheet, .hero-rig .h3d-card, .hero-rig .hero-contact-card {
+    position:relative !important; inset:auto !important; left:auto !important; right:auto !important;
+    top:auto !important; bottom:auto !important; width:100% !important; min-width:0;
+    height:auto; margin:0; transform:none !important; translate:none !important; scale:none !important;
+    opacity:1 !important; animation:none !important; pointer-events:auto;
+  }
+  .hero-rig .sheet { grid-column:span 1; }
+  .hero-rig .sh-view, .hero-rig .sh-view.short { height:clamp(145px,24vw,220px); }
+  .hero-rig .hero-contact-card { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:10px; }
+  .hero-rig .hcc-btns { flex-wrap:wrap; }
+
+  .rail { display:none; }
+  .top {
+    left:50% !important; right:auto !important; bottom:max(10px,env(safe-area-inset-bottom)) !important;
+    width:calc(100vw - 24px); max-width:900px; min-width:0; justify-content:space-between;
+    flex-wrap:nowrap; gap:6px; padding:5px 6px 5px 10px; overflow:hidden;
+  }
+  .top .nav-links { display:flex !important; flex:1 1 0; flex-wrap:nowrap; min-width:0; width:0; max-width:none; overflow-x:auto; white-space:nowrap; }
+  .top .nav-links a { flex:none; height:36px; padding:0 9px !important; font-size:9px; }
+  .top .ver-group { flex:none; }
+  .film, .totop { bottom:calc(66px + env(safe-area-inset-bottom)) !important; }
+}
+
+@media (max-width:760px) {
+  .hero-stage-track > #top { gap:16px; padding:76px 16px 34px; }
+  #top .panel { width:100%; padding:20px 18px 17px; }
+  #top .panel h1 { font-size:clamp(54px,14vw,76px); }
+  #top .kicker { margin-bottom:12px; }
+  #top .pron { margin-bottom:12px; }
+  #top .lede { font-size:17px; line-height:1.55; }
+  #top .facts { gap:7px 12px; font-size:12px; }
+  #top .facts dt { font-size:9px; }
+  #top .hero-keys { gap:8px 12px; flex-wrap:wrap; }
+  .hero-rig .tilt { gap:10px; }
+  .hero-3d-nav { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .hero-3d-nav .h3d-card:last-child { grid-column:1 / -1; }
+  .hero-rig .sheet.a, .hero-rig .sheet.b { grid-column:1 / -1; }
+  .hero-rig .sh-view, .hero-rig .sh-view.short { height:clamp(155px,48vw,210px); }
+  .hero-rig .hero-contact-card { align-items:flex-start; padding:12px; }
+  .top .nav-links a { padding:0 7px !important; font-size:8px; letter-spacing:.04em; }
+  .top .ver-pill { display:none; }
+  .top .ver-group { padding-left:4px; }
+  .top .ver-btn { padding:6px 7px; font-size:8px; white-space:nowrap; }
+  .film { left:12px !important; max-width:calc(100vw - 24px); transform:none !important; }
+  .totop { right:12px !important; padding:8px 10px; }
+}
+
+@media (max-width:420px) {
+  .hero-stage-track > #top { padding-left:12px; padding-right:12px; }
+  #top .panel { padding:18px 15px 15px; }
+  #top .facts { grid-template-columns:66px minmax(0,1fr); font-size:11px; }
+  #top .hero-keys { font-size:9px; }
+  .hero-3d-nav { grid-template-columns:1fr; }
+  .hero-3d-nav .h3d-card:last-child { grid-column:auto; }
+  .top { width:calc(100vw - 16px); padding-left:7px; }
+  .top .nav-links a { padding:0 5px !important; font-size:7px; }
+  .top .ver-btn { font-size:7px; padding:5px; }
+  .film, .totop { bottom:calc(60px + env(safe-area-inset-bottom)) !important; }
+}
+
 /* Let the footer's own contact links breathe; hide the fixed section dock there. */
 .top{transition:opacity .22s ease,transform .22s ease,visibility .22s ease}
 body.footer-in-view .top{opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,18px)!important}

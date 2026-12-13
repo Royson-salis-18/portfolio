@@ -310,6 +310,22 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   (function loop(t) {
     requestAnimationFrame(loop);
+    // Tablets and phones use a flowing card deck instead of the desktop spotlight stage.
+    // Keep every card visible while the user scrolls naturally through the page.
+    if (innerWidth <= 1240) {
+      tilt.style.transform = 'none';
+      tilt.style.left = '0px';
+      tilt.style.top = '0px';
+      rig.style.opacity = '1';
+      rig.classList.remove('is-intro');
+      const introPanel = document.querySelector('#top .panel');
+      if (introPanel) {
+        introPanel.style.opacity = '';
+        introPanel.style.transform = '';
+      }
+      if (read) read.textContent = 'RESPONSIVE BLUEPRINT DECK';
+      return;
+    }
     const trackEl = document.getElementById('heroTrack');
     const maxP = trackEl ? Math.max(1, trackEl.offsetHeight - innerHeight) : innerHeight;
     const p = clamp(scrollY / maxP, 0, 1);
@@ -342,6 +358,7 @@
   draggables.forEach((el) => {
     let dragging = false, sx = 0, sy = 0, origL = 0, origT = 0, moved = 0, dragParent = null;
     el.addEventListener('pointerdown', (e) => {
+      if (innerWidth <= 1240) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       e.preventDefault();
       dragging = true; moved = 0;
@@ -382,7 +399,7 @@
   });
 
   /* ---------- Cinematic scroll-linked center spotlight sequence on sticky hero stage ---------- */
-  if (!reduce) {
+  if (!reduce && matchMedia('(min-width:1241px)').matches) {
     const trackEl = document.getElementById('heroTrack');
     const heroPanel = document.querySelector('#top .panel');
     const seq = [
