@@ -7,6 +7,7 @@
   const desktop = matchMedia('(min-width: 821px)');
   let context = null;
   let master = null;
+  let limiter = null;
   let scheduler = 0;
   let nextStepAt = 0;
   let step = 0;
@@ -21,8 +22,14 @@
     if (!master) {
       master = context.createGain();
       master.gain.value = 0;
-      master.connect(context.destination);
-      master.gain.setTargetAtTime(0.36, context.currentTime, 0.45);
+      limiter = context.createDynamicsCompressor();
+      limiter.threshold.value = -10;
+      limiter.knee.value = 8;
+      limiter.ratio.value = 5;
+      limiter.attack.value = 0.004;
+      limiter.release.value = 0.18;
+      master.connect(limiter).connect(context.destination);
+      master.gain.setTargetAtTime(0.58, context.currentTime, 0.45);
     }
     return true;
   };
@@ -125,7 +132,7 @@
     if (!desktop.matches || !makeContext()) return false;
     await context.resume();
     master.gain.cancelScheduledValues(context.currentTime);
-    master.gain.setTargetAtTime(0.36, context.currentTime, 0.22);
+    master.gain.setTargetAtTime(0.58, context.currentTime, 0.22);
     nextStepAt = context.currentTime + 0.05;
     step = 0;
     playing = true;

@@ -356,21 +356,28 @@
   const draggables = [...rig.querySelectorAll('.sheet, .h3d-card, .hero-contact-card')];
   let topZ = 30;
   draggables.forEach((el) => {
-    let dragging = false, rotating = false, sx = 0, sy = 0, origL = 0, origT = 0, moved = 0, dragParent = null, baseAngle = 0;
+    let dragging = false, rotating = false, sx = 0, sy = 0, origL = 0, origT = 0, moved = 0, dragParent = null;
+    const style = getComputedStyle(el);
+    const tiltDefault = (axis) => Number.parseFloat(style.getPropertyValue(`--card-tilt-${axis}`)) || 0;
+    ['x', 'y', 'z'].forEach((axis) => {
+      const key = `tilt${axis.toUpperCase()}`;
+      el.dataset[key] = String(tiltDefault(axis));
+      el.dataset[`defaultTilt${axis.toUpperCase()}`] = String(tiltDefault(axis));
+    });
+    const readTilt = (axis) => Number(el.dataset[`tilt${axis.toUpperCase()}`] || 0);
+    const writeTilt = (x, y, z) => {
+      el.dataset.tiltX = String(x); el.dataset.tiltY = String(y); el.dataset.tiltZ = String(z);
+      el.style.setProperty('--card-tilt-x', `${x}deg`);
+      el.style.setProperty('--card-tilt-y', `${y}deg`);
+      el.style.setProperty('--card-tilt-z', `${z}deg`);
+    };
     el.addEventListener('pointerdown', (e) => {
       if (innerWidth <= 820) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       e.preventDefault();
       dragging = true; rotating = e.shiftKey || e.altKey; moved = 0;
       sx = e.clientX; sy = e.clientY;
-      if (rotating) {
-        baseAngle = Number(el.dataset.userRotate || 0);
-        if (!el.dataset.userRotate) {
-          const current = getComputedStyle(el).rotate;
-          const parsed = Number.parseFloat(current);
-          if (Number.isFinite(parsed)) baseAngle = parsed;
-        }
-      } else {
+      if (!rotating) {
         origL = el.offsetLeft; origT = el.offsetTop;
       }
       dragParent = el.offsetParent || tilt;
@@ -383,9 +390,13 @@
       const dx = e.clientX - sx, dy = e.clientY - sy;
       moved += Math.abs(dx) + Math.abs(dy);
       if (rotating) {
-        const angle = baseAngle + dx * 0.72 - dy * 0.18;
-        el.dataset.userRotate = String(angle);
-        el.style.rotate = `${angle}deg`;
+        // Shift/Alt drag pivots the card in depth: horizontal motion turns Y,
+        // vertical motion turns X, and a small diagonal component adds Z roll.
+        writeTilt(
+          readTilt('x') - dy * 0.18,
+          readTilt('y') + dx * 0.18,
+          readTilt('z') + (dx - dy) * 0.035
+        );
         return;
       }
       const parentRect = dragParent.getBoundingClientRect();
@@ -414,16 +425,14 @@
     }, true);
     if (!el.matches('a,button,[tabindex]')) el.tabIndex = 0;
     el.addEventListener('keydown', (e) => {
-      if (e.key.toLowerCase() !== 'r' || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key.toLowerCase() !== 'r' || e.ctrlKey || e.metaKey) return;
       e.preventDefault();
-      let current = Number(el.dataset.userRotate || 0);
-      if (!el.dataset.userRotate) {
-        const parsed = Number.parseFloat(getComputedStyle(el).rotate);
-        if (Number.isFinite(parsed)) current = parsed;
-      }
-      const angle = current + (e.shiftKey ? -12 : 12);
-      el.dataset.userRotate = String(angle);
-      el.style.rotate = `${angle}deg`;
+      const step = e.shiftKey ? -10 : 10;
+      writeTilt(
+        readTilt('x') + (e.altKey ? 0 : step),
+        readTilt('y') + (e.altKey ? step : 0),
+        readTilt('z')
+      );
       el.style.zIndex = String(++topZ);
     });
   });
