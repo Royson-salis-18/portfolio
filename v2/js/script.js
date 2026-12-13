@@ -1269,20 +1269,12 @@ window.openMap=(cx,cy)=>{mp.style.setProperty('--cx',cx+'px');mp.style.setProper
 })();
 
 /* ============================================================
-   Page chrome: loader, reveals, typed joke, copy, pronunciation, filters, playbook, back to top
+   Page chrome: reveals, typed joke, copy, pronunciation, filters, playbook, back to top
    ============================================================ */
 (function(){
-  const count = document.getElementById('count');
-  const loader = document.getElementById('loader');
-  let v = 0;
-  const tick = setInterval(()=>{
-    v = Math.min(100, v + 6 + Math.random()*6);
-    // The loader is a cheeky scroll warning now; keep progress internal.
-    if(v >= 100){
-      clearInterval(tick);
-      setTimeout(()=>{ if(loader) loader.classList.add('gone'); document.body.classList.add('ready'); }, 250);
-    }
-  }, 60);
+  // Reveal the persistent warning gate immediately; there is no animated preloader.
+  document.body.classList.add('ready');
+  document.dispatchEvent(new Event('portfolio:ready'));
 
   const io = new IntersectionObserver(es=>es.forEach(e=>{
     if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); }
