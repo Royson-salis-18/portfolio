@@ -154,6 +154,9 @@ body.light .foot-standard a,body.light .foot-standard p,body.light .foot-standar
 .foot-standard-identity { display:flex; flex-direction:column; align-items:flex-start; gap:18px; }
 .foot-standard-identity > p { max-width:34ch; margin:0; color:#abb4b7; font-size:13px; line-height:1.65; }
 .foot-standard-location { color:#ff8b67; font:500 8px 'JetBrains Mono',monospace; letter-spacing:.13em; text-transform:uppercase; }
+.foot-sylvedha-logo { display:inline-flex; align-items:center; justify-content:flex-start; width:fit-content; min-height:34px; margin-top:4px; opacity:.9; transition:opacity .2s,transform .2s; }
+.foot-sylvedha-logo img { display:block; width:min(154px,42vw); max-height:34px; object-fit:contain; object-position:left center; filter:grayscale(1) brightness(0) invert(1); }
+.foot-sylvedha-logo:hover,.foot-sylvedha-logo:focus-visible { opacity:1; transform:translateY(-2px); outline:1px solid rgba(255,255,255,.35); outline-offset:5px; }
 .foot-quick-links { display:grid; align-content:start; gap:0; }
 .foot-quick-links > span,.foot-standard-info > span,.foot-standard-contact > span { margin:2px 0 12px; color:#ff7958; font:600 9px 'JetBrains Mono',monospace; letter-spacing:.15em; text-transform:uppercase; }
 .foot-quick-links > a { display:flex; justify-content:space-between; align-items:center; gap:10px; min-height:42px; padding:0 10px; border-top:1px solid rgba(220,230,232,.12); color:#d5dada; font:500 11px 'JetBrains Mono',monospace; letter-spacing:.035em; text-decoration:none; transition:color .18s,background .18s,padding .18s,border-color .18s; }
