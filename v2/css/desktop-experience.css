@@ -77,21 +77,21 @@
 .soundtrack-volume input { width:66px; height:3px; accent-color:#ff5a36; cursor:pointer; }
 /* Blueprint mode: cobalt surfaces with a high-visibility orange soundtrack accent. */
 body.light .soundtrack-player {
-  border-color:rgba(255,157,0,.8); border-left-color:#ff8a00;
+  border-color:rgba(255,75,0,.8); border-left-color:#ff5a1f;
   color:#f4f8ff; background:linear-gradient(130deg,rgba(5,31,69,.98),rgba(8,58,112,.96));
   box-shadow:6px 6px 0 rgba(255,138,0,.34),0 0 24px rgba(255,138,0,.22),0 12px 35px rgba(0,0,0,.34);
 }
-body.light .soundtrack-cover-button .soundtrack-cover { border-color:#ff9d00; box-shadow:0 0 18px rgba(255,138,0,.42); }
-body.light .soundtrack-kicker,body.light .soundtrack-meta small { color:#ff8a00; }
+body.light .soundtrack-cover-button .soundtrack-cover { border-color:#ff4b00; box-shadow:0 0 18px rgba(255,138,0,.42); }
+body.light .soundtrack-kicker,body.light .soundtrack-meta small { color:#ff5a1f; }
 body.light .soundtrack-meta b { color:#fff; }
-body.light .soundtrack-player .desktop-music { color:#091b35; border-color:#ff8a00; background:#ff8a00; }
-body.light .soundtrack-player .desktop-music:hover,body.light .soundtrack-player .desktop-music[aria-pressed="true"] { color:#06152b; border-color:#ff7a00; background:#ff7a00; }
-body.light .soundtrack-volume { color:#ff8a00; }
-body.light .soundtrack-volume input { accent-color:#ff9d00; }
-body.light .soundtrack-cover-dialog { color:#f4f8ff; border-color:#ff9d00; border-top-color:#ff8a00; background:#06234c; box-shadow:16px 16px 0 rgba(255,138,0,.3),0 32px 90px rgba(0,0,0,.75); }
-body.light .cover-dialog-close { color:#ff8a00; border-color:#ff6a00; background:#082b59; }
-body.light .cover-dialog-caption span,body.light .cover-dialog-caption small { color:#ff8a00; }
-body.light .cover-dialog-caption h2 em { color:#ff8a00; }
+body.light .soundtrack-player .desktop-music { color:#091b35; border-color:#ff5a1f; background:#ff5a1f; }
+body.light .soundtrack-player .desktop-music:hover,body.light .soundtrack-player .desktop-music[aria-pressed="true"] { color:#06152b; border-color:#ff4b00; background:#ff4b00; }
+body.light .soundtrack-volume { color:#ff5a1f; }
+body.light .soundtrack-volume input { accent-color:#ff4b00; }
+body.light .soundtrack-cover-dialog { color:#f4f8ff; border-color:#ff4b00; border-top-color:#ff5a1f; background:#06234c; box-shadow:16px 16px 0 rgba(255,138,0,.3),0 32px 90px rgba(0,0,0,.75); }
+body.light .cover-dialog-close { color:#ff5a1f; border-color:#ff6a00; background:#082b59; }
+body.light .cover-dialog-caption span,body.light .cover-dialog-caption small { color:#ff5a1f; }
+body.light .cover-dialog-caption h2 em { color:#ff5a1f; }
 .quip strong,.instagram-link small strong { color:#ff8b67; font-weight:600; }
 .quip strong { padding:0 .12em; background:linear-gradient(transparent 58%,rgba(255,90,54,.18) 58%); }
 .joke-text em.joke-highlight { color:#ff7654; font-weight:400; text-shadow:0 0 24px rgba(255,90,54,.2); }
