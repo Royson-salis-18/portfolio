@@ -72,6 +72,7 @@
   </header>
 
   <aside class="soundtrack-player" aria-label="Site soundtrack player">
+    <button class="soundtrack-minimize" id="soundtrack-minimize" type="button" aria-label="Minimize soundtrack player" aria-expanded="true" title="Minimize player">−</button>
     <button class="soundtrack-cover-button" id="open-soundtrack-cover" type="button" aria-label="Open the Midnight Overhaul cover artwork">
       <img class="soundtrack-cover" src="assets/audio/midnight-overhaul-cover-black.svg" alt="">
     </button>
@@ -461,6 +462,27 @@
               workflows in production environments.</p>
             <div class="tagrow"><span>Docker</span><span>CI/CD</span><span>Linux</span><span>Observability</span></div>
           </li>
+          <li data-cat="showcase">
+            <div class="when"><span class="acc">Bengaluru Tech Summit 2026</span><span class="mut">Stall sponsored by
+                IIIT Bangalore</span></div>
+            <h3>ARIS showcase</h3>
+            <p class="org">Sylvedha LLP</p>
+            <p class="desc">Exhibited ARIS at Bengaluru Tech Summit 2026, demonstrating live dual-ESP32 field telemetry
+              and the Android app.</p>
+            <div class="tagrow"><span>Bengaluru Tech Summit 2026</span><span>IIITB sponsored</span><span>ARIS</span>
+            </div>
+          </li>
+          <li data-cat="research">
+            <div class="when"><span class="acc">Co-author · major project &amp; paper</span><span class="mut">2025 –
+                2026</span></div>
+            <h3>Probabilistic cascading failure RCA</h3>
+            <p class="org">OpenTelemetry · Neo4j · reversed PageRank · LLM</p>
+            <p class="desc">An observability-driven failure prediction and RCA system for Docker microservices, using
+              Isolation Forest with dynamic Z-score, probabilistic graph propagation, and an evidence-constrained LLM
+              layer.</p>
+            <div class="tagrow">
+              <span>OpenTelemetry</span><span>Neo4j</span><span>Python</span><span>Docker</span><span>React</span></div>
+          </li>
           <li data-cat="industry">
             <div class="when"><span class="acc">CEO &amp; co-founder · Startup</span><span class="mut">Jan 2026 –
                 present · MITE incubation</span></div>
@@ -473,16 +495,6 @@
                 Workers</span><span>React</span><span>Python</span></div>
           </li>
           <li data-cat="showcase">
-            <div class="when"><span class="acc">Bengaluru Tech Summit 2026</span><span class="mut">Stall sponsored by
-                IIIT Bangalore</span></div>
-            <h3>ARIS showcase</h3>
-            <p class="org">Sylvedha LLP</p>
-            <p class="desc">Exhibited ARIS at Bengaluru Tech Summit 2026, demonstrating live dual-ESP32 field telemetry
-              and the Android app.</p>
-            <div class="tagrow"><span>Bengaluru Tech Summit 2026</span><span>IIITB sponsored</span><span>ARIS</span>
-            </div>
-          </li>
-          <li data-cat="showcase">
             <div class="when"><span class="acc">NAIN Innovation Conclave</span><span class="mut">2025 · IIIT
                 Bangalore</span></div>
             <h3>NutriTech at the NAIN Innovation Conclave</h3>
@@ -490,17 +502,6 @@
             <p class="desc">Presented NutriTech, pitching the smart agriculture platform to founders and mentors and
               gathering early product validation.</p>
             <div class="tagrow"><span>IIIT Bangalore</span><span>NAIN Conclave</span><span>NutriTech</span></div>
-          </li>
-          <li data-cat="research">
-            <div class="when"><span class="acc">Co-author · major project &amp; paper</span><span class="mut">2025 –
-                2026</span></div>
-            <h3>Probabilistic cascading failure RCA</h3>
-            <p class="org">OpenTelemetry · Neo4j · reversed PageRank · LLM</p>
-            <p class="desc">An observability-driven failure prediction and RCA system for Docker microservices, using
-              Isolation Forest with dynamic Z-score, probabilistic graph propagation, and an evidence-constrained LLM
-              layer.</p>
-            <div class="tagrow">
-              <span>OpenTelemetry</span><span>Neo4j</span><span>Python</span><span>Docker</span><span>React</span></div>
           </li>
           <li data-cat="grant">
             <div class="when"><span class="acc">₹4 lakh government funding</span><span class="mut">2025 · NAIN 2.0 ·
@@ -704,7 +705,7 @@
       <div class="foot-standard-main">
         <div class="foot-standard-identity"><div class="foot-brand"><span class="foot-initials">RS</span><span><b>Royson Salis</b><small>Systems &amp; Full-Stack Engineer</small></span></div><p>Independent engineering portfolio — projects, research, and work in progress.</p><span class="foot-standard-location">Karkala, Karnataka, India</span><a class="foot-sylvedha-logo" href="https://sylvedha.com/" target="_blank" rel="noopener noreferrer" aria-label="Sylvedha LLP website"><img src="https://sylvedha.com/_next/image?q=75&amp;url=%2Fimages%2Flogo-horizontal-dark-green.webp&amp;w=640" alt="Sylvedha"></a></div>
         <nav class="foot-quick-links" aria-label="Quick links"><span>QUICK LINKS</span><a href="#rca">Projects <b>↗</b></a><a href="#experience">Experience <b>↗</b></a><a href="#about">Toolkit <b>↗</b></a><a href="v1.5.3.html" data-open-legacy>Archive <b>↗</b></a><a href="#top">Back to top <b>↑</b></a></nav>
-        <div class="foot-standard-contact"><span>CONTACT &amp; ELSEWHERE</span><a class="foot-standard-email" href="mailto:roysonsalis2005@gmail.com">roysonsalis2005@gmail.com ↗</a><nav aria-label="Social links"><a href="https://github.com/Royson-salis-18" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9c0-1.1.1-1.6-.5-2.2 3.3-.4 6.8-1.6 6.8-7.3a5.7 5.7 0 0 0-1.5-4 5.3 5.3 0 0 0-.1-3.9s-1.2-.4-4.1 1.5a14.2 14.2 0 0 0-7.5 0C5.2.3 4 0 4 0a5.3 5.3 0 0 0-.1 3.9 5.7 5.7 0 0 0-1.5 4c0 5.7 3.5 6.9 6.8 7.3-.5.5-.6 1-.6 2.1V22"/></svg>GitHub <i>↗</i></a><a href="https://www.linkedin.com/in/royson-salis-3ab32628a/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5A2.5 2.5 0 1 1 4 8a2.5 2.5 0 0 1 0-4.5ZM2 10h4v12H2zM10 10h4v1.8a4.3 4.3 0 0 1 3.8-2.1c4 0 4.2 2.6 4.2 6V22h-4v-5.6c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V22h-4V10Z"/></svg>LinkedIn <i>↗</i></a><a href="https://sylvedha.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-1-6 1-11 7-16 1 8-1 14-7 16ZM11 21c0-5-2-9-7-12 0 7 2 11 7 12ZM12 21v-8"/></svg>Sylvedha <i>↗</i></a><a href="https://www.instagram.com/thecertifiedafk/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" class="icon-fill"/></svg>Instagram <i>↗</i></a></nav></div>
+        <div class="foot-standard-contact"><span>CONTACT &amp; ELSEWHERE</span><a class="foot-standard-email" href="mailto:roysonsalis2005@gmail.com">roysonsalis2005@gmail.com ↗</a><nav aria-label="Social links"><a href="https://github.com/Royson-salis-18" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9c0-1.1.1-1.6-.5-2.2 3.3-.4 6.8-1.6 6.8-7.3a5.7 5.7 0 0 0-1.5-4 5.3 5.3 0 0 0-.1-3.9s-1.2-.4-4.1 1.5a14.2 14.2 0 0 0-7.5 0C5.2.3 4 0 4 0a5.3 5.3 0 0 0-.1 3.9 5.7 5.7 0 0 0-1.5 4c0 5.7 3.5 6.9 6.8 7.3-.5.5-.6 1-.6 2.1V22"/></svg>GitHub <i>↗</i></a><a href="https://www.linkedin.com/in/royson-salis-3ab32628a/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5A2.5 2.5 0 1 1 4 8a2.5 2.5 0 0 1 0-4.5ZM2 10h4v12H2zM10 10h4v1.8a4.3 4.3 0 0 1 3.8-2.1c4 0 4.2 2.6 4.2 6V22h-4v-5.6c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V22h-4V10Z"/></svg>LinkedIn <i>↗</i></a><a class="foot-sylvedha-social" href="https://sylvedha.com/" target="_blank" rel="noopener" aria-label="Sylvedha website"><img src="https://sylvedha.com/_next/image?q=75&amp;url=%2Fimages%2Flogo-horizontal-dark-green.webp&amp;w=640" alt="Sylvedha"><i>↗</i></a><a href="https://www.instagram.com/thecertifiedafk/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" class="icon-fill"/></svg>Instagram <i>↗</i></a></nav></div>
         <div class="foot-standard-info"><span>OPEN TO</span><p>Full-stack, systems, AI/ML, and DevOps roles or internships</p><span class="foot-location-label">SITE NOTES</span><p>Personal portfolio. No ad tracking or analytics are used. See the privacy notice for hosting, fonts, map, and browser-cache details.</p></div>
       </div>
       <div class="foot-standard-bottom"><span>© 2026 Royson Salis · Portfolio 2.50</span><nav aria-label="Legal links"><a href="privacy.html#privacy">Privacy</a><a href="privacy.html#terms">Terms</a><a href="mailto:roysonsalis2005@gmail.com?subject=Portfolio%20privacy%20request">Privacy request</a></nav></div>
@@ -757,6 +758,7 @@
   <script src="v2/js/script.js"></script>
   <script src="v2/js/xr-interactive.js"></script>
   <script src="v2/js/hero.js"></script>
+  <script src="v2/js/experience-wireframes.js"></script>
   <script src="v2/js/v2-shell.js"></script>
   <script src="v2/js/experience-audio.js"></script>
 </body>

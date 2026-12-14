@@ -2,6 +2,8 @@
 (() => {
   const gate = document.getElementById('experience-gate');
   const toggle = document.getElementById('soundtrack-toggle');
+  const minimizeButton = document.getElementById('soundtrack-minimize');
+  const player = document.querySelector('.soundtrack-player');
   const track = document.getElementById('site-soundtrack');
   const volume = document.getElementById('soundtrack-volume');
   const status = document.getElementById('soundtrack-status');
@@ -20,6 +22,14 @@
   syncCoverToTheme();
   new MutationObserver(syncCoverToTheme).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   if (!gate || !toggle || !track) return;
+
+  minimizeButton?.addEventListener('click', () => {
+    const minimized = player.classList.toggle('is-minimized');
+    minimizeButton.textContent = minimized ? '+' : '−';
+    minimizeButton.setAttribute('aria-expanded', String(!minimized));
+    minimizeButton.setAttribute('aria-label', minimized ? 'Expand soundtrack player' : 'Minimize soundtrack player');
+    minimizeButton.title = minimized ? 'Expand player' : 'Minimize player';
+  });
 
   const desktop = matchMedia('(min-width: 821px)');
   coverTrigger?.addEventListener('click', () => coverDialog?.showModal());

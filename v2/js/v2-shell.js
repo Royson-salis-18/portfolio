@@ -171,7 +171,9 @@
       holder.className = 'xp-cad-float';
       holder.setAttribute('aria-hidden', 'true');
       holder.style.animationDelay = (-idx * 0.7) + 's';
-      holder.innerHTML = hit ? hit.svg : (li.dataset.cat === 'education' ? GRAD_CAP : CAD_BY_MATCH[0].svg);
+      holder.innerHTML = window.EXPERIENCE_WIREFRAMES && window.EXPERIENCE_WIREFRAMES[idx]
+        ? '<svg viewBox="0 0 160 112" aria-hidden="true" focusable="false">' + window.EXPERIENCE_WIREFRAMES[idx] + '</svg>'
+        : (hit ? hit.svg : (li.dataset.cat === 'education' ? GRAD_CAP : CAD_BY_MATCH[0].svg));
       li.appendChild(holder);
     });
 
