@@ -32,8 +32,8 @@
     <div class="gate-rule" aria-hidden="true"><i></i></div>
     <p class="gate-overline"><span class="gate-alert-icon" aria-hidden="true"><svg viewBox="0 0 48 44"><path d="M24 3 45 40H3L24 3Z"/><path d="M24 15v12m0 6v.5"/></svg></span> WARNING · LAST CHANCE TO TURN BACK</p>
     <h2 id="gate-title">You were<br><em>warned.</em></h2>
-    <p id="gate-copy">You swore you were done scrolling. Cute. Ignore the warning. See what happens.</p>
-    <p class="gate-note">OPTIONAL ORIGINAL CINEMATIC EDM / ROCK SCORE · VOLUME WARNING ALSO IN EFFECT</p>
+    <p id="gate-copy" class="gate-joke">You said you were done scrolling. <strong>That was your last warning.</strong></p>
+    <p class="gate-note">OPTIONAL SITE SOUNDTRACK · PLAYER IN THE LOWER-LEFT CORNER</p>
     <div class="gate-actions">
       <button class="gate-primary" type="button" data-gate-start>Start scrolling <span>↓</span></button>
       <button class="gate-sound" type="button" data-gate-sound>Start with soundtrack <span>♪</span></button>
@@ -60,7 +60,6 @@
       <button class="ver-btn" type="button" data-open-legacy aria-label="Open portfolio version 1.5.3 archive">v1.5.3
         ↗</button>
     </div>
-    <div class="desktop-music-wrap"><button class="desktop-music" id="soundtrack-toggle" type="button" aria-label="Play the original cinematic electronic-rock soundtrack" aria-pressed="false"><span class="music-glyph" aria-hidden="true">♪</span><span class="music-label">SOUND OFF</span></button></div>
     <div class="film" id="film" role="toolbar" aria-label="Film mode">
       <button class="fbtn" id="fMode" type="button" aria-pressed="false">Film mode</button>
       <span class="fctl">
@@ -71,6 +70,29 @@
       <span class="fbar"><span class="ffill" id="fFill"></span></span>
     </div>
   </header>
+
+  <aside class="soundtrack-player" aria-label="Site soundtrack player">
+    <button class="soundtrack-cover-button" id="open-soundtrack-cover" type="button" aria-label="Open the Midnight Overhaul cover artwork">
+      <img class="soundtrack-cover" src="assets/audio/midnight-overhaul-cover.svg" alt="">
+    </button>
+    <div class="soundtrack-meta">
+      <span class="soundtrack-kicker">ORIGINAL SOUNDTRACK · 01</span>
+      <b>MIDNIGHT OVERHAUL</b>
+      <small>ROYSON × FRIEND · <span id="soundtrack-status">READY · 2:57</span></small>
+    </div>
+    <button class="desktop-music" id="soundtrack-toggle" type="button" aria-label="Play the site soundtrack" aria-pressed="false">
+      <span class="music-glyph" aria-hidden="true">▶</span><span class="music-label">PLAY</span>
+    </button>
+    <label class="soundtrack-volume"><span>VOL</span><input id="soundtrack-volume" type="range" min="0" max="1" step="0.01" value="0.82" aria-label="Soundtrack volume"></label>
+  </aside>
+  <audio id="site-soundtrack" src="assets/audio/site-soundtrack.m4a" preload="none" loop></audio>
+  <dialog class="soundtrack-cover-dialog" id="soundtrack-cover-dialog" aria-labelledby="soundtrack-cover-title">
+    <div class="cover-dialog-frame">
+      <button class="cover-dialog-close" type="button" data-close-soundtrack-cover aria-label="Close cover artwork">CLOSE ×</button>
+      <img src="assets/audio/midnight-overhaul-cover.svg" alt="Black and orange blueprint cover for Midnight Overhaul">
+      <div class="cover-dialog-caption"><span>ORIGINAL SOUNDTRACK · 01</span><h2 id="soundtrack-cover-title">Midnight <em>Overhaul.</em></h2><small>ROYSON × FRIEND · ENGINEER AFTER DARK</small></div>
+    </div>
+  </dialog>
 
 <main class="mobile-site" id="mobile-site" aria-label="Compact portfolio">
   <header class="mobile-nav">
@@ -257,7 +279,6 @@
         <p data-reveal>Telemetry comes in through OpenTelemetry. Anomalies are scored with Isolation Forest and a
           dynamic Z-score, then probabilistic propagation over a call graph ranks the likely origins. The LLM layer
           explains the findings, but only from the evidence.</p>
-        <p class="tags" data-reveal>React 19 · Three.js · Node.js · Python · Neo4j · OpenTelemetry</p>
         <p class="metric" data-reveal>345 automated tests · 15/15 security checks · co-authored paper under review</p>
         <ul class="parts" aria-label="Named parts of this system"></ul>
         <div class="card-links"><a href="https://github.com/Royson-salis-18/profesional-ui-final-" target="_blank"
@@ -273,7 +294,6 @@
         <p data-reveal>Dual ESP32 nodes read more than ten sensors over RS485, drive automated irrigation and lighting,
           and send everything through Cloudflare Workers for ingestion and validation. Telegram alerts fire when
           something fails.</p>
-        <p class="tags" data-reveal>ESP32 · SIM7600X · RS485 · React · Android · Python</p>
         <p class="metric" data-reveal>Lead engineer across node firmware, live dashboard and Android app</p>
         <ul class="parts" aria-label="Named parts of this system"></ul>
         <div class="card-links"><a href="https://aris-dashboard-h6jz.onrender.com/#/system" target="_blank"
@@ -289,7 +309,6 @@
         <p data-reveal>A hard impact starts a 30 second countdown, and the escalation runs from warn to check to SOS.
           SOS goes out by SMS with a map link. The group is tracked inside a boundary ring, and a rider who separates is
           flagged.</p>
-        <p class="tags" data-reveal>Kotlin · Jetpack Compose · Room · Firebase</p>
         <p class="metric" data-reveal>Built the offline Kotlin safety core and its 100 tests</p>
         <ul class="parts" aria-label="Named parts of this system"></ul>
         <div class="card-links"><a href="https://github.com/Royson-salis-18/Armour" target="_blank"
@@ -303,7 +322,6 @@
         <h2 data-reveal>NutriTech <em>chamber.</em></h2>
         <p class="lede" data-reveal>A field advisor that helps farmers choose crops, plan fertilizer, predict yield and decide what to do next.</p>
         <p data-reveal>I led the architecture, chamber CAD and hardware-software integration. NutriTech combines soil and field data to recommend suitable crops and fertilizer, forecast yield, and suggest practical next steps for healthier soil and a better harvest. The project is backed by a ₹4L NAIN 2.0 grant and was shown at the NAIN Innovation Conclave, IIIT Bangalore.</p>
-        <p class="tags" data-reveal>React · Flask · Streamlit · MySQL · ESP32 · Fusion 360</p>
         <p class="metric" data-reveal>Technical lead: architecture, hardware vendors, API and ML service</p>
         <ul class="parts" aria-label="Named parts of this system"></ul>
       </div>
@@ -316,7 +334,6 @@
         <p class="lede" data-reveal>A zero-dependency Node platform for small B2B apps.</p>
         <p data-reveal>One shared spine handles sessions, CSRF protection, plan limits per account, and Stripe and
           Razorpay billing, with SQLite storage and scheduled jobs. Each small app runs on the same platform.</p>
-        <p class="tags" data-reveal>Node.js 22 · SQLite · Stripe · Razorpay</p>
         <p class="metric" data-reveal>165 tests passing · 0 runtime dependencies</p>
         <ul class="parts" aria-label="Named parts of this system"></ul>
         <div class="card-links"><a href="https://github.com/Royson-salis-18/Saas" target="_blank"
@@ -332,7 +349,6 @@
         <p data-reveal>It parses resume PDFs and an application form from a folder, matches each candidate by content,
           and scores them 0 to 100 per criterion, so each score can be explained. Parsed resumes are cached by content
           hash.</p>
-        <p class="tags" data-reveal>Python · pdfplumber · RapidFuzz · SQLite · Flask</p>
         <p class="metric" data-reveal>Built the parser, matcher and explainable scorer</p>
         <ul class="parts" aria-label="Named parts of this system"></ul>
       </div>
@@ -345,7 +361,6 @@
         <p class="lede" data-reveal>Ask questions of your own PDFs, answered on your machine.</p>
         <p data-reveal>Pages are chunked into passages, indexed, and matched to the question. A local model writes the
           answer. No external API is called, so the cable can be cut and it still works.</p>
-        <p class="tags" data-reveal>Python · Streamlit · Ollama</p>
         <p class="metric" data-reveal>Built the chunking, retrieval and local-model pipeline</p>
         <ul class="parts" aria-label="Named parts of this system"></ul>
       </div>
@@ -359,7 +374,6 @@
           an admin.</p>
         <p data-reveal>Students submit a UTR number and a screenshot as payment proof. The admin panel reviews each one
           and confirms it, and payment status is stored in MongoDB behind JWT sessions.</p>
-        <p class="tags" data-reveal>React · Express · MongoDB · JWT</p>
         <p class="metric" data-reveal>Built the student, payment-proof and admin flows</p>
         <ul class="parts" aria-label="Named parts of this system"></ul>
       </div>
@@ -373,7 +387,6 @@
         </p>
         <p data-reveal>Five tasks clear a level. Power rating and XP segments show progress, and the S-rank gate sits at
           the top of the climb.</p>
-        <p class="tags" data-reveal>React · TypeScript · Supabase · Flask · Flutter</p>
         <p class="metric" data-reveal>The same idea built three ways: Flask, TypeScript, Flutter</p>
         <ul class="parts" aria-label="Named parts of this system"></ul>
       </div>
@@ -386,7 +399,6 @@
         <p class="lede" data-reveal>Controlled-environment automation, validated on A-RIS hardware.</p>
         <p data-reveal>An ESP32 drives climate control in a growth chamber, validated on an A-RIS node. Readings are
           encrypted and synced to the cloud for analytics, and the same telemetry pipeline feeds a dataset.</p>
-        <p class="tags" data-reveal>ESP32 · Climate control · Encrypted cloud · A-RIS</p>
         <p class="metric" data-reveal>Architected the automation, A-RIS validation, and encrypted cloud sync</p>
         <ul class="parts" aria-label="Named parts of this system"></ul>
       </div>
@@ -413,7 +425,7 @@
           <li><a href="https://github.com/Royson-salis-18" target="_blank" rel="noopener">GitHub ↗</a></li>
           <li><a href="https://www.linkedin.com/in/royson-salis-3ab32628a/" target="_blank" rel="noopener">LinkedIn
               ↗</a></li>
-          <li class="instagram-link"><a href="https://www.instagram.com/thecertifiedafk/" target="_blank" rel="noopener">Instagram · @thecertifiedafk ↗</a><small>Usually AFK. Account may vanish; replies even more so.</small></li>
+          <li class="instagram-link"><a href="https://www.instagram.com/thecertifiedafk/" target="_blank" rel="noopener">Instagram · @thecertifiedafk ↗</a><small class="instagram-joke"><strong>STATUS: RARE SPAWN.</strong><br>I deactivate so often Instagram thinks I’m a limited-time event.</small></li>
         </ul>
         <button type="button" class="plate-btn mono map-btn" id="open-map-btn">Open Karkala map ↗</button>
       </div>
@@ -560,9 +572,8 @@
         <h2 data-reveal>An engineer who <em>ships the full stack.</em></h2>
         <p class="chapter-lede" data-reveal>I design around the joins between layers: how a device reports, services
           reason about its data, operations keep it healthy, and people make sense of the result.</p>
-        <blockquote class="quip" data-reveal>“Yes, it looks like I clicked ‘Select all’ on the skills section. I didn't.
-          I've just worked with a lot of these. Do I know everything about each? No. But ‘I don't know how yet’ is a
-          temporary condition. Give me a problem, a deadline and the documentation. I'll manage the rest. Probably.”
+        <blockquote class="quip" data-reveal>“My skills section used to look like I clicked <strong>‘Select all’</strong>.
+          I narrowed it down. The projects can provide the evidence.”
         </blockquote>
 
         <div class="kp" data-reveal>
@@ -572,74 +583,32 @@
           <div><b>1</b><small>paper under review</small></div>
         </div>
 
-        <div class="grid-2" data-reveal>
-          <article class="card"><span class="n">Specialty</span>
-            <h3>ML &amp; systems design</h3>
-            <p>Applied ML · RCA</p>
-            <p>Local LLMs · evaluation</p>
-            <p>Architecture · data flow</p>
-          </article>
-          <article class="card"><span class="n">Specialty</span>
-            <h3>Embedded systems</h3>
-            <p>ESP32 · firmware</p>
-            <p>Sensors · RS485</p>
-            <p>Connected edge devices</p>
-          </article>
-          <article class="card"><span class="n">Specialty</span>
-            <h3>Full-stack &amp; DevOps</h3>
-            <p>React · TypeScript</p>
-            <p>Node · Python · Kotlin</p>
-            <p>Docker · CI/CD · Linux</p>
-          </article>
-        </div>
-
         <div class="stk-header" data-reveal>
-          <span class="kicker">Toolkit</span>
-          <p class="stk-note">Things I’ve worked with and tried across hardware, AI, cloud and full-stack builds.</p>
+          <span class="kicker">Core skills</span>
+          <p class="stk-note">A short list of strengths I can back up with shipped work.</p>
         </div>
         <div class="stk-grid" data-reveal>
-          <div class="stk-box"><span class="stk-k">Languages</span>
-            <div class="stk-pills"><span class="hot">Python</span><span
-                class="hot">TypeScript</span><span>JavaScript</span><span>C</span><span>C++</span><span>C#</span><span>Kotlin</span>
-            </div>
-          </div>
-          <div class="stk-box"><span class="stk-k">Frontend</span>
-            <div class="stk-pills"><span class="hot">React 19</span><span>Vite</span><span>Tailwind</span><span
-                class="hot">Three.js</span><span class="hot">Streamlit</span></div>
-          </div>
-          <div class="stk-box"><span class="stk-k">Backend</span>
-            <div class="stk-pills"><span class="hot">Node.js</span><span>Flask</span><span>Express</span><span>ASP.NET
-                MVC</span><span>Cloudflare Workers</span></div>
-          </div>
-          <div class="stk-box"><span class="stk-k">Mobile</span>
-            <div class="stk-pills"><span class="hot">Kotlin · Compose</span><span>Flutter</span></div>
-          </div>
-          <div class="stk-box"><span class="stk-k">DevOps &amp; cloud</span>
-            <div class="stk-pills"><span class="hot">AWS</span><span
-                class="hot">Docker</span><span>SSH</span><span>CI/CD</span><span>Linux Servers</span></div>
-          </div>
-          <div class="stk-box"><span class="stk-k">Observability &amp; ML</span>
-            <div class="stk-pills"><span class="hot">Grafana</span><span class="hot">Prometheus</span><span
-                class="hot">Loki</span><span class="hot">OpenTelemetry</span><span>Jaeger</span><span>scikit-learn</span><span>Local
-                LLMs</span></div>
-          </div>
-          <div class="stk-box"><span class="stk-k">Data &amp; graph</span>
-            <div class="stk-pills"><span
-                class="hot">PostgreSQL</span><span>Neo4j</span><span>MySQL</span><span>SQLite</span><span>MongoDB</span><span>Supabase</span>
-            </div>
-          </div>
-          <div class="stk-box"><span class="stk-k">Embedded &amp; IoT</span>
-            <div class="stk-pills"><span class="hot">ESP32</span><span class="hot">Raspberry Pi</span><span>RS485</span><span>SIM7600X
-                GSM</span><span>Arduino UNO</span></div>
-          </div>
-          <div class="stk-box"><span class="stk-k">CAD &amp; 3D</span>
-            <div class="stk-pills"><span class="hot">Fusion 360</span><span
-                class="hot">Blender</span><span>Enclosures</span><span>Growth chambers</span></div>
-          </div>
-          <div class="stk-box"><span class="stk-k">Operating systems</span>
-            <div class="stk-pills"><span class="hot">Linux</span><span>macOS</span><span>Windows</span></div>
-          </div>
+          <div class="stk-box"><span class="stk-k">Systems &amp; observability</span><div class="stk-pills"><span class="hot">Architecture</span><span class="hot">OpenTelemetry</span><span>Root-cause analysis</span></div></div>
+          <div class="stk-box"><span class="stk-k">Applied AI</span><div class="stk-pills"><span class="hot">Python</span><span class="hot">Machine learning</span><span>Local LLM / RAG</span></div></div>
+          <div class="stk-box"><span class="stk-k">Full-stack delivery</span><div class="stk-pills"><span class="hot">React</span><span class="hot">TypeScript</span><span>Node.js APIs</span></div></div>
+          <div class="stk-box"><span class="stk-k">Embedded &amp; IoT</span><div class="stk-pills"><span class="hot">ESP32 firmware</span><span class="hot">Sensor integration</span><span>RS485 telemetry</span></div></div>
+          <div class="stk-box"><span class="stk-k">Reliable delivery</span><div class="stk-pills"><span class="hot">Docker</span><span class="hot">Automated testing</span><span>Linux · CI/CD</span></div></div>
         </div>
+        <details class="toolkit-more" data-reveal>
+          <summary><span>See more</span><small>Browse the wider toolkit by category</small><b aria-hidden="true">+</b></summary>
+          <div class="toolkit-categories">
+            <p><b>Languages</b><span>Python · TypeScript · JavaScript · C · C++ · C# · Kotlin</span></p>
+            <p><b>Frontend &amp; visualization</b><span>React · Vite · Tailwind · Three.js · Streamlit</span></p>
+            <p><b>Backend &amp; APIs</b><span>Node.js · Flask · Express · ASP.NET MVC · Cloudflare Workers</span></p>
+            <p><b>Mobile</b><span>Kotlin · Jetpack Compose · Flutter</span></p>
+            <p><b>Cloud &amp; operations</b><span>AWS · Docker · SSH · CI/CD · Linux</span></p>
+            <p><b>Observability &amp; ML</b><span>OpenTelemetry · Grafana · Prometheus · Loki · scikit-learn · local LLMs</span></p>
+            <p><b>Data stores</b><span>PostgreSQL · Neo4j · MySQL · SQLite · MongoDB · Supabase</span></p>
+            <p><b>Embedded &amp; IoT</b><span>ESP32 · Raspberry Pi · RS485 · SIM7600X · Arduino</span></p>
+            <p><b>CAD &amp; 3D</b><span>Fusion 360 · Blender · enclosures · growth chambers</span></p>
+            <p><b>Operating systems</b><span>Linux · macOS · Windows</span></p>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -684,6 +653,7 @@
       <div class="chapter-in">
         <span class="kicker" data-reveal>Off-script</span>
         <p class="joke-text"
+          data-highlight="at 1 AM|a loose wire on pin 14"
           data-text="“Most of my best debugging happens somewhere between a terminal, a breadboard, and a 3D viewport at 1 AM. Half the time it’s a missing config flag, the other half it’s a loose wire on pin 14. Either way, you learn how the whole stack actually behaves—not just how the docs say it should.”">
           “Most of my best debugging happens somewhere between a terminal, a breadboard, and a 3D viewport at 1 AM. Half
           the time it’s a missing config flag, the other half it’s a loose wire on pin 14. Either way, you learn how the

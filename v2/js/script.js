@@ -1293,6 +1293,24 @@ window.openMap=(cx,cy)=>{mp.style.setProperty('--cx',cx+'px');mp.style.setProper
       const step = ()=>{
         jt.textContent = full.slice(0, i);
         if(i++ < full.length) setTimeout(step, 22);
+        else {
+          (jt.dataset.highlight || '').split('|').filter(Boolean).forEach((phrase) => {
+            const walker = document.createTreeWalker(jt, NodeFilter.SHOW_TEXT);
+            let node;
+            while ((node = walker.nextNode())) {
+              const start = node.textContent.indexOf(phrase);
+              if (start < 0) continue;
+              const before = node.textContent.slice(0, start);
+              const after = node.textContent.slice(start + phrase.length);
+              const accent = document.createElement('em');
+              accent.className = 'joke-highlight';
+              accent.textContent = phrase;
+              node.textContent = before;
+              node.after(accent, document.createTextNode(after));
+              break;
+            }
+          });
+        }
       };
       step();
     }), {threshold: 0.4});

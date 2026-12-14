@@ -288,7 +288,7 @@
   const views = [];
   rig.querySelectorAll('canvas[data-hero]').forEach((cv) => {
     const m = MODELS[cv.dataset.hero]();
-    const v = view(cv, m, { acc: '#ff5a36', glow: 0.9, spin: 0.28, zoom: 1.12, cy: 0.55, dpr: 3 });
+    const v = view(cv, m, { acc: '#ff5a36', glow: 0.9, spin: 0.28, zoom: 1.12, cy: 0.55, dpr: 4 });
     const sheet = cv.closest('.sheet');
     views.push({ v, sheet });
     if (sheet) {
