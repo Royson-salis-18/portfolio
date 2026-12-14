@@ -7,6 +7,18 @@
   const status = document.getElementById('soundtrack-status');
   const coverTrigger = document.getElementById('open-soundtrack-cover');
   const coverDialog = document.getElementById('soundtrack-cover-dialog');
+  const coverImages = [document.querySelector('.soundtrack-cover'), coverDialog?.querySelector('img')].filter(Boolean);
+  const syncCoverToTheme = () => {
+    const blueTheme = document.body.classList.contains('light');
+    const source = blueTheme ? 'assets/audio/midnight-overhaul-cover.svg' : 'assets/audio/midnight-overhaul-cover-black.svg';
+    const description = blueTheme ? 'Blue and orange blueprint cover for Midnight Overhaul' : 'Black and orange blueprint cover for Midnight Overhaul';
+    coverImages.forEach((image) => {
+      image.src = source;
+      if (image !== document.querySelector('.soundtrack-cover')) image.alt = description;
+    });
+  };
+  syncCoverToTheme();
+  new MutationObserver(syncCoverToTheme).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   if (!gate || !toggle || !track) return;
 
   const desktop = matchMedia('(min-width: 821px)');
