@@ -48,6 +48,8 @@ a{color:inherit}
 .m-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:22px 0 calc(24px + env(safe-area-inset-bottom));border-top:1px solid var(--m-line)}
 .m-footer small{color:var(--m-muted);font:400 8px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
 .m-footer a{color:var(--m-ink);font:400 10px 'JetBrains Mono',monospace;text-decoration:none}
+.m-footer nav{display:flex;gap:16px;width:100%;padding-top:10px;border-top:1px solid var(--m-line)}
+.m-footer nav a{color:var(--m-muted);text-decoration:underline;text-decoration-color:var(--m-orange);text-underline-offset:4px}
 .m-links{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:18px}
 .m-links a{color:var(--m-muted);font-size:13px;text-decoration:none}
 .m-links a.m-instagram{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
