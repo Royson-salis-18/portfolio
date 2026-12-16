@@ -307,6 +307,7 @@
   if (!reduce) {
     addEventListener('pointermove', (e) => {
       if (dragLock) return;
+      if (e.target && e.target.closest && e.target.closest('.hero-contact-card, .h3d-card, .sheet')) return;
       tx = (e.clientX / innerWidth) * 2 - 1;
       ty = (e.clientY / innerHeight) * 2 - 1;
     }, { passive: true });
@@ -340,7 +341,10 @@
       else version.classList.toggle("is-leaving", p > 0.92 || past);
     });
     if (past) return;
-    cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
+    const hoveringInteractive = rig.querySelector('.hero-contact-card:hover, .h3d-card:hover');
+    if (!hoveringInteractive && !dragLock) {
+      cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
+    }
     const s = t * 0.001;
     const intro = clamp((p - 0.04) / 0.12, 0, 1);
     const px = (cx * 12) * (1 - intro * 0.85);
@@ -375,35 +379,39 @@
       el.style.setProperty('--card-tilt-y', `${y}deg`);
       el.style.setProperty('--card-tilt-z', `${z}deg`);
     };
+    let activeDrag = false;
     el.addEventListener('pointerdown', (e) => {
       if (innerWidth <= 820) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
-      e.preventDefault();
-      dragging = true; rotating = e.shiftKey || e.altKey; moved = 0;
+      // Never intercept clicks on inner links/buttons (e.g., Quick Contact pills, Sheet links)
+      const innerControl = e.target.closest('a, button, input, select, textarea');
+      if (innerControl && innerControl !== el) return;
+      dragging = true; activeDrag = false; rotating = e.shiftKey || e.altKey; moved = 0;
       sx = e.clientX; sy = e.clientY;
-      if (el.tabIndex >= 0) el.focus({ preventScroll: true });
-      if (!rotating) {
-        const currentTranslate = getComputedStyle(el).translate;
-        const offsets = currentTranslate === 'none' ? [0, 0] : currentTranslate.split(/\s+/).map((part) => Number.parseFloat(part) || 0);
-        startX = offsets[0] || 0;
-        startY = offsets[1] || 0;
-        startRect = el.getBoundingClientRect();
-        // Freeze pointer parallax so the parent cannot drift while this card moves.
-        dragLock = true;
-        tx = cx;
-        ty = cy;
-      }
-      el.classList.add(rotating ? 'is-rotating' : 'is-dragging');
-      el.style.zIndex = String(++topZ);
-      el.setPointerCapture(e.pointerId);
     });
     el.addEventListener('pointermove', (e) => {
       if (!dragging) return;
       const dx = e.clientX - sx, dy = e.clientY - sy;
-      moved += Math.abs(dx) + Math.abs(dy);
+      moved = Math.hypot(dx, dy);
+      if (!activeDrag) {
+        if (moved <= 6) return;
+        activeDrag = true;
+        if (el.tabIndex >= 0) el.focus({ preventScroll: true });
+        if (!rotating) {
+          const currentTranslate = getComputedStyle(el).translate;
+          const offsets = currentTranslate === 'none' ? [0, 0] : currentTranslate.split(/\s+/).map((part) => Number.parseFloat(part) || 0);
+          startX = offsets[0] || 0;
+          startY = offsets[1] || 0;
+          startRect = el.getBoundingClientRect();
+          dragLock = true;
+          tx = cx;
+          ty = cy;
+        }
+        el.classList.add(rotating ? 'is-rotating' : 'is-dragging');
+        el.style.zIndex = String(++topZ);
+        try { el.setPointerCapture(e.pointerId); } catch {}
+      }
       if (rotating) {
-        // Shift/Alt drag pivots the card in depth: horizontal motion turns Y,
-        // vertical motion turns X, and a small diagonal component adds Z roll.
         writeTilt(
           readTilt('x') - dy * 0.18,
           readTilt('y') + dx * 0.18,
@@ -413,16 +421,19 @@
       }
       const safeX = clamp(dx, -startRect.left, innerWidth - startRect.right);
       const safeY = clamp(dy, -startRect.top, innerHeight - startRect.bottom);
-      // Move only the individual translate layer; keep each card's layout anchors intact.
-      el.style.translate = `${startX + safeX}px ${startY + safeY}px`;
+      el.style.translate = `${Math.round(startX + safeX)}px ${Math.round(startY + safeY)}px`;
     });
-    const endDrag = () => {
+    const endDrag = (e) => {
       if (!dragging) return;
       dragging = false;
-      if (!rotating && moved > 6) {
+      if (activeDrag && !rotating && moved > 6) {
         el.dataset.userPlaced = 'true';
         el.style.opacity = '1';
       }
+      if (activeDrag) {
+        try { if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId); } catch {}
+      }
+      activeDrag = false;
       if (!rotating) dragLock = false;
       el.classList.remove('is-dragging');
       el.classList.remove('is-rotating');
@@ -433,6 +444,7 @@
       if (moved > 6) {
         e.preventDefault();
         e.stopPropagation();
+        moved = 0;
       }
     }, true);
     if (!el.matches('a,button,[tabindex]')) el.tabIndex = 0;

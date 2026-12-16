@@ -2207,9 +2207,11 @@ body.light .top {
 }
 .sheet.a:hover,
 .sheet.b:hover,
-.h3d-card:hover,
-.hero-contact-card:hover {
+.h3d-card:hover {
   transform: translateY(-4px) !important;
+}
+.hero-contact-card:hover {
+  transform: none !important;
 }
 
 /* 22. v2.26: Site-wide CAD engineering detailing & polish pass */

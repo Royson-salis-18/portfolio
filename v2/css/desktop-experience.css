@@ -338,7 +338,14 @@ body.nav-menu-open::after { content:""; position:fixed; inset:0; z-index:10009; 
     transform-style:preserve-3d !important; backface-visibility:hidden; rotate:none !important;
     overflow:visible !important; transform-origin:50% 50%;
   }
-  .hero-rig .sheet:hover,.hero-rig .h3d-card:hover,.hero-rig .hero-contact-card:hover {
+  .hero-rig .hero-contact-card {
+    transform-style:flat !important;
+  }
+  .hero-rig .hero-contact-card .hcc-btn {
+    cursor:pointer !important;
+    pointer-events:auto !important;
+  }
+  .hero-rig .sheet:hover,.hero-rig .h3d-card:hover {
     transform:perspective(1100px) rotateX(var(--card-tilt-x,0deg)) rotateY(var(--card-tilt-y,0deg)) rotateZ(var(--card-tilt-z,0deg)) translateZ(30px) !important;
   }
   .hero-rig .sheet.a,.hero-rig .sheet.b,.hero-rig .h3d-card,.hero-rig .hero-contact-card {
