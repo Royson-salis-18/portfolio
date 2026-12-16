@@ -3144,18 +3144,19 @@ body.light .hero-tour-popover {
     padding-left: clamp(18px, 2vw, 30px) !important;
   }
   #top .hero-rig {
-    left: auto !important;
-    right: var(--rig-right, 224px) !important;
-    width: min(688px, calc(100vw - 520px - var(--rig-right, 224px))) !important;
+    left: 542px !important;
+    right: 98px !important;
+    width: auto !important;
+    max-width: 780px !important;
     transform: translateY(-52%) !important;
   }
   #top .hero-rig .h3d-sys {
-    width: 186px !important;
+    width: 212px !important;
   }
   #top .panel {
     position: relative;
-    margin-left: 6px !important;
-    width: min(444px, 33vw) !important;
+    margin-left: 10px !important;
+    width: min(466px, 34vw) !important;
     padding: 0 !important;
     max-height: none !important;
     overflow: visible !important;
@@ -3192,7 +3193,7 @@ body.light .hero-tour-popover {
   .panel-top-zone {
     position: relative;
     z-index: 1;
-    padding: 20px 26px 20px 28px;
+    padding: 20px 26px 12px 28px;
     background:
       radial-gradient(rgba(244, 244, 240, 0.065) 1px, transparent 1px),
       linear-gradient(165deg, #0e100f 0%, #070808 100%);
@@ -3203,11 +3204,11 @@ body.light .hero-tour-popover {
   .panel-bottom-slab {
     position: relative;
     z-index: 1;
-    padding: 16px 20px 16px 24px;
+    padding: 16px 28px 16px 24px;
     background: #e9ebe6;
     color: #0b0d0c;
     border: 0;
-    clip-path: polygon(0 0, 68% 0, 76% 22px, 93.6% 22px, 93.6% 76px, 100% 100px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 56% 100%, 52% calc(100% - 12px), 30% calc(100% - 12px), 26% 100%, 22px 100%, 0 calc(100% - 20px));
+    clip-path: polygon(0 0, 68% 0, 76% 22px, 93.6% 22px, 93.6% calc(100% - 20px), calc(93.6% - 20px) 100%, 56% 100%, 52% calc(100% - 12px), 30% calc(100% - 12px), 26% 100%, 22px 100%, 0 calc(100% - 20px));
   }
   .panel-accent-corner {
     display: flex;
@@ -3501,33 +3502,35 @@ body.light .section-guide-toast {
   }
 }
 
-/* v2.64: Asymmetric, Non-Repeating Copper/Orange PCB Trace Schematic */
+/* v2.65: Stepped Asymmetric PCB Board Borders + M3 Mounting Holes on Cards */
 :root {
-  --pcb-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='680' viewBox='0 0 520 680'%3E%3Cg fill='none' stroke='%23ff5a36' stroke-opacity='0.14' stroke-width='1.1'%3E%3Crect x='158' y='190' width='118' height='118' rx='6'/%3E%3Crect x='174' y='206' width='86' height='86'/%3E%3Crect x='338' y='88' width='64' height='64' rx='4'/%3E%3Crect x='64' y='448' width='74' height='54' rx='3'/%3E%3Crect x='352' y='416' width='82' height='82' rx='5'/%3E%3Crect x='42' y='74' width='22' height='136'/%3E%3Crect x='436' y='210' width='20' height='118'/%3E%3Cpath d='M158 214H106L78 186V64 M158 232H92L64 260V388 M158 250H116L88 278V448 M158 272H132L108 296V412 M276 210H334L364 180V152 M276 230H372L404 198V118 M276 254H396L436 294 M276 278H348L382 312V416 M186 190V128L142 84V24 M214 190V96L264 46H442 M244 190V146L294 96H338 M182 308V462L144 500V642 M206 308V528L238 560V656 M228 308V484L266 522V640 M250 308V418L318 486H352 M392 498V578L434 620 M138 474H292L326 440H352'/%3E%3Ccircle cx='78' cy='64' r='4'/%3E%3Ccircle cx='64' cy='388' r='4'/%3E%3Ccircle cx='142' cy='24' r='4'/%3E%3Ccircle cx='442' cy='46' r='4'/%3E%3Ccircle cx='144' cy='642' r='4'/%3E%3Ccircle cx='238' cy='656' r='4'/%3E%3Ccircle cx='266' cy='640' r='4'/%3E%3Ccircle cx='434' cy='620' r='4'/%3E%3Ccircle cx='480' cy='58' r='6'/%3E%3Ccircle cx='38' cy='636' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  --pcb-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='680' viewBox='0 0 520 680'%3E%3Cg fill='none' stroke='%23ff5a36' stroke-opacity='0.14' stroke-width='1.1'%3E%3Crect x='158' y='190' width='118' height='118' rx='6'/%3E%3Crect x='174' y='206' width='86' height='86'/%3E%3Crect x='338' y='88' width='64' height='64' rx='4'/%3E%3Crect x='64' y='448' width='74' height='54' rx='3'/%3E%3Crect x='352' y='416' width='82' height='82' rx='5'/%3E%3Crect x='42' y='74' width='22' height='136'/%3E%3Crect x='436' y='210' width='20' height='118'/%3E%3Cpath d='M158 214H106L78 186V64 M158 232H92L64 260V388 M158 250H116L88 278V448 M158 272H132L108 296V412 M276 210H334L364 180V152 M276 230H372L404 198V118 M276 254H396L436 294 M276 278H348L382 312V416 M186 190V128L142 84V24 M214 190V96L264 46H442 M244 190V146L294 96H338 M182 308V462L144 500V642 M206 308V528L238 560V656 M228 308V484L266 522V640 M250 308V418L318 486H352 M392 498V578L434 620 M138 474H292L326 440H352'/%3E%3Ccircle cx='78' cy='64' r='4'/%3E%3Ccircle cx='64' cy='388' r='4'/%3E%3Ccircle cx='142' cy='24' r='4'/%3E%3Ccircle cx='442' cy='46' r='4'/%3E%3Ccircle cx='144' cy='642' r='4'/%3E%3Ccircle cx='238' cy='656' r='4'/%3E%3Ccircle cx='266' cy='640' r='4'/%3E%3Ccircle cx='434' cy='620' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  --pcb-border-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M2,2.5 L26,2.5 L27.5,0.6 L36,0.6 L37.5,2.5 L72,2.5 L73.5,0.6 L84,0.6 L85.5,2.5 L97.5,2.5 L97.5,41 L99.4,43 L99.4,62 L97.5,64 L97.5,97.5 L88,97.5 L86.5,99.4 L54,99.4 L52.5,97.5 L16,97.5 L14.5,99.4 L2,99.4 L2,54 L0.6,52 L0.6,34 L2,32 Z' fill='none' stroke='%23ff8b67' stroke-opacity='0.65' stroke-width='0.75' vector-effect='non-scaling-stroke'/%3E%3Ccircle cx='31.5' cy='2.4' r='0.9' fill='none' stroke='%23ff8b67' stroke-opacity='0.75' stroke-width='0.6' vector-effect='non-scaling-stroke'/%3E%3Ccircle cx='79' cy='2.4' r='0.9' fill='none' stroke='%23ff8b67' stroke-opacity='0.75' stroke-width='0.6' vector-effect='non-scaling-stroke'/%3E%3Ccircle cx='5.5' cy='96.8' r='1.1' fill='none' stroke='%23ff8b67' stroke-opacity='0.75' stroke-width='0.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --pcb-clip: polygon(2% 2.5%, 26% 2.5%, 27.5% 0.6%, 36% 0.6%, 37.5% 2.5%, 72% 2.5%, 73.5% 0.6%, 84% 0.6%, 85.5% 2.5%, 97.5% 2.5%, 97.5% 41%, 99.4% 43%, 99.4% 62%, 97.5% 64%, 97.5% 97.5%, 88% 97.5%, 86.5% 99.4%, 54% 99.4%, 52.5% 97.5%, 16% 97.5%, 14.5% 99.4%, 2% 99.4%, 2% 54%, 0.6% 52%, 0.6% 34%, 2% 32%);
 }
 .experience-gate .gate-frame,
 .scene[data-model] .panel,
-#experience .timeline li,
+#experience.chapter .timeline li,
 .chapter .card {
-  background-image: var(--pcb-svg) !important;
-  background-size: cover !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
+  background-image: var(--pcb-border-svg), var(--pcb-svg) !important;
+  background-size: 100% 100%, cover !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: center, center !important;
+  clip-path: var(--pcb-clip) !important;
+  border: 0 !important;
 }
 .experience-gate .gate-frame {
-  border-left: 5px solid var(--acc) !important;
-  box-shadow: 0 36px 84px -20px rgba(0, 0, 0, 0.95), -8px 0 0 rgba(255, 90, 54, 0.22), inset 0 0 0 1px rgba(255, 90, 54, 0.24) !important;
-  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+  padding: 36px 38px 34px !important;
+  box-shadow: 0 36px 84px -20px rgba(0, 0, 0, 0.95) !important;
 }
 .scene[data-model] .panel {
-  border-left: 4px solid var(--acc) !important;
-  background-color: rgba(8, 10, 10, 0.9) !important;
+  padding: 30px 30px 28px !important;
+  background-color: rgba(8, 10, 10, 0.92) !important;
   backdrop-filter: blur(10px);
-  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 16px);
-  box-shadow: 0 28px 64px -20px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 28px 64px -20px rgba(0, 0, 0, 0.92) !important;
 }
 body.light .scene[data-model] .panel {
-  background-color: rgba(6, 25, 58, 0.92) !important;
+  background-color: rgba(6, 25, 58, 0.93) !important;
 }
 .sheet.a::before,
 .sheet.b::before {
