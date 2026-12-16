@@ -302,6 +302,20 @@
     new IntersectionObserver((es) => es.forEach((e) => views.forEach(({ v }) => (e.isIntersecting ? v.start() : v.stop())))).observe(hero);
   }
 
+  /* Align #top .hero-rig right edge with .hero-version left edge on desktop */
+  const syncRigRight = () => {
+    const hv = document.querySelector('.hero-version');
+    if (hv && innerWidth > 820) {
+      const r = hv.getBoundingClientRect();
+      if (r.width > 0) {
+        const rightPx = Math.max(84, Math.round(innerWidth - r.left + 8));
+        rig.style.setProperty('--rig-right', rightPx + 'px');
+      }
+    }
+  };
+  syncRigRight();
+  addEventListener('resize', syncRigRight, { passive: true });
+
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let tx = 0, ty = 0, cx = 0, cy = 0, dragLock = false;
   if (!reduce) {
@@ -425,9 +439,8 @@
         );
         return;
       }
-      const safeX = clamp(dx, -startRect.left, innerWidth - startRect.right);
-      const safeY = clamp(dy, -startRect.top, innerHeight - startRect.bottom);
-      el.style.translate = `${Math.round(startX + safeX)}px ${Math.round(startY + safeY)}px`;
+      // Free dragging with no viewport clamping; initial resting position remains set
+      el.style.translate = `${Math.round(startX + dx)}px ${Math.round(startY + dy)}px`;
     });
     const endDrag = (e) => {
       if (!dragging) return;

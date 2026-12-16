@@ -320,45 +320,33 @@
   if (tourBtn && tourBox) {
     const TOUR_STEPS = [
       {
-        title: '01 · Hero Desk & Shortcuts',
-        body: 'Start here. Drag cards to rearrange the desk, Shift+Drag to tilt them, press B for Blue Blueprint mode, or hit / for Quick Jump.',
-        scrollTo: '#top',
-        target: '#heroRig',
+        title: '01 · Scroll Warning',
+        body: 'You said you were done scrolling — consider this your final warning before diving into the hero desk.',
+        target: '#top .scroll-notice',
+        tryLabel: null
+      },
+      {
+        title: '02 · Blueprint Theme (Key B)',
+        body: 'Press B anywhere — or hit the B button on the right rail — to switch between Dark Drafting Table and Blue Blueprint mode.',
+        target: '#themeSw, .top',
         tryLabel: 'Try toggling B',
         onTry: () => document.body.classList.toggle('light')
       },
       {
-        title: '02 · 3D Systems Stage',
-        body: 'Scroll between builds. Drag to orbit any blueprint, click glowing parts to inspect them, and use the gliding Project Directory at the top.',
-        scrollTo: '#rca',
-        target: '#rca .panel',
+        title: '03 · Playable 3D Hero Cards',
+        body: 'Drag & drop any card to rearrange your desk, Shift+Drag to tilt it in 3D, or hover Sheet A-01 & B-02 to explode their CAD wireframes.',
+        target: '#heroRig',
         tryLabel: null
       },
       {
-        title: '03 · Globe & Coordinates',
-        body: 'Spin the interactive globe with your mouse, or click the home pin to inspect the coordinates.',
-        scrollTo: '#contact',
-        target: '#contact .panel',
+        title: '04 · Quick Contact & Jump (/)',
+        body: 'Use the Quick Contact pills, click the floating jump cards, or press / anytime for the Command Palette.',
+        target: '.hero-contact-card',
         tryLabel: null
       },
       {
-        title: '04 · Roles & Milestones',
-        body: 'Filter by leadership, showcase, research, grant, or education — and scroll to bring each card into focus.',
-        scrollTo: '#experience',
-        target: '#experience .xp-filters',
-        tryLabel: null
-      },
-      {
-        title: '05 · Toolkit & Beyond',
-        body: 'Browse the stack here, then keep scrolling at your own pace for the rest of the story.',
-        scrollTo: '#about',
-        target: '#about .stk-grid',
-        tryLabel: null
-      },
-      {
-        title: '06 · Hands-Free & Audio',
-        body: 'Want to sit back? Try Film Mode on the right rail, or control Midnight Overhaul in the bottom-right corner.',
-        scrollTo: '#top',
+        title: '05 · Soundtrack & Self-Discovery',
+        body: 'Control Midnight Overhaul in the bottom-right, or toggle Film Mode on the right rail. From here on, scroll down to discover the rest!',
         target: '.soundtrack-player',
         tryLabel: null
       }
@@ -370,6 +358,30 @@
     function clearSpot() {
       if (activeSpot) activeSpot.classList.remove('tour-spotlight');
       activeSpot = null;
+    }
+
+    function positionTourCard(el) {
+      if (!el) {
+        tourBox.style.left = Math.round((innerWidth - tourBox.offsetWidth) / 2) + 'px';
+        tourBox.style.top = Math.round(innerHeight - tourBox.offsetHeight - 28) + 'px';
+        return;
+      }
+      const r = el.getBoundingClientRect();
+      const bw = tourBox.offsetWidth || 380;
+      const bh = tourBox.offsetHeight || 190;
+      const gap = 18;
+      let left = r.right + gap;
+      let top = r.top + (r.height - bh) / 2;
+      if (left + bw > innerWidth - 18) left = r.left - bw - gap;
+      if (left < 18) {
+        left = r.left + (r.width - bw) / 2;
+        top = r.top - bh - gap;
+        if (top < 18) top = r.bottom + gap;
+      }
+      left = Math.max(18, Math.min(innerWidth - bw - 18, left));
+      top = Math.max(18, Math.min(innerHeight - bh - 18, top));
+      tourBox.style.left = Math.round(left) + 'px';
+      tourBox.style.top = Math.round(top) + 'px';
     }
 
     function renderTour() {
@@ -392,12 +404,17 @@
         else document.querySelector(st.scrollTo)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
       clearSpot();
-      if (st.target) {
-        const el = document.querySelector(st.target);
+      const applySpotAndPos = () => {
+        const el = st.target ? document.querySelector(st.target) : null;
         if (el) {
           activeSpot = el;
           el.classList.add('tour-spotlight');
         }
+        positionTourCard(el);
+      };
+      requestAnimationFrame(applySpotAndPos);
+      if (st.scrollTo && st.scrollTo !== '#top') {
+        setTimeout(() => { if (!tourBox.hidden) positionTourCard(activeSpot); }, 420);
       }
     }
 
@@ -406,6 +423,7 @@
       tourBox.hidden = false;
       renderTour();
     }
+    window.startPortfolioTour = openTour;
 
     function closeTour() {
       tourBox.hidden = true;
@@ -426,6 +444,48 @@
       if (e.key === 'Escape') closeTour();
       else if (e.key === 'ArrowRight' && tourIdx < TOUR_STEPS.length - 1) { tourIdx += 1; renderTour(); }
       else if (e.key === 'ArrowLeft' && tourIdx > 0) { tourIdx -= 1; renderTour(); }
+    });
+  }
+
+  /* ---------- Self-Discovery Section Guide (only speaks when you enter each section) ---------- */
+  const sgt = document.getElementById('sectionGuideToast');
+  const sgtK = document.getElementById('sgtKicker');
+  const sgtP = document.getElementById('sgtBody');
+  const sgtClose = document.getElementById('sgtClose');
+  if (sgt && sgtK && sgtP && matchMedia('(min-width: 821px)').matches) {
+    const SECTION_GUIDES = {
+      rca: ['02 · Systems', 'Drag any 3D blueprint to orbit it, click a glowing part to inspect it, or use the gliding Project Directory at the top.'],
+      contact: ['03 · Globe', 'Grab and spin the interactive globe, or click the Karkala pin to inspect home coordinates.'],
+      experience: ['04 · Experience', 'Filter by role, showcase, research, grant, or education as each card comes into focus.'],
+      about: ['05 · Toolkit', 'Explore the full stack across languages, cloud, embedded IoT, and CAD.'],
+      interests: ['06 · Interests', 'Where complex systems, 3D motion, and hardware prototyping meet.'],
+      joke: ['07 · Off-script', 'A quick note from 1 AM debugging.'],
+      also: ['08 · Experiments', 'Smaller builds and verified certifications.']
+    };
+    const seen = new Set();
+    let hideTimer = 0;
+    const hideSgt = () => { sgt.hidden = true; clearTimeout(hideTimer); };
+    sgtClose?.addEventListener('click', hideSgt);
+
+    const io = new IntersectionObserver((entries) => {
+      if (tourBox && !tourBox.hidden) return;
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const id = e.target.id;
+        if (!SECTION_GUIDES[id] || seen.has(id)) continue;
+        seen.add(id);
+        sgtK.textContent = SECTION_GUIDES[id][0];
+        sgtP.textContent = SECTION_GUIDES[id][1];
+        sgt.hidden = false;
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(hideSgt, 6500);
+        break;
+      }
+    }, { threshold: 0.45 });
+
+    Object.keys(SECTION_GUIDES).forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
     });
   }
 })();

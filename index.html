@@ -10,7 +10,7 @@
 <meta property="og:description" content="Ten shipped systems, drawn as built: observability, ESP32 edge hardware, local AI and full-stack products.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#070808">
-<meta name="portfolio-version" content="2.56">
+<meta name="portfolio-version" content="2.64">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070808'/%3E%3Cpath d='M6 24V8h9a5 5 0 010 10H6m9 0l8 6' fill='none' stroke='%23ff5a36' stroke-width='2.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,19 +24,19 @@
 
 <div class="progress" id="progress" aria-hidden="true"></div>
 <canvas id="stage" aria-hidden="true"></canvas>
-<span class="hero-version">PORTFOLIO VERSION <b>2.56</b></span>
+<span class="hero-version">PORTFOLIO VERSION <b>2.64</b></span>
 
 <section class="experience-gate" id="experience-gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-title" aria-describedby="gate-copy">
   <div class="gate-frame">
-    <p class="gate-kicker"><span>RS / PORTFOLIO 2.56</span><span>ENTRY NOTICE · 01</span></p>
+    <p class="gate-kicker"><span>RS / PORTFOLIO 2.64</span><span>ENTRY NOTICE · 01</span></p>
     <div class="gate-rule" aria-hidden="true"><i></i></div>
     <p class="gate-overline"><span class="gate-alert-icon" aria-hidden="true"><svg viewBox="0 0 48 44"><path d="M24 3 45 40H3L24 3Z"/><path d="M24 15v12m0 6v.5"/></svg></span> WARNING · LAST CHANCE TO TURN BACK</p>
     <h2 id="gate-title">You were<br><em>warned.</em></h2>
     <p id="gate-copy" class="gate-joke">You said you were done scrolling. <strong>That was your last warning.</strong></p>
-    <p class="gate-note">OPTIONAL SITE SOUNDTRACK · PLAYER IN THE LOWER-LEFT CORNER</p>
+    <p class="gate-note">STEP 00 · SCROLL WARNING · CLICK A BUTTON TO CONTINUE</p>
     <div class="gate-actions">
-      <button class="gate-primary" type="button" data-gate-start>Start scrolling <span>↓</span></button>
-      <button class="gate-sound" type="button" data-gate-sound>Start with soundtrack <span>♪</span></button>
+      <button class="gate-primary" type="button" data-gate-tour>Next → Hero Tour</button>
+      <button class="gate-sound" type="button" data-gate-start>Start scrolling <span>↓</span></button>
       <button class="gate-skip" type="button" data-gate-projects>Skip to systems ↗</button>
     </div>
     <span class="gate-corner" aria-hidden="true">SCROLL / EXPLORE / BUILD</span>
@@ -60,7 +60,7 @@
       <a href="#also">Experiments</a>
     </nav>
     <div class="ver-group">
-      <span class="ver-pill" title="Current version">v2.56</span>
+      <span class="ver-pill" title="Current version">v2.64</span>
       <button class="ver-btn" type="button" data-open-legacy aria-label="Open portfolio version 1.5.3 archive">v1.5.3
         ↗</button>
     </div>
@@ -108,7 +108,7 @@
       <a href="mobile/skills.html">Skills</a>
       <a href="mobile/contact.html">Contact</a>
     </nav>
-    <span>2.56</span>
+    <span>2.64</span>
   </header>
 
   <section class="mobile-hero" id="mobile-home">
@@ -137,7 +137,7 @@
   </nav>
 
   <footer class="mobile-footer">
-    <small>© 2026 Royson Salis · Portfolio 2.56</small>
+    <small>© 2026 Royson Salis · Portfolio 2.64</small>
     <a href="mailto:roysonsalis2005@gmail.com">roysonsalis2005@gmail.com ↗</a>
     <nav aria-label="Legal links"><a href="privacy.html#privacy">Privacy</a><a href="privacy.html#terms">Terms</a></nav>
   </footer>
@@ -148,26 +148,55 @@
   <div class="hero-stage-track" id="heroTrack">
   <section id="top" class="scene left" data-scene>
     <div class="panel">
-      <span class="kicker" data-reveal>Systems &amp; full-stack engineer</span>
-      <button class="pron" id="pron" type="button" title="Hear the pronunciation">ROY-son SAH-lis</button>
-      <h1 data-reveal>Royson <em>Salis.</em></h1>
-      <p class="lede" data-reveal>I turn complex requirements into clear architecture, connected components, and products that can be tested, deployed, and understood.</p>
-      <dl class="facts" data-reveal>
-        <dt>Based</dt><dd>Karkala, Karnataka · 13.21° N</dd>
-        <dt>Shipped</dt><dd>10 systems · 345 tests · 33 public repos</dd>
-        <dt>Now</dt><dd><a href="https://intellectaflow.com/" target="_blank" rel="noopener">DevOps intern, Intellectaflow LLP ↗</a><br><a href="https://sylvedha.com" target="_blank" rel="noopener">CEO, Sylvedha LLP ↗</a></dd>
-        <dt>Milestones</dt><dd>BTS ’26 stall · ₹4L NAIN 2.0 grant · RCA paper under review</dd>
-        <dt>Open to</dt><dd>Full-stack, systems, AI/ML and DevOps roles or internships</dd>
-      </dl>
-      <a class="hint scroll-notice" href="#rca"><i class="sn-dot"></i>Scroll to see projects<span class="sn-arrow">↓</span></a>
-      <div class="hero-ver-row">
-        <button class="hero-ver-link hero-tour-btn" type="button" id="startHeroTour">Interactive Tour ↗</button>
-        <button class="hero-ver-link" type="button" data-open-legacy>View v1.5.3 (Bento Archive) ↗</button>
+      <svg class="panel-wire-frame" viewBox="0 0 440 700" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M24,2 L238,2 L262,22 L418,22 L438,42 L438,278 L412,304 L412,410 L438,434 L438,678 L416,698 L244,698 L230,686 L132,686 L118,698 L22,698 L2,678 L2,226 L18,210 L18,162 L2,146 L2,24 Z" fill="none" stroke="rgba(244,244,240,0.38)" stroke-width="1.2"/>
+        <path d="M294,22 L352,80 L438,80" fill="none" stroke="rgba(244,244,240,0.28)" stroke-width="1"/>
+        <path d="M438,236 L392,282 L392,374 L350,416" fill="none" stroke="rgba(244,244,240,0.24)" stroke-width="1"/>
+        <path d="M2,160 L34,192 L34,274 L2,306" fill="none" stroke="rgba(244,244,240,0.26)" stroke-width="1"/>
+      </svg>
+      <div class="panel-top-zone">
+        <div class="panel-top-meta" aria-hidden="true">
+          <span class="ptm-stack">SYSTEMS<br>AI · EDGE<br>FULL-STACK</span>
+          <span class="ptm-cross">⌖</span>
+          <span class="ptm-globe">2026<svg viewBox="0 0 28 16" fill="none"><ellipse cx="14" cy="8" rx="12" ry="6.5" stroke="currentColor" stroke-width="0.9"/><ellipse cx="14" cy="8" rx="5.5" ry="6.5" stroke="currentColor" stroke-width="0.8"/><line x1="2" y1="8" x2="26" y2="8" stroke="currentColor" stroke-width="0.8"/><line x1="14" y1="1.5" x2="14" y2="14.5" stroke="currentColor" stroke-width="0.8"/></svg></span>
+        </div>
+        <span class="panel-side-tag" aria-hidden="true">RS — 01</span>
+        <span class="panel-barcode" aria-hidden="true"></span>
+        <span class="kicker" data-reveal>Systems &amp; full-stack engineer</span>
+        <button class="pron" id="pron" type="button" title="Hear the pronunciation">ROY-son SAH-lis</button>
+        <h1 data-reveal>Royson <em>Salis.</em></h1>
+        <p class="lede" data-reveal>I turn complex requirements into clear architecture, connected components, and products that can be tested, deployed, and understood.</p>
       </div>
-      <div class="hero-keys" aria-label="Keyboard shortcuts">
-        <span><kbd>B</kbd> Blue blueprint</span>
-        <span><kbd>/</kbd> Quick jump</span>
-        <span>Drag to move · Shift-drag to tilt · focus a card, then Shift+X / Y / Z to pivot each axis</span>
+      <div class="panel-bottom-slab">
+        <div class="panel-slab-head" aria-hidden="true">
+          <span class="psh-pill">RS</span>
+          <span>PROFILE &nbsp;/&nbsp; TELEMETRY &nbsp;/&nbsp; BUILD</span>
+        </div>
+        <dl class="facts" data-reveal>
+          <dt>Based</dt><dd>Karkala, Karnataka · 13.21° N</dd>
+          <dt>Shipped</dt><dd>10 systems · 345 tests · 33 public repos</dd>
+          <dt>Now</dt><dd><a href="https://intellectaflow.com/" target="_blank" rel="noopener">DevOps intern, Intellectaflow LLP ↗</a><br><a href="https://sylvedha.com" target="_blank" rel="noopener">CEO, Sylvedha LLP ↗</a></dd>
+          <dt>Milestones</dt><dd>BTS ’26 stall · ₹4L NAIN 2.0 grant · RCA paper under review</dd>
+          <dt>Open to</dt><dd>Full-stack, systems, AI/ML and DevOps roles or internships</dd>
+        </dl>
+        <div class="panel-slab-foot">
+          <div class="panel-slab-actions">
+            <a class="hint scroll-notice" href="#rca"><i class="sn-dot"></i>Scroll to see projects<span class="sn-arrow">↓</span></a>
+            <div class="hero-ver-row">
+              <button class="hero-ver-link hero-tour-btn" type="button" id="startHeroTour">Interactive Tour ↗</button>
+              <button class="hero-ver-link" type="button" data-open-legacy>View v1.5.3 ↗</button>
+            </div>
+            <div class="hero-keys" aria-label="Keyboard shortcuts">
+              <span><kbd>B</kbd> Blue</span>
+              <span><kbd>/</kbd> Jump</span>
+              <span>Drag cards · Shift+Drag tilt</span>
+            </div>
+          </div>
+          <div class="panel-accent-corner" aria-hidden="true">
+            <b>RS</b>
+            <span>SYSTEMS.<br>SHIPPED.</span>
+          </div>
+        </div>
       </div>
     </div>
       <div class="hero-rig" id="heroRig" aria-label="Quick profile">
@@ -219,7 +248,7 @@
           <div class="sk"><b>Embedded Systems</b><span>ESP32 · Firmware · Sensors · RS485</span></div>
           <div class="sk"><b>Full-Stack &amp; DevOps</b><span>React · TypeScript · Node · Docker · CI/CD</span></div>
         </div>
-        <footer class="tb"><span>DRWN <b>RS</b></span><span>SCALE <b>1:2</b></span><span>REV <b>2.56</b></span><span>SHEET <b>1/2</b></span></footer>
+        <footer class="tb"><span>DRWN <b>RS</b></span><span>SCALE <b>1:2</b></span><span>REV <b>2.64</b></span><span>SHEET <b>1/2</b></span></footer>
       </article>
 
       <article class="sheet b" style="--d:.55s">
@@ -240,7 +269,7 @@
           <div><span>Grant</span><b>₹4L NAIN 2.0 · KITS</b></div>
           <div><span>Open to</span><b>Full-stack · AI/ML · DevOps</b></div>
         </div>
-        <footer class="tb"><span>DRWN <b>RS</b></span><span>SCALE <b>NTS</b></span><span>REV <b>2.56</b></span><span>SHEET <b>2/2</b></span></footer>
+        <footer class="tb"><span>DRWN <b>RS</b></span><span>SCALE <b>NTS</b></span><span>REV <b>2.64</b></span><span>SHEET <b>2/2</b></span></footer>
       </article>
 
           <div class="hero-contact-card" aria-label="Quick contact links">
@@ -715,7 +744,7 @@
         <div class="foot-standard-contact"><span>CONTACT &amp; ELSEWHERE</span><a class="foot-standard-email" href="mailto:roysonsalis2005@gmail.com">roysonsalis2005@gmail.com ↗</a><nav aria-label="Social links"><a href="https://github.com/Royson-salis-18" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9c0-1.1.1-1.6-.5-2.2 3.3-.4 6.8-1.6 6.8-7.3a5.7 5.7 0 0 0-1.5-4 5.3 5.3 0 0 0-.1-3.9s-1.2-.4-4.1 1.5a14.2 14.2 0 0 0-7.5 0C5.2.3 4 0 4 0a5.3 5.3 0 0 0-.1 3.9 5.7 5.7 0 0 0-1.5 4c0 5.7 3.5 6.9 6.8 7.3-.5.5-.6 1-.6 2.1V22"/></svg>GitHub <i>↗</i></a><a href="https://www.linkedin.com/in/royson-salis-3ab32628a/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5A2.5 2.5 0 1 1 4 8a2.5 2.5 0 0 1 0-4.5ZM2 10h4v12H2zM10 10h4v1.8a4.3 4.3 0 0 1 3.8-2.1c4 0 4.2 2.6 4.2 6V22h-4v-5.6c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V22h-4V10Z"/></svg>LinkedIn <i>↗</i></a><a class="foot-sylvedha-social" href="https://sylvedha.com/" target="_blank" rel="noopener" aria-label="Sylvedha website"><img src="https://sylvedha.com/_next/image?q=75&amp;url=%2Fimages%2Flogo-horizontal-dark-green.webp&amp;w=640" alt="Sylvedha"><i>↗</i></a><a href="https://www.instagram.com/thecertifiedafk/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" class="icon-fill"/></svg>Instagram <i>↗</i></a></nav></div>
         <div class="foot-standard-info"><span>OPEN TO</span><p>Full-stack, systems, AI/ML, and DevOps roles or internships</p><span class="foot-location-label">SITE NOTES</span><p>Personal portfolio. No ad tracking or analytics are used. See the privacy notice for hosting, fonts, map, and browser-cache details.</p></div>
       </div>
-      <div class="foot-standard-bottom"><span>© 2026 Royson Salis · Portfolio 2.56</span><nav aria-label="Legal links"><a href="privacy.html#privacy">Privacy</a><a href="privacy.html#terms">Terms</a><a href="mailto:roysonsalis2005@gmail.com?subject=Portfolio%20privacy%20request">Privacy request</a></nav></div>
+      <div class="foot-standard-bottom"><span>© 2026 Royson Salis · Portfolio 2.64</span><nav aria-label="Legal links"><a href="privacy.html#privacy">Privacy</a><a href="privacy.html#terms">Terms</a><a href="mailto:roysonsalis2005@gmail.com?subject=Portfolio%20privacy%20request">Privacy request</a></nav></div>
     </footer>
   </main>
 
@@ -743,11 +772,18 @@
     <div class="legacy-title"><i>v1.5.3</i><span>Legacy Bento &amp; Playbook Portfolio</span></div>
     <div class="legacy-actions">
       <a href="v1.5.3.html" target="_blank" rel="noopener">Open standalone ↗</a>
-      <button type="button" class="legacy-close" id="legacy-close">Back to v2.56 ✕</button>
+      <button type="button" class="legacy-close" id="legacy-close">Back to v2.64 ✕</button>
     </div>
   </div>
   <iframe id="legacy-frame" class="legacy-frame" data-src="v1.5.3.html" title="Royson Salis Portfolio v1.5.3"></iframe>
 </div>
+
+<!-- Contextual Self-Discovery Section Guide (appears only as you scroll into each section) -->
+<aside class="section-guide-toast" id="sectionGuideToast" hidden role="status" aria-live="polite">
+  <span class="sgt-k" id="sgtKicker">GUIDE</span>
+  <p class="sgt-p" id="sgtBody"></p>
+  <button type="button" class="sgt-close" id="sgtClose" aria-label="Dismiss guide">×</button>
+</aside>
 
 <!-- Interactive Hero Tour Popover -->
 <aside class="hero-tour-popover" id="heroTourPopover" hidden role="dialog" aria-label="Interactive portfolio tour">

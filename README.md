@@ -1,4 +1,4 @@
-# Royson Salis — Portfolio (v2.56)
+# Royson Salis — Portfolio (v2.64)
 
 Interactive 3D blueprint portfolio with a preserved legacy archive (`v1.5.3`) accessible inside the site.
 

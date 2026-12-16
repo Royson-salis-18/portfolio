@@ -114,39 +114,19 @@
   };
   document.addEventListener('pointerdown', unlockAutoplay, true);
   document.addEventListener('keydown', unlockAutoplay, true);
+  gate.querySelector('[data-gate-tour]')?.addEventListener('click', () => {
+    closeGate();
+    requestAnimationFrame(() => {
+      if (typeof window.startPortfolioTour === 'function') window.startPortfolioTour();
+    });
+  });
   gate.querySelector('[data-gate-start]')?.addEventListener('click', () => closeGate());
   gate.querySelector('[data-gate-projects]')?.addEventListener('click', () => closeGate('#rca'));
   gate.querySelector('[data-gate-sound]')?.addEventListener('click', async () => {
     await startMusic();
     closeGate();
   });
-  gate.addEventListener('click', () => closeGate());
-  gate.addEventListener('wheel', (event) => {
-    if (gate.hidden) return;
-    const delta = event.deltaY || 40;
-    closeGate();
-    requestAnimationFrame(() => window.scrollBy({ top: delta, behavior: 'smooth' }));
-  }, { passive: true });
-  let touchStartY = null;
-  gate.addEventListener('touchstart', (event) => { touchStartY = event.touches[0]?.clientY ?? null; }, { passive: true });
-  gate.addEventListener('touchend', (event) => {
-    if (gate.hidden || touchStartY == null) return;
-    const touchEndY = event.changedTouches[0]?.clientY ?? touchStartY;
-    const delta = touchStartY - touchEndY;
-    touchStartY = null;
-    if (Math.abs(delta) < 12) return;
-    closeGate();
-    requestAnimationFrame(() => window.scrollBy({ top: delta, behavior: 'smooth' }));
-  });
-  gate.addEventListener('keydown', (event) => {
-    if (event.key === 'Tab' || event.key.startsWith('Arrow') || event.key === 'PageDown' || event.key === ' ') {
-      event.preventDefault();
-      closeGate();
-      requestAnimationFrame(() => window.scrollBy({ top: innerHeight * 0.72, behavior: 'smooth' }));
-      return;
-    }
-    if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) closeGate();
-  });
+  // Only dismiss the scroll warning dialog when a button inside it is clicked
   const showGate = () => {
     if (!desktop.matches) return;
     gate.hidden = false;
