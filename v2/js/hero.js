@@ -379,6 +379,12 @@
       el.style.setProperty('--card-tilt-y', `${y}deg`);
       el.style.setProperty('--card-tilt-z', `${z}deg`);
     };
+    el.setAttribute('draggable', 'false');
+    el.addEventListener('dragstart', (e) => e.preventDefault());
+    el.querySelectorAll('a, img').forEach((child) => {
+      child.setAttribute('draggable', 'false');
+      child.addEventListener('dragstart', (e) => e.preventDefault());
+    });
     let activeDrag = false;
     el.addEventListener('pointerdown', (e) => {
       if (innerWidth <= 820) return;
@@ -437,6 +443,7 @@
       if (!rotating) dragLock = false;
       el.classList.remove('is-dragging');
       el.classList.remove('is-rotating');
+      requestAnimationFrame(() => { moved = 0; });
     };
     el.addEventListener('pointerup', endDrag);
     el.addEventListener('pointercancel', endDrag);

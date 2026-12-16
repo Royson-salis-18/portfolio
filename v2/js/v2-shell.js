@@ -271,4 +271,157 @@
     );
     updateCinematics();
   }
+
+  /* ---------- Project Directory: opposite corner from active project info card ---------- */
+  const projDir = document.getElementById('projectDirectory');
+  const projectScenes = [...document.querySelectorAll('.scene[data-model]')];
+  if (projDir && projectScenes.length) {
+    let dirRaf = 0;
+    const updateProjDir = () => {
+      dirRaf = 0;
+      const midY = innerHeight * 0.5;
+      let activeScene = null;
+      for (const sc of projectScenes) {
+        const r = sc.getBoundingClientRect();
+        if (r.top <= midY && r.bottom >= midY) {
+          activeScene = sc;
+          break;
+        }
+      }
+      if (!activeScene) {
+        projDir.classList.remove('is-visible');
+        return;
+      }
+      const cardOnRight = activeScene.classList.contains('right');
+      projDir.classList.toggle('pos-left', cardOnRight);
+      projDir.classList.toggle('pos-right', !cardOnRight);
+      projDir.classList.add('is-visible');
+    };
+    const reqDir = () => { if (!dirRaf) dirRaf = requestAnimationFrame(updateProjDir); };
+    addEventListener('scroll', reqDir, { passive: true });
+    addEventListener('resize', reqDir, { passive: true });
+    projDir.querySelectorAll('nav a').forEach((a) => {
+      a.addEventListener('click', () => { projDir.open = false; });
+    });
+    updateProjDir();
+  }
+
+  /* ---------- Interactive Hero Tour (guides visitors through shortcuts, 3D desk & scroll journey) ---------- */
+  const tourBtn = document.getElementById('startHeroTour');
+  const tourBox = document.getElementById('heroTourPopover');
+  const htpStep = document.getElementById('htpStep');
+  const htpTitle = document.getElementById('htpTitle');
+  const htpBody = document.getElementById('htpBody');
+  const htpTry = document.getElementById('htpTry');
+  const htpPrev = document.getElementById('htpPrev');
+  const htpNext = document.getElementById('htpNext');
+  const htpClose = document.getElementById('htpClose');
+
+  if (tourBtn && tourBox) {
+    const TOUR_STEPS = [
+      {
+        title: 'Switch Blueprint Theme (Key B)',
+        body: 'Press B anywhere on the keyboard — or hit the B button on the right rail — to flip between the Dark Drafting Table and Blue Blueprint mode.',
+        target: '#themeSw, .top',
+        tryLabel: 'Try toggling B now',
+        onTry: () => document.body.classList.toggle('light')
+      },
+      {
+        title: 'Playable 3D Hero Desk',
+        body: 'Drag & drop any card to rearrange your desk, Shift+Drag to tilt it in 3D, or hover Sheet A-01 & Sheet B-02 to explode their live CAD wireframes.',
+        target: '#heroRig',
+        tryLabel: null
+      },
+      {
+        title: 'Quick Jump (/) & Contact Pills',
+        body: 'Press / anytime for the Command Palette to jump straight to any section, or use the Quick Contact pills and floating jump cards.',
+        target: '.hero-contact-card',
+        tryLabel: 'Open / Palette',
+        onTry: () => {
+          closeTour();
+          document.dispatchEvent(new KeyboardEvent('keydown', { key: '/' }));
+        }
+      },
+      {
+        title: 'Scroll Through 10 3D Systems',
+        body: 'Skip the navbar and scroll down! Each of the 10 systems assembles in 3D as you arrive, lets you orbit & click individual parts to inspect them, and explodes as you leave.',
+        target: '#top .scroll-notice',
+        tryLabel: 'Peek at System 01 ↗',
+        onTry: () => document.getElementById('rca')?.scrollIntoView({ behavior: 'smooth' })
+      },
+      {
+        title: 'Karkala Globe, Experience & Stack',
+        body: 'Keep scrolling past the 10 systems to spin the interactive Karkala globe, explore Experience & Education, Toolkit, Interests, and Off-script.',
+        target: '.top',
+        tryLabel: 'Jump to Home Top',
+        onTry: () => window.scrollTo({ top: 0, behavior: 'smooth' })
+      },
+      {
+        title: 'Film Mode & Soundtrack',
+        body: 'Want a hands-free tour? Hit Film Mode on the right rail for an automated scroll, and press Play on Midnight Overhaul in the bottom-left.',
+        target: '.soundtrack-player',
+        tryLabel: null
+      }
+    ];
+
+    let tourIdx = 0;
+    let activeSpot = null;
+
+    function clearSpot() {
+      if (activeSpot) activeSpot.classList.remove('tour-spotlight');
+      activeSpot = null;
+    }
+
+    function renderTour() {
+      const st = TOUR_STEPS[tourIdx];
+      htpStep.textContent = `TOUR · ${String(tourIdx + 1).padStart(2, '0')} / ${String(TOUR_STEPS.length).padStart(2, '0')}`;
+      htpTitle.textContent = st.title;
+      htpBody.textContent = st.body;
+      htpPrev.disabled = tourIdx === 0;
+      htpNext.textContent = tourIdx === TOUR_STEPS.length - 1 ? 'Done ✓' : 'Next →';
+      if (st.tryLabel && st.onTry) {
+        htpTry.hidden = false;
+        htpTry.textContent = st.tryLabel;
+        htpTry.onclick = st.onTry;
+      } else {
+        htpTry.hidden = true;
+        htpTry.onclick = null;
+      }
+      clearSpot();
+      if (st.target) {
+        const el = document.querySelector(st.target);
+        if (el) {
+          activeSpot = el;
+          el.classList.add('tour-spotlight');
+        }
+      }
+    }
+
+    function openTour() {
+      tourIdx = 0;
+      tourBox.hidden = false;
+      renderTour();
+    }
+
+    function closeTour() {
+      tourBox.hidden = true;
+      clearSpot();
+    }
+
+    tourBtn.addEventListener('click', openTour);
+    htpClose.addEventListener('click', closeTour);
+    htpPrev.addEventListener('click', () => {
+      if (tourIdx > 0) { tourIdx -= 1; renderTour(); }
+    });
+    htpNext.addEventListener('click', () => {
+      if (tourIdx < TOUR_STEPS.length - 1) { tourIdx += 1; renderTour(); }
+      else closeTour();
+    });
+    addEventListener('keydown', (e) => {
+      if (tourBox.hidden) return;
+      if (e.key === 'Escape') closeTour();
+      else if (e.key === 'ArrowRight' && tourIdx < TOUR_STEPS.length - 1) { tourIdx += 1; renderTour(); }
+      else if (e.key === 'ArrowLeft' && tourIdx > 0) { tourIdx -= 1; renderTour(); }
+    });
+  }
 })();
