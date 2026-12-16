@@ -49,6 +49,7 @@
     toggle.setAttribute('aria-pressed', String(playing));
     toggle.setAttribute('aria-label', playing ? 'Pause the site soundtrack' : 'Play the site soundtrack');
     const label = toggle.querySelector('.music-label');
+    player?.classList.toggle('is-playing', playing);
     const glyph = toggle.querySelector('.music-glyph');
     if (label) label.textContent = playing ? 'PAUSE' : 'PLAY';
     if (glyph) glyph.textContent = playing ? 'Ⅱ' : '▶';

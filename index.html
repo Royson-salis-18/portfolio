@@ -85,9 +85,15 @@
       <b>MIDNIGHT OVERHAUL</b>
       <small>ROYSON SALIS · <span id="soundtrack-status">READY · 2:57</span></small>
     </div>
-    <button class="desktop-music" id="soundtrack-toggle" type="button" aria-label="Play the site soundtrack" aria-pressed="false">
-      <span class="music-glyph" aria-hidden="true">▶</span><span class="music-label">PLAY</span>
-    </button>
+    <div class="soundtrack-deck">
+      <span class="soundtrack-record" aria-hidden="true"><i><b></b></i></span>
+      <span class="soundtrack-tonearm" aria-hidden="true"><i></i></span>
+      <span class="soundtrack-deck-label" aria-hidden="true">TRACK 01 / STEREO</span>
+      <span class="soundtrack-deck-signal" aria-hidden="true"><i></i><i></i><i></i></span>
+      <button class="desktop-music" id="soundtrack-toggle" type="button" aria-label="Play the site soundtrack" aria-pressed="false">
+        <span class="music-glyph" aria-hidden="true">▶</span><span class="music-label">PLAY</span>
+      </button>
+    </div>
     <label class="soundtrack-volume"><span>VOL</span><input id="soundtrack-volume" type="range" min="0" max="1" step="0.01" value="0.82" aria-label="Soundtrack volume"></label>
   </aside>
   <audio id="site-soundtrack" src="assets/audio/site-soundtrack.m4a" preload="none" loop></audio>
