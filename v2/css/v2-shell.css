@@ -3199,16 +3199,16 @@ body.light .hero-tour-popover {
       linear-gradient(165deg, #0e100f 0%, #070808 100%);
     background-size: 14px 14px, 100% 100%;
     border: 0;
-    clip-path: polygon(24px 0, 54% 0, 60% 20px, calc(100% - 22px) 20px, 100% 42px, 100% 278px, 94% 304px, 94% 100%, 0 100%, 0 226px, 16px 210px, 16px 162px, 0 146px, 0 24px);
+    clip-path: polygon(24px 0, 54% 0, 60% 20px, calc(100% - 22px) 20px, 100% 42px, 100% 100%, 0 100%, 0 226px, 16px 210px, 16px 162px, 0 146px, 0 24px);
   }
   .panel-bottom-slab {
     position: relative;
     z-index: 1;
-    padding: 16px 28px 16px 24px;
+    padding: 16px 20px 16px 24px;
     background: #e9ebe6;
     color: #0b0d0c;
     border: 0;
-    clip-path: polygon(0 0, 68% 0, 76% 22px, 93.6% 22px, 93.6% calc(100% - 20px), calc(93.6% - 20px) 100%, 56% 100%, 52% calc(100% - 12px), 30% calc(100% - 12px), 26% 100%, 22px 100%, 0 calc(100% - 20px));
+    clip-path: polygon(0 0, 68% 0, 76% 22px, 100% 22px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 56% 100%, 52% calc(100% - 12px), 30% calc(100% - 12px), 26% 100%, 22px 100%, 0 calc(100% - 20px));
   }
   .panel-accent-corner {
     display: flex;
