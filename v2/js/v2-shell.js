@@ -320,45 +320,45 @@
   if (tourBtn && tourBox) {
     const TOUR_STEPS = [
       {
-        title: 'Switch Blueprint Theme (Key B)',
-        body: 'Press B anywhere on the keyboard — or hit the B button on the right rail — to flip between the Dark Drafting Table and Blue Blueprint mode.',
-        target: '#themeSw, .top',
-        tryLabel: 'Try toggling B now',
+        title: '01 · Hero Desk & Shortcuts',
+        body: 'Start here. Drag cards to rearrange the desk, Shift+Drag to tilt them, press B for Blue Blueprint mode, or hit / for Quick Jump.',
+        scrollTo: '#top',
+        target: '#heroRig',
+        tryLabel: 'Try toggling B',
         onTry: () => document.body.classList.toggle('light')
       },
       {
-        title: 'Playable 3D Hero Desk',
-        body: 'Drag & drop any card to rearrange your desk, Shift+Drag to tilt it in 3D, or hover Sheet A-01 & Sheet B-02 to explode their live CAD wireframes.',
-        target: '#heroRig',
+        title: '02 · 3D Systems Stage',
+        body: 'Scroll between builds. Drag to orbit any blueprint, click glowing parts to inspect them, and use the gliding Project Directory at the top.',
+        scrollTo: '#rca',
+        target: '#rca .panel',
         tryLabel: null
       },
       {
-        title: 'Quick Jump (/) & Contact Pills',
-        body: 'Press / anytime for the Command Palette to jump straight to any section, or use the Quick Contact pills and floating jump cards.',
-        target: '.hero-contact-card',
-        tryLabel: 'Open / Palette',
-        onTry: () => {
-          closeTour();
-          document.dispatchEvent(new KeyboardEvent('keydown', { key: '/' }));
-        }
+        title: '03 · Globe & Coordinates',
+        body: 'Spin the interactive globe with your mouse, or click the home pin to inspect the coordinates.',
+        scrollTo: '#contact',
+        target: '#contact .panel',
+        tryLabel: null
       },
       {
-        title: 'Scroll Through 10 3D Systems',
-        body: 'Skip the navbar and scroll down! Each of the 10 systems assembles in 3D as you arrive, lets you orbit & click individual parts to inspect them, and explodes as you leave.',
-        target: '#top .scroll-notice',
-        tryLabel: 'Peek at System 01 ↗',
-        onTry: () => document.getElementById('rca')?.scrollIntoView({ behavior: 'smooth' })
+        title: '04 · Roles & Milestones',
+        body: 'Filter by leadership, showcase, research, grant, or education — and scroll to bring each card into focus.',
+        scrollTo: '#experience',
+        target: '#experience .xp-filters',
+        tryLabel: null
       },
       {
-        title: 'Karkala Globe, Experience & Stack',
-        body: 'Keep scrolling past the 10 systems to spin the interactive Karkala globe, explore Experience & Education, Toolkit, Interests, and Off-script.',
-        target: '.top',
-        tryLabel: 'Jump to Home Top',
-        onTry: () => window.scrollTo({ top: 0, behavior: 'smooth' })
+        title: '05 · Toolkit & Beyond',
+        body: 'Browse the stack here, then keep scrolling at your own pace for the rest of the story.',
+        scrollTo: '#about',
+        target: '#about .stk-grid',
+        tryLabel: null
       },
       {
-        title: 'Film Mode & Soundtrack',
-        body: 'Want a hands-free tour? Hit Film Mode on the right rail for an automated scroll, and press Play on Midnight Overhaul in the bottom-left.',
+        title: '06 · Hands-Free & Audio',
+        body: 'Want to sit back? Try Film Mode on the right rail, or control Midnight Overhaul in the bottom-right corner.',
+        scrollTo: '#top',
         target: '.soundtrack-player',
         tryLabel: null
       }
@@ -386,6 +386,10 @@
       } else {
         htpTry.hidden = true;
         htpTry.onclick = null;
+      }
+      if (st.scrollTo) {
+        if (st.scrollTo === '#top') window.scrollTo({ top: 0, behavior: 'smooth' });
+        else document.querySelector(st.scrollTo)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
       clearSpot();
       if (st.target) {

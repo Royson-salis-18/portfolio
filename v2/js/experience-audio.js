@@ -55,22 +55,31 @@
     toggle.classList.toggle('is-playing', playing);
     if (status) status.textContent = `${playing ? 'PLAYING' : 'PAUSED'} · ${timeLabel(track.duration)}`;
   };
+  let userPaused = false;
   const startMusic = async () => {
-    if (!desktop.matches) return false;
+    if (!desktop.matches || userPaused) return false;
     try {
       await track.play();
       updateButton();
       return true;
     } catch {
-      if (status) status.textContent = 'TAP PLAY TO START';
+      if (status) status.textContent = 'AUTO-READY · 2:57';
       return false;
     }
   };
   const stopMusic = () => {
+    userPaused = true;
     track.pause();
     updateButton();
   };
-  toggle.addEventListener('click', () => track.paused ? startMusic() : stopMusic());
+  toggle.addEventListener('click', () => {
+    if (track.paused) {
+      userPaused = false;
+      startMusic();
+    } else {
+      stopMusic();
+    }
+  });
   volume?.addEventListener('input', () => { track.volume = Number(volume.value); });
   track.addEventListener('play', updateButton);
   track.addEventListener('pause', updateButton);
@@ -86,6 +95,7 @@
     if (gate.hidden) return;
     gate.hidden = true;
     document.body.classList.remove('intro-open');
+    startMusic();
     if (target) {
       document.querySelector(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else {
@@ -93,6 +103,17 @@
       document.getElementById('top')?.focus({ preventScroll: true });
     }
   };
+  // Attempt immediate autoplay on load, and auto-unlock on first user gesture if browser blocks it
+  startMusic();
+  const unlockAutoplay = () => {
+    if (!userPaused && track.paused) startMusic();
+    if (!track.paused) {
+      document.removeEventListener('pointerdown', unlockAutoplay, true);
+      document.removeEventListener('keydown', unlockAutoplay, true);
+    }
+  };
+  document.addEventListener('pointerdown', unlockAutoplay, true);
+  document.addEventListener('keydown', unlockAutoplay, true);
   gate.querySelector('[data-gate-start]')?.addEventListener('click', () => closeGate());
   gate.querySelector('[data-gate-projects]')?.addEventListener('click', () => closeGate('#rca'));
   gate.querySelector('[data-gate-sound]')?.addEventListener('click', async () => {

@@ -2912,22 +2912,27 @@ body.footer-in-view .top{opacity:0;visibility:hidden;pointer-events:none;transfo
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(-8px);
-  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+  transform: translate3d(0, -10px, 0);
+  transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease, visibility 0.26s ease;
 }
 #projectDirectory.system-project-index.is-visible {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
 }
-#projectDirectory.system-project-index.pos-right {
-  left: auto;
-  right: max(76px, env(safe-area-inset-right, 0px) + 76px);
+#projectDirectory.system-project-index.is-visible.pos-right {
+  transform: translate3d(calc(100vw - 100% - 98px), 0, 0);
 }
-#projectDirectory.system-project-index.pos-left {
-  left: max(22px, env(safe-area-inset-left, 0px) + 22px);
-  right: auto;
+#projectDirectory.system-project-index.is-visible.pos-left {
+  transform: translate3d(0, 0, 0);
+}
+#projectDirectory.system-project-index[open] nav {
+  animation: dirDrop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes dirDrop {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 body.light #projectDirectory.system-project-index {
   background: rgba(6, 25, 58, 0.94);
@@ -3128,5 +3133,58 @@ body.light .hero-tour-popover {
   .nav-joke-bubble,
   .hero-tour-popover {
     display: none !important;
+  }
+}
+
+/* v2.55: Compact Hero Left Card + Bottom-Right Music Player */
+@media (min-width: 821px) {
+  #top .panel {
+    padding: 14px 20px 12px !important;
+    max-height: calc(100vh - 56px);
+    overflow-y: auto;
+  }
+  #top .kicker {
+    margin-bottom: 8px !important;
+  }
+  #top .pron {
+    margin-bottom: 8px !important;
+  }
+  #top h1 {
+    font-size: clamp(46px, 5vw, 76px) !important;
+    margin: 6px 0 8px !important;
+  }
+  #top .lede {
+    font-size: 15.5px !important;
+    line-height: 1.5 !important;
+    margin-top: 4px !important;
+  }
+  #top .facts {
+    margin-top: 8px !important;
+    padding-top: 8px !important;
+    gap: 4px 14px !important;
+  }
+  #top .scroll-notice {
+    margin-top: 10px !important;
+  }
+  #top .hero-ver-row {
+    margin-top: 6px !important;
+  }
+  #top .hero-keys {
+    margin-top: 8px !important;
+    gap: 6px 10px !important;
+    font-size: 9.5px !important;
+  }
+  .soundtrack-player {
+    left: auto !important;
+    right: 20px !important;
+    bottom: 16px !important;
+    width: min(350px, calc(100vw - 40px)) !important;
+    padding: 9px 12px !important;
+    grid-template-columns: 54px minmax(0, 1fr) auto !important;
+    gap: 6px 10px !important;
+  }
+  .soundtrack-cover-button {
+    width: 54px !important;
+    height: 54px !important;
   }
 }
