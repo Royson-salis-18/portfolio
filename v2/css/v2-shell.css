@@ -2852,3 +2852,46 @@ body.light .sheet::before {
 /* Let the footer's own contact links breathe; hide the fixed section dock there. */
 .top{transition:opacity .22s ease,transform .22s ease,visibility .22s ease}
 body.footer-in-view .top{opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,18px)!important}
+
+/* v2.52: Unified Typography & Baseline Alignment */
+#top h1 {
+  letter-spacing: -0.03em !important;
+  line-height: 0.9 !important;
+}
+#top .lede {
+  font-weight: 400 !important;
+  line-height: 1.55 !important;
+}
+.h3d-card b {
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.015em !important;
+  line-height: 1.06 !important;
+}
+.pf span {
+  font-size: 10px !important;
+  letter-spacing: 0.08em !important;
+}
+.pf b {
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+}
+.stk-k {
+  font-size: 11px !important;
+  letter-spacing: 0.12em !important;
+}
+.stk-pills span {
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.04em !important;
+}
+.stk-pills span.hot {
+  font-weight: 700 !important;
+}
+.chapter h2 {
+  letter-spacing: -0.02em !important;
+}
+.chapter .card p,
+#experience .timeline li .desc {
+  line-height: 1.62 !important;
+}
