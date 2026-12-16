@@ -9,6 +9,9 @@
   const status = document.getElementById('soundtrack-status');
   const coverTrigger = document.getElementById('open-soundtrack-cover');
   const coverDialog = document.getElementById('soundtrack-cover-dialog');
+  const coverPlay = coverDialog?.querySelector('[data-cover-play]');
+  const coverStatus = document.getElementById('cover-dialog-status');
+  const coverProgress = coverDialog?.querySelector('.cover-dialog-progress i');
   const coverImages = [document.querySelector('.soundtrack-cover'), coverDialog?.querySelector('img')].filter(Boolean);
   const syncCoverToTheme = () => {
     const blueTheme = document.body.classList.contains('light');
@@ -46,15 +49,21 @@
   };
   const updateButton = () => {
     const playing = !track.paused;
+    player?.classList.toggle('is-playing', playing);
     toggle.setAttribute('aria-pressed', String(playing));
     toggle.setAttribute('aria-label', playing ? 'Pause the site soundtrack' : 'Play the site soundtrack');
     const label = toggle.querySelector('.music-label');
-    player?.classList.toggle('is-playing', playing);
     const glyph = toggle.querySelector('.music-glyph');
     if (label) label.textContent = playing ? 'PAUSE' : 'PLAY';
     if (glyph) glyph.textContent = playing ? 'Ⅱ' : '▶';
     toggle.classList.toggle('is-playing', playing);
     if (status) status.textContent = `${playing ? 'PLAYING' : 'PAUSED'} · ${timeLabel(track.duration)}`;
+    if (coverPlay) {
+      coverPlay.setAttribute('aria-pressed', String(playing));
+      coverPlay.setAttribute('aria-label', playing ? 'Pause the site soundtrack' : 'Play the site soundtrack');
+      coverPlay.innerHTML = `<span aria-hidden="true">${playing ? 'Ⅱ' : '▶'}</span>`;
+    }
+    if (coverStatus) coverStatus.textContent = `${playing ? 'PLAYING' : 'PAUSED'} · ${timeLabel(track.duration)}`;
   };
   let userPaused = false;
   const startMusic = async () => {
@@ -81,12 +90,15 @@
       stopMusic();
     }
   });
+  coverPlay?.addEventListener('click', () => toggle.click());
   volume?.addEventListener('input', () => { track.volume = Number(volume.value); });
   track.addEventListener('play', updateButton);
   track.addEventListener('pause', updateButton);
   track.addEventListener('loadedmetadata', updateButton);
   track.addEventListener('timeupdate', () => {
     if (status && !track.paused) status.textContent = `PLAYING · ${timeLabel(track.currentTime)} / ${timeLabel(track.duration)}`;
+    if (coverStatus && !track.paused) coverStatus.textContent = `PLAYING · ${timeLabel(track.currentTime)} / ${timeLabel(track.duration)}`;
+    if (coverProgress) coverProgress.style.width = `${track.duration ? Math.min(100, track.currentTime / track.duration * 100) : 0}%`;
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && !track.paused) stopMusic();
@@ -132,7 +144,7 @@
     if (!desktop.matches) return;
     gate.hidden = false;
     document.body.classList.add('intro-open');
-    requestAnimationFrame(() => gate.querySelector('[data-gate-start]')?.focus({ preventScroll: true }));
+    requestAnimationFrame(() => gate.querySelector('[data-gate-tour]')?.focus({ preventScroll: true }));
   };
   if (document.body.classList.contains('ready')) showGate();
   else document.addEventListener('portfolio:ready', showGate, { once: true });
