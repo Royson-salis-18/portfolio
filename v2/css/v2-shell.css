@@ -2508,7 +2508,7 @@ body.light .sheet::before {
 
 
 /* Karkala map: focused cartography HUD with industrial orange controls. */
-#map { background:#050607; }
+#map { z-index:10040 !important; background:#050607; }
 #mc { background:#050607; }
 #map .mtop {
   min-height:52px; padding:14px 22px; border-bottom:1px solid rgba(255,90,54,.28);
