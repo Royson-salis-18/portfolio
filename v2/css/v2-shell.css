@@ -3587,3 +3587,16 @@ body.light .sheet.b::before {
   background-size: 14px 14px, cover !important;
   background-repeat: repeat, no-repeat !important;
 }
+.repo-archive-more {
+  margin-top: 18px;
+}
+.repo-archive-more .toolkit-categories a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(244, 244, 240, 0.28);
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+.repo-archive-more .toolkit-categories a:hover {
+  color: var(--acc2);
+  border-bottom-color: var(--acc2);
+}
