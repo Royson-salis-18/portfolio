@@ -280,14 +280,15 @@ wrap('map',r=>{const rt=[...box(2.4,.12,2.6,.8,.14,.5),...cyl(2.1,.35,2.6,.02,.4
 wrap('aris',r=>{const gp=[...cyl(2.2,.15,-.8,.2,.1,18),...circ(2.2,.2,-.8,.14,14),...sphere(2.2,.2,-.8,.14,2,6)],lr=[...pipe([[1.58,2.3,-.25],[1.58,3.1,-.25]],.01,6,.15),...circ(1.58,3.1,-.25,.04,8)],fu=[];for(let i=0;i<4;i++)fu.push(...box(-.95+i*.14,.19,.65,.08,.06,.06),...cyl(-.95+i*.14,.2,.7,.02,.06,6));r.parts.push(P('GPS puck antenna',0,gp,[2.2,.5,-.8]),P('Lightning rod',0,lr,[1.58,3.2,-.25]),P('Fuse and relay row',0,fu,[-.8,.35,.67]))});
 wrap('armor',r=>{const dp=[...box(2.8,.3,-2.6,.8,.5,.6),...rectV(2.8,.3,-2.29,.5,.3),sg([2.8,.2,-2.28],[2.8,.4,-2.28]),sg([2.7,.3,-2.28],[2.9,.3,-2.28]),...cyl(2.8,.65,-2.6,.12,.2,10),...sphere(2.8,.8,-2.6,.12,3,6)],ct=[...rectV(2.2,2.4,-2.6,1.4,1.1)];for(let i=0;i<3;i++)ct.push(...rectV(2.2,2.7-i*.3,-2.59,1.25,.24),...circ(1.7,2.7-i*.3,-2.58,.07,8,'z'),...textV(2.3,2.7-i*.3,-2.58,.7,2,.07,i+3));r.parts.push(P('Emergency dispatch beacon',1,dp,[2.8,1,-2.6]),P('SOS contact list',0,ct,[2.2,3.1,-2.6]))});
 
-/* ---------- CORE 10 · Trash-Collecting Rover (full, enlarged) ---------- */
+/* ---------- CORE 10 · Trash-Collecting Rover (full, enlarged, bin fixed) ---------- */
 M.rover={title:'Trash-Collecting Rover',desc:'A tracked rover with a pendulum ESP32-CAM that swings toward trash, a 6-DOF arm that tracks the target, and a front brush that sweeps trash into a front bin.',r:2.2,ctr:[.5,.95,0],yaw:.6,pit:.42,build(){
 const trk=z=>{const o=[...circ(-.7,.26,z,.26,20,'z'),...circ(.7,.26,z,.26,20,'z'),...circ(-.7,.26,z,.1,10,'z'),...circ(.7,.26,z,.1,10,'z'),...circ(.7,.26,z,.2,12,'z')];
 for(const d of[-.15,.15])o.push(sg([-.7,.52,z+d],[.7,.52,z+d]),sg([-.7,0,z+d],[.7,0,z+d]),...circ(.7,.26,z+d,.26,12,'z',-Math.PI/2,Math.PI/2),...circ(-.7,.26,z+d,.26,12,'z',Math.PI/2,Math.PI*1.5));
 for(let x=-.7;x<=.71;x+=.1)o.push([x,.52,z-.15,x,.52,z+.15],[x,0,z-.15,x,0,z+.15]);return o};
 const pcb=(x,y,z,w,d)=>{const o=[...box(x,y,z,w,.06,d)];for(let i=0;i<6;i++){const zz=z-d/2+d*(i+.5)/6;o.push(sg([x-w/2+.05,y+.035,zz],[x+w/2-.05,y+.035,zz]))}for(let i=0;i<4;i++){const xx=x-w/2+w*(i+.5)/4;o.push(sg([xx,y+.035,z-d/2+.05],[xx,y+.035,z+d/2-.05]))}return o};
 const chip=(x,y,z,s)=>[...box(x,y+.09,z,s,.07,s),...pins(x-s/2,y+.05,z-s/2+.02,Math.floor(s/.05),0,.05,.04)];
-const ch=[...box(0,.4,0,2,.3,1),...box(0,.4,0,1.9,.26,.9),...rect(0,.56,0,1.9,1),...trk(.72),...trk(-.72),...cyl(.7,.26,0,.04,1.5,8,{ax:'z'}),...cyl(-.7,.26,0,.04,1.5,8,{ax:'z'}),...box(1.04,.3,0,.07,.18,.5),...cyl(1.08,.3,-.15,.05,.06,10,{ax:'x'}),...cyl(1.08,.3,.15,.05,.06,10,{ax:'x'}),...box(-.9,.6,.42,.22,.08,.22),...cyl(-.9,.8,.42,.045,.5,10,{rings:1}),...sphere(-.9,1.05,.42,.07,3,5),...circ(-.9,1.05,.42,.1,12,'x'),...box(1.14,.45,0,.12,.18,1.1)];
+const BR=[1.75,.2,0];
+const ch=[...box(0,.4,0,2,.3,1),...box(0,.4,0,1.9,.26,.9),...rect(0,.56,0,1.9,1),...trk(.72),...trk(-.72),...cyl(.7,.26,0,.04,1.5,8,{ax:'z'}),...cyl(-.7,.26,0,.04,1.5,8,{ax:'z'}),...box(1.04,.3,0,.07,.18,.5),...cyl(1.08,.3,-.15,.05,.06,10,{ax:'x'}),...cyl(1.08,.3,.15,.05,.06,10,{ax:'x'}),...box(-.9,.6,.42,.22,.08,.22),...cyl(-.9,.8,.42,.045,.5,10,{rings:1}),...sphere(-.9,1.05,.42,.07,3,5),...circ(-.9,1.05,.42,.1,12,'x'),...box(BR[0]+.02,BR[1]+.25,0,.12,.18,1.1)];
 for(let x=-.9;x<=.91;x+=.15)ch.push(sg([x,.56,-.45],[x,.56,.45]));
 const ctl=[...pcb(0,.62,.2,.66,.5),...box(-.05,.8,.22,.36,.16,.3),...box(-.05,.9,.22,.26,.02,.22),...pins(-.22,.65,-.04,8,.07,0,.08),...pins(-.22,.65,.44,8,.07,0,.08),...chip(.2,.65,.12,.12),...chip(.2,.65,.34,.12),...cyl(-.3,.7,.42,.03,.04,8)];
 const x0=0,y0=.62,z0=-.3,pca=[...box(x0,y0,z0,.7,.07,.4),...rect(x0,y0+.04,z0,.6,.32)];
@@ -311,15 +312,25 @@ const grip=[...box(G[0],G[1]+.02,0,.16,.1,.22),...tl([G[0],G[1],.08],[G[0]-.05,.
 const TG=[2.35,.1,0];
 const trash=[...sphere(TG[0]+.32,.12,.1,.1,3,6),...sphere(TG[0]+.6,.12,-.1,.1,3,6),...cyl(TG[0],TG[1],0,.09,.18,14),...circ(TG[0],TG[1]+.09,0,.09,14),...circ(TG[0],TG[1]-.09,0,.09,14),...circ(TG[0],TG[1]+.04,0,.04,8)];
 const yolo=[...box(TG[0],.12,0,.46,.46,.46),...rectV(TG[0],.5,0,.5,.12),...textV(TG[0],.5,.01,.4,1,.1,3),sg([TG[0],.12,-.2],[TG[0],.12,.2]),sg([TG[0]-.2,.12,0],[TG[0]+.2,.12,0])];
-const BR=[1.12,.2,0];const bin=[...box(.35,.7,0,.95,.5,.75),...box(.35,.8,0,.85,.42,.65),...fins(.35,.72,0,.9,.45,.7,5),...box(.35,.98,0,.95,.04,.75),...rectV(.35,1.1,.37,.95,.28),...cyl(-.07,1.2,.38,.02,.12,6,{ax:'z'})];
+const bx=1.3,by=.22,bw=.36,bh=.42,bd=1.0;
+const bin=[...box(bx,by,0,bw,bh,bd),...box(bx,by+.06,0,bw-.08,bh-.08,bd-.08),...fins(bx,by+.02,0,bw-.06,bh-.12,bd-.1,5),...box(bx,by+bh/2-.02,0,bw,.04,bd),...rectV(bx,by+bh/2+.1,bd/2-.02,bw,.2),...cyl(bx-bw/2+.08,by+bh/2+.16,bd/2-.02,.02,.12,6,{ax:'z'})];
 const brush=[...cyl(BR[0],BR[1],0,.2,1.0,16,{ax:'z',rings:3})];
 for(let i=0;i<12;i++){const a=i/12*T,x=BR[0]+Math.cos(a)*.2,y=BR[1]+Math.sin(a)*.2,x2=BR[0]+Math.cos(a)*.36,y2=BR[1]+Math.sin(a)*.36;for(const z of[-.45,-.15,.15,.45])brush.push([x,y,z,x2,y2,z])}
+const sideZ=[-.42,.42];
+const sup=[];
+sideZ.forEach(z=>{
+sup.push(...pipe([[1.0,by,z],[bx,by,z],[BR[0],BR[1],z]],.028,8,.14));
+sup.push(...box(1.0,by,z,.09,.09,.09));
+sup.push(...box(bx,by,z,.08,.08,.08));
+sup.push(...box(BR[0],BR[1],z,.09,.09,.09));
+});
+sup.push(...pipe([[bx,by,sideZ[0]],[bx,by,sideZ[1]]],.018,6,.3));
 const wi=[],WP=[[-.4,.78,.1],[-.1,.78,-.05],[.3,.65,0],[.5,.6,-.15],[-.6,.9,-.25],[-.3,1.0,.35]];
 for(let i=0;i<WP.length-1;i++)wi.push(...pipe([WP[i],WP[i+1]],.008,4,.1));
 const scr=[...box(0,.42,.5,.3,.1,.03),...rect(0,.42,.52,.24,.08),...text(0,.43,.53,.2,1,.06,2),...pins(-.1,.38,.46,4,.07,0,.03)];
 const ant=[...cyl(-.9,.9,-.4,.015,.5,6,{rings:2}),...circ(-.9,1.15,-.4,.04,8)];
 const data=[tp,P0,[-.4,.8,.1],[0,.82,-.1],[.95,.7,0],S,E,W,G];
-const motion=[TG,[1.6,.2,0],[BR[0],BR[1],0],[.35,.9,0]];
+const motion=[TG,[1.6,.2,0],[BR[0],BR[1],0],[bx,by,0]];
 return{parts:[
 P('Chassis, deck and bumper',0,ch,[-.5,.1,.85],'Tracked chassis with treads and a deck carries the rover, and an ultrasonic bumper guards the front.'),
 P('Battery pack and buck converter',0,pw,[-.6,.7,-.45],'A cell pack powers everything, and a buck converter steps it down for the ESP32 and servos.'),
@@ -330,8 +341,9 @@ P('ESP32-CAM on swing pendulum',1,pend,[tp[0],tp[1]+.15,tp[2]],'The ESP32-CAM ha
 P('YOLO detection box',1,yolo,[TG[0],.5,0],'The optimised YOLO model draws a box around the trash it finds and sets the arm target.'),
 P('6-DOF robot arm',1,arm,[E[0],E[1]+.1,0],'Six joints (base, shoulder, elbow, wrist pitch, wrist roll, gripper) move to follow the target.'),
 P('Gripper and target trash',0,grip.concat(trash),[G[0],G[1]+.05,0],'The gripper closes on the can-like target and lifts it off the ground.'),
-P('Front collection bin',1,bin,[.35,1.2,0],'An open bin at the front collects whatever the brush sweeps up off the floor.'),
+P('Front collection bin',1,bin,[bx,by+.6,0],'A low bin sits at brush height, tucked directly behind the rotating brush so swept trash drops straight in.'),
 P('Rotating front brush',1,brush,[BR[0],BR[1]+.3,0],'A motor-driven rotating brush at the front sweeps trash up off the floor and into the bin.'),
+P('Side support struts',0,sup,[bx,by+.4,.42],'Twin rails on each side tie the bin and brush bracket back to the chassis, holding the front assembly rigid.'),
 P('Internal wiring harness',0,wi,[-.1,.95,.1],'Signal and power wires route between the controller, drivers and servo board.'),
 P('Status OLED screen',0,scr,[0,.5,.5],'A small status screen on the deck shows battery level and pickup count.'),
 P('Wi-Fi antenna',0,ant,[-.9,1.2,-.4],'An external antenna gives the ESP32 a stronger link back to its base station.')],
@@ -714,7 +726,7 @@ window.openMap=(cx,cy)=>{mp.style.setProperty('--cx',cx+'px');mp.style.setProper
   const MOTION = {
     rover: {
       5: { piv: [-0.9, 1.05, 0.42], swingX: 0.48, freq: 1.85 },
-      10: { piv: [1.12, 0.2, 0], spinZ: -5.5 }
+      10: { piv: [1.75, 0.2, 0], spinZ: -5.5 }
     }
   };
   const lineIn  = new T.LineBasicMaterial({color:INK, transparent:true, opacity:0.5});
