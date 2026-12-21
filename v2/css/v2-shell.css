@@ -3144,10 +3144,10 @@ body.light .hero-tour-popover {
     padding-left: clamp(18px, 2vw, 30px) !important;
   }
   #top .hero-rig {
-    left: 584px !important;
-    right: 82px !important;
+    left: 562px !important;
+    right: 78px !important;
     width: auto !important;
-    max-width: 700px !important;
+    max-width: 780px !important;
     transform: translateY(-52%) !important;
   }
   #top .hero-rig .h3d-sys {
@@ -3173,7 +3173,7 @@ body.light .hero-tour-popover {
       radial-gradient(rgba(244, 244, 240, 0.06) 1px, transparent 1px),
       linear-gradient(165deg, #0e100f 0%, #070808 100%);
     background-size: 14px 14px, 100% 100%;
-    clip-path: polygon(52px 0, 48% 0, 56% 26px, calc(100% - 24px) 26px, 100% 50px, 100% calc(100% - 96px), calc(100% - 96px) 100%, 55% 100%, 52% calc(100% - 14px), 29% calc(100% - 14px), 26% 100%, 24px 100%, 0 calc(100% - 22px), 0 346px, 18px 330px, 18px 222px, 0 206px, 0 52px);
+    clip-path: polygon(52px 0, 48% 0, 56% 26px, calc(100% - 24px) 26px, 100% 50px, 100% 246px, calc(100% - 18px) 264px, calc(100% - 18px) 404px, 100% 422px, 100% calc(100% - 26px), calc(100% - 26px) 100%, 55% 100%, 52% calc(100% - 14px), 29% calc(100% - 14px), 26% 100%, 24px 100%, 0 calc(100% - 22px), 0 346px, 18px 330px, 18px 222px, 0 206px, 0 52px);
   }
   .panel-wire-frame {
     position: absolute;
@@ -3258,7 +3258,7 @@ body.light .hero-tour-popover {
     padding: 12px 10px 14px;
     background: var(--acc);
     color: #070808;
-    clip-path: polygon(0 8px, 8px 0, 100% 0, 100% 42%, calc(100% - 84px) 100%, 0 100%);
+    clip-path: polygon(0 8px, 8px 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%);
   }
   /* Site-wide asymmetric non-rectangular cuts on Chapters, Timeline & Toolkit */
   .chapter .card,

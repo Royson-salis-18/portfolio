@@ -784,10 +784,10 @@ body.light .scene[data-model] .panel {
 /* Override the later legacy rig anchor: place the card cluster in the open lane. */
 @media (min-width:1241px) {
   #top .hero-rig {
-    left:calc(50% - 190px) !important;
-    right:82px !important;
-    width:820px !important;
-    max-width:calc(100vw - 50% - 90px) !important;
+    left:598px !important;
+    right:98px !important;
+    width:auto !important;
+    max-width:744px !important;
     transform:translateY(calc(-52% - 86px)) !important;
   }
   #top .hero-rig .sheet.a { left:0 !important; width:calc(50% - 30px) !important; top:144px !important; }
