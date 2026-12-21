@@ -1367,7 +1367,7 @@ body.light .hero-contact-card {
   top: 50%;
   width: 680px;
   height: 680px;
-  margin-left: -340px;
+  margin-left: -356px;
   margin-top: -340px;
   pointer-events: none;
   transform: translateZ(18px) rotateX(68deg) rotateZ(-16deg);

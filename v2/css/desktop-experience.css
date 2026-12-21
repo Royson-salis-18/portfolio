@@ -784,10 +784,10 @@ body.light .scene[data-model] .panel {
 /* Override the later legacy rig anchor: place the card cluster in the open lane. */
 @media (min-width:1241px) {
   #top .hero-rig {
-    left:598px !important;
-    right:98px !important;
+    left:clamp(520px,36.2vw,544px) !important;
+    right:118px !important;
     width:auto !important;
-    max-width:744px !important;
+    max-width:724px !important;
     transform:translateY(calc(-52% - 86px)) !important;
   }
   #top .hero-rig .sheet.a { left:0 !important; width:calc(50% - 30px) !important; top:144px !important; }
@@ -812,7 +812,8 @@ body.light .scene[data-model] .panel {
   /* Match the portrait glyph plate: tall chassis, open mark field, inset profile slab. */
   #top .panel {
     top:28px !important;
-    width:min(550px,38vw) !important;
+    margin-left:-14px !important;
+    width:min(504px,34.5vw) !important;
   }
   #top .panel-chassis {
     min-height:780px !important;
