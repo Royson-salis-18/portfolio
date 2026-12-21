@@ -726,7 +726,7 @@ window.openMap=(cx,cy)=>{mp.style.setProperty('--cx',cx+'px');mp.style.setProper
     const lineAcc = new T.LineBasicMaterial({color:accHex, transparent:true, opacity:0.95});
     const lineInLocal = new T.LineBasicMaterial({color:INK, transparent:true, opacity:0.5});
     const group = new T.Group();
-    const modelScale = key === 'saas' ? 0.86 : 1;
+    const modelScale = key === 'saas' ? 0.86 : key === 'rover' ? 1.38 : 1;
     group.scale.setScalar(modelScale);
     group.position.set(k*SP, m.ctr[1] * (1 - modelScale), 0);
     const motMap = MOTION[key] || {};
@@ -1090,7 +1090,9 @@ window.openMap=(cx,cy)=>{mp.style.setProperty('--cx',cx+'px');mp.style.setProper
     const soloFocus = el.id === 'solo' ? -0.55 : 0;
     const a = assemblies.find(x=>x.scene === k);
     const cx = k*SP, cy = a ? a.ctr.y : 0;
-    return {p: new T.Vector3(cx - off*0.35 + soloFocus, cy + 3.3, el.id === 'contact' ? 9.5 : 9.2), l: new T.Vector3(cx + off*0.65 + soloFocus, cy, 0)};
+    const zDist = el.id === 'contact' ? 9.5 : el.id === 'rover' ? 7.6 : 9.2;
+    const yOff = el.id === 'rover' ? 2.65 : 3.3;
+    return {p: new T.Vector3(cx - off*0.35 + soloFocus, cy + yOff, zDist), l: new T.Vector3(cx + off*0.65 + soloFocus, cy, 0)};
   });
 
   /* ---------- scroll mapping: s = k + 0.5 means scene k is centred ---------- */
