@@ -22,13 +22,16 @@
   <link rel="stylesheet" href="v2/css/style.css">
   <link rel="stylesheet" href="v2/css/v2-shell.css">
   <link rel="stylesheet" href="v2/css/desktop-experience.css">
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 
 <body>
 
   <div class="progress" id="progress" aria-hidden="true"></div>
   <canvas id="stage" aria-hidden="true"></canvas>
-  <span class="hero-version">PORTFOLIO VERSION <b>2.82</b></span>
 
   <section class="experience-gate" id="experience-gate" hidden role="dialog" aria-modal="true"
     aria-labelledby="gate-title" aria-describedby="gate-copy">
@@ -69,22 +72,15 @@
   </section>
 
   <header class="top">
-    <div class="nav-joke-bubble" role="status" aria-hidden="true">
-      <span>PSST · NAVBAR WARNING</span>
-      <p>Recommended <b>not</b> to use the navbar unless you’re desperate. Scroll like a normal human — trust the
-        process.</p>
-    </div>
     <button class="nav-rail-toggle" type="button" aria-label="Expand section menu" aria-expanded="false"
       aria-controls="portfolio-sections"><span aria-hidden="true">☰</span><small>MENU</small></button>
     <nav class="nav-links" id="portfolio-sections" aria-label="Sections">
       <a href="#top">Home</a>
       <a href="#rca">Systems</a>
-      <a href="#contact">Contact</a>
       <a href="#experience">Experience</a>
       <a href="#about">Stack</a>
-      <a href="#interests">Interests</a>
-      <a href="#joke">Off-script</a>
       <a href="#also">Experiments</a>
+      <a href="#contact">Contact</a>
     </nav>
     <div class="ver-group">
       <span class="ver-pill" title="Current version">v2.82</span>
@@ -338,111 +334,86 @@
                 <circle class="orb-sat" cx="300" cy="30" r="6" fill="#ff5a36" />
               </svg>
             </div>
-            <nav class="hero-3d-nav" aria-label="Quick 3D section previews">
-              <a class="h3d-card h3d-exp" href="#experience">
-                <span class="h3d-ico" aria-hidden="true">◈</span>
-                <span class="h3d-k">01 · Jump</span>
-                <b>Experience</b>
-                <small>Intellectaflow · Sylvedha · ₹4L Grant</small>
-              </a>
-              <a class="h3d-card h3d-stk" href="#about">
-                <span class="h3d-ico" aria-hidden="true">⬡</span>
-                <span class="h3d-k">02 · Jump</span>
-                <b>Tech Stack</b>
-                <small>React · Python · ESP32 · Docker</small>
-              </a>
-              <a class="h3d-card h3d-sys is-hot" href="#rca">
-                <span class="h3d-ico" aria-hidden="true">◎</span>
-                <span class="h3d-k">03 · Jump</span>
-                <b>10 Systems</b>
-                <small>RCA · ARIS · ARMOR · PIE-auto</small>
-              </a>
-            </nav>
-
-            <article class="sheet a" style="--d:.2s">
-              <header class="sh-head"><span>Sheet A-01 · Specialties</span><i>Focused</i></header>
-              <div class="sh-view">
-                <canvas data-hero="board" aria-label="Rotating CAD wireframe of an ESP32 board"></canvas>
-                <svg class="dimx" viewBox="0 0 400 190" aria-hidden="true">
-                  <g class="dl">
-                    <path d="M28 168H372M28 160V176M372 160V176" /><text x="200" y="162" text-anchor="middle">86.0
-                      mm</text>
-                  </g>
-                  <g class="dl">
-                    <path d="M16 26V150M8 26H24M8 150H24" /><text x="12" y="92" transform="rotate(-90 12 92)"
-                      text-anchor="middle">52.0</text>
-                  </g>
-                  <g class="lead">
-                    <path d="M300 40L338 22H388" />
-                    <circle cx="300" cy="40" r="2.4" /><text x="344" y="18">ML · RCA CORE</text>
-                  </g>
-                  <g class="lead">
-                    <path d="M96 120L64 140H20" />
-                    <circle cx="96" cy="120" r="2.4" /><text x="22" y="136">ESP32 · RS485</text>
-                  </g>
-                </svg>
-                <span class="vtag">XR · LIVE MODEL</span>
-                <span class="model-control-hud" aria-hidden="true"><i></i> DRAG TO ORBIT <b>·</b> HOVER TO
-                  EXPLODE</span>
-              </div>
-              <div class="sh-body">
-                <div class="sk"><b>ML &amp; Systems Design</b><span>Applied ML · RCA · Local LLMs · Architecture</span>
+            <article class="bp-slab" id="bpSlab">
+              <span class="bp-slab-shadow" aria-hidden="true"></span>
+              <span class="bp-slab-edge-r" aria-hidden="true"></span>
+              <span class="bp-slab-edge-b" aria-hidden="true"></span>
+              <div class="bp-face">
+                <div class="bp-margin-top" aria-hidden="true">
+                  <span>1</span><span>2</span><span>3</span><span>4</span>
                 </div>
-                <div class="sk"><b>Embedded Systems</b><span>ESP32 · Firmware · Sensors · RS485</span></div>
-                <div class="sk"><b>Full-Stack &amp; DevOps</b><span>React · TypeScript · Node · Docker · CI/CD</span>
+                <header class="bp-head">
+                  <span>DWG NO. RS-01 · SERVICES &amp; PROFILE</span>
+                  <i class="live">KARKALA, IN · 13.21°N</i>
+                </header>
+                <div class="bp-landscape">
+                  <div class="bp-left-pane">
+                    <div class="bp-visual sh-view">
+                      <canvas data-hero="stack" aria-label="Interactive 3D Karkala beacon and career milestones globe"></canvas>
+                      <div class="bp-pins" aria-hidden="true">
+                        <span class="bp-pin tl"><i></i>KARKALA · 13.21°N</span>
+                        <span class="bp-pin tr"><i></i>SYLVEDHA LLP · CEO</span>
+                        <span class="bp-pin bl"><i></i>MITE · B.E. AI &amp; ML</span>
+                        <span class="bp-pin br"><i></i>NAIN 2.0 · ₹4L GRANT</span>
+                      </div>
+                      <span class="model-control-hud" aria-hidden="true"><i></i> DRAG TO ORBIT <b>·</b> HOVER TO
+                        EXPLODE</span>
+                    </div>
+                    <div class="bp-specs">
+                      <span class="bp-sec-label">02 · LOCATION &amp; DETAILS</span>
+                      <dl class="bp-dl">
+                        <dt>Location</dt><dd>Karkala, Karnataka, India (13.21° N, 74.99° E)</dd>
+                        <dt>Education</dt><dd>B.E. AI &amp; ML · MITE, Moodbidri · 7.9 CGPA</dd>
+                        <dt>Roles</dt><dd>DevOps Intern @ Intellectaflow LLP · CEO @ Sylvedha LLP</dd>
+                        <dt>Milestones</dt><dd>BTS ’26 Stall (IIIT-B) · ₹4L NAIN 2.0 · RCA Paper</dd>
+                      </dl>
+                    </div>
+                  </div>
+                  <div class="bp-right-pane">
+                    <div class="bp-copy">
+                      <span class="bp-sec-label">01 · SERVICES &amp; CAPABILITIES</span>
+                      <h3 class="bp-title">Hire me to <em>build it.</em></h3>
+                      <ul class="svc-list">
+                        <li class="svc-row"><span class="svc-num">01</span>
+                          <div><b>Full-stack web apps</b><span>React · TypeScript · Node · FastAPI · Next-gen UI</span></div>
+                        </li>
+                        <li class="svc-row"><span class="svc-num">02</span>
+                          <div><b>DevOps &amp; reliability</b><span>Docker · CI/CD · Linux · OpenTelemetry · Grafana</span></div>
+                        </li>
+                        <li class="svc-row"><span class="svc-num">03</span>
+                          <div><b>AI &amp; embedded systems</b><span>Local LLM/RAG · Isolation Forest · ESP32 · RS485</span></div>
+                        </li>
+                      </ul>
+                    </div>
+                    <div class="bp-metrics-box">
+                      <div class="stat-grid">
+                        <div class="stat-cell"><b>345</b><span>AUTOMATED TESTS</span></div>
+                        <div class="stat-cell"><b>₹4L</b><span>NAIN 2.0 GRANT</span></div>
+                        <div class="stat-cell"><b>10</b><span>SHIPPED SYSTEMS</span></div>
+                        <div class="stat-cell"><b>48</b><span>PUBLIC REPOS</span></div>
+                      </div>
+                      <a class="sheet-cta"
+                        href="mailto:roysonsalis2005@gmail.com?subject=Engineering%20opportunity"><span>EMAIL ME TO
+                          HIRE</span><i aria-hidden="true">→</i></a>
+                      <nav class="bp-links" aria-label="Quick navigation">
+                        <a href="#rca">10 Systems ↓</a>
+                        <a href="#experience">Experience ↓</a>
+                        <a href="https://github.com/Royson-salis-18" target="_blank" rel="noopener">GitHub ↗</a>
+                        <a href="https://www.linkedin.com/in/royson-salis-3ab32628a/" target="_blank"
+                          rel="noopener">LinkedIn ↗</a>
+                      </nav>
+                    </div>
+                  </div>
                 </div>
+                <footer class="tb">
+                  <span>DRAWN <b>R. SALIS</b></span>
+                  <span>BASE <b>KARKALA, IN</b></span>
+                  <span>SCALE <b>1:1</b></span>
+                  <span>REV <b>2.82</b></span>
+                  <span>SHEET <b>01 / 01</b></span>
+                </footer>
               </div>
-              <footer class="tb"><span>DRWN <b>RS</b></span><span>SCALE <b>1:2</b></span><span>REV
-                  <b>2.82</b></span><span>SHEET <b>1/2</b></span></footer>
             </article>
-
-            <article class="sheet b" style="--d:.55s">
-              <header class="sh-head"><span>Sheet B-02 · Profile snapshot</span><i class="live">Open to work</i>
-              </header>
-              <div class="sh-view short">
-                <canvas data-hero="stack" aria-label="Rotating CAD wireframe of a layered system stack"></canvas>
-                <svg class="dimx" viewBox="0 0 400 140" aria-hidden="true">
-                  <g class="lead">
-                    <path d="M320 30L350 14H392" />
-                    <circle cx="320" cy="30" r="2.4" /><text x="352" y="11">4 MILESTONES</text>
-                  </g>
-                  <g class="lead">
-                    <path d="M84 112L56 126H14" />
-                    <circle cx="84" cy="112" r="2.4" /><text x="16" y="122">KARKALA · 13.21°N</text>
-                  </g>
-                </svg>
-                <span class="vtag">XR · LIVE MODEL</span>
-                <span class="model-control-hud" aria-hidden="true"><i></i> DRAG TO ORBIT <b>·</b> HOVER TO
-                  EXPLODE</span>
-              </div>
-              <div class="sh-body pf">
-                <div><span>Based in</span><b>Karkala, Karnataka</b></div>
-                <div><span>Education</span><b>B.E. AI &amp; ML · MITE (7.9)</b></div>
-                <div><span>Venture</span><a href="https://sylvedha.com/" target="_blank" rel="noopener">CEO · Sylvedha
-                    LLP ↗</a></div>
-                <div><span>Internship</span><a href="https://intellectaflow.com/" target="_blank" rel="noopener">DevOps
-                    · Intellectaflow ↗</a></div>
-                <div><span>Grant</span><b>₹4L NAIN 2.0 · KITS</b></div>
-                <div><span>Open to</span><b>Full-stack · AI/ML · DevOps</b></div>
-              </div>
-              <footer class="tb"><span>DRWN <b>RS</b></span><span>SCALE <b>NTS</b></span><span>REV
-                  <b>2.82</b></span><span>SHEET <b>2/2</b></span></footer>
-            </article>
-
-            <div class="hero-contact-card" aria-label="Quick contact links">
-              <span class="hcc-k">Quick Contact</span>
-              <div class="hcc-btns">
-                <a class="hcc-btn hcc-email"
-                  href="mailto:roysonsalis2005@gmail.com?subject=Engineering%20opportunity"><span>Email
-                    Me</span><i>↗</i></a>
-                <a class="hcc-btn hcc-gh" href="https://github.com/Royson-salis-18" target="_blank"
-                  rel="noopener"><span>GitHub</span><i>↗</i></a>
-                <a class="hcc-btn hcc-li" href="https://www.linkedin.com/in/royson-salis-3ab32628a/" target="_blank"
-                  rel="noopener"><em class="hcc-pulse"></em><span>LinkedIn</span><i>↗</i></a>
-                <a class="hcc-btn hcc-co" href="https://sylvedha.com/" target="_blank"
-                  rel="noopener"><span>Sylvedha</span><i>↗</i></a>
-              </div>
-            </div>
 
             <div class="readout mono" id="heroRead">X +0.00 · Y +0.00 · Z 090</div>
           </div>
@@ -520,10 +491,9 @@
         <h2 data-reveal>NutriTech <em>chamber.</em></h2>
         <p class="lede" data-reveal>A field advisor that helps farmers choose crops, plan fertilizer, predict yield and
           decide what to do next.</p>
-        <p data-reveal>I led the architecture, chamber CAD and hardware-software integration. NutriTech combines soil
-          and field data to recommend suitable crops and fertilizer, forecast yield, and suggest practical next steps
-          for healthier soil and a better harvest. The project is backed by a ₹4L NAIN 2.0 grant and was shown at the
-          NAIN Innovation Conclave, IIIT Bangalore.</p>
+        <p data-reveal>I led the system architecture, chamber CAD, and hardware-software integration. Soil and field
+          telemetry drive crop, fertilizer, and yield recommendations—backed by a ₹4L NAIN 2.0 grant and showcased at
+          the NAIN Innovation Conclave, IIIT Bangalore.</p>
         <p class="metric" data-reveal>Technical lead: architecture, hardware vendors, API and ML service</p>
         <ul class="parts" aria-label="Named parts of this system"></ul>
       </div>
@@ -670,9 +640,8 @@
           <li><a href="https://github.com/Royson-salis-18" target="_blank" rel="noopener">GitHub ↗</a></li>
           <li><a href="https://www.linkedin.com/in/royson-salis-3ab32628a/" target="_blank" rel="noopener">LinkedIn
               ↗</a></li>
-          <li class="instagram-link"><a href="https://www.instagram.com/thecertifiedafk/" target="_blank"
-              rel="noopener">Instagram · @thecertifiedafk ↗</a><small class="instagram-joke"><strong>STATUS: RARE
-                SPAWN.</strong><br>I deactivate so often Instagram thinks I’m a limited-time event.</small></li>
+          <li><a href="https://www.instagram.com/thecertifiedafk/" target="_blank" rel="noopener">Instagram ·
+              @thecertifiedafk ↗</a></li>
         </ul>
         <button type="button" class="plate-btn mono map-btn" id="open-map-btn">Open Karkala map ↗</button>
       </div>

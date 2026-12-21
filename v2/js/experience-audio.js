@@ -139,22 +139,8 @@
     await startMusic();
     closeGate();
   });
-  // Only dismiss the scroll warning dialog when a button inside it is clicked
-  const showGate = () => {
-    if (!desktop.matches) return;
-    gate.hidden = false;
-    document.body.classList.add('intro-open');
-    requestAnimationFrame(() => gate.querySelector('[data-gate-tour]')?.focus({ preventScroll: true }));
-  };
-  if (document.body.classList.contains('ready')) showGate();
-  else document.addEventListener('portfolio:ready', showGate, { once: true });
-  const readyWatch = new MutationObserver(() => {
-    if (document.body.classList.contains('ready')) {
-      readyWatch.disconnect();
-      showGate();
-    }
-  });
-  if (!document.body.classList.contains('ready')) readyWatch.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  // Keep the entry gate disabled on load so visitors land directly on the hero.
+  const showGate = () => {};
 
   const menu = document.querySelector('.nav-rail-toggle');
   const nav = document.querySelector('.top');

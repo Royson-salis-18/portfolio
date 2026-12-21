@@ -181,57 +181,44 @@
   };
   const part = (n, c, s, e) => ({ n, c, s, a: null, e: e || [0, 0, 0] });
 
-  /* Model A (Specialties): 3-tier system — ESP32 Edge (bottom) -> Docker/API Mesh (mid) -> ML/RCA Graph (top) */
+  /* Model A (Specialties): Clean 3-tier Edge-to-Cloud Architecture (ESP32 -> API/Docker -> ML/RCA) */
   const board = () => {
-    // Tier 1: Embedded ESP32 + RS485 + Sensor Probe
+    // Tier 1: Embedded ESP32 PCB + MCU + Antenna
     const edge = [
-      ...B(0, -0.55, 0, 2.8, 0.1, 1.8),
-      ...B(-0.5, -0.38, 0, 1.1, 0.22, 0.85),
-      ...GRID(-0.5, -0.26, 0, 0.88, 0.65, 5, 4),
-      ...CYL(1.05, -0.1, -0.45, 0.08, 0.9, 3, 12),
-      ...C(1.05, 0.36, -0.45, 0.2, 14),
-      ...poly([[-1.1, -0.48, 0.6], [-0.4, -0.48, 0.6], [0.9, -0.48, 0.45]])
+      ...B(0, -0.65, 0, 2.2, 0.08, 1.4),
+      ...B(0, -0.54, 0, 0.72, 0.14, 0.72),
+      ...CYL(0.8, -0.35, -0.45, 0.04, 0.55, 1, 10)
     ];
-    // Tier 2: Full-Stack & DevOps — 3 Docker containers + API router
+    // Tier 2: API & Docker — 3 clean service blocks on a minimal frame
     const devops = [
-      ...GRID(0, 0.45, 0, 2.9, 1.9, 10, 6),
-      ...B(-0.85, 0.72, 0.2, 0.62, 0.46, 0.62),
-      ...B(-0.85, 0.72, 0.2, 0.42, 0.3, 0.42),
-      ...B(0.05, 0.72, -0.25, 0.62, 0.46, 0.62),
-      ...B(0.05, 0.72, -0.25, 0.42, 0.3, 0.42),
-      ...B(0.9, 0.72, 0.25, 0.62, 0.46, 0.62),
-      ...B(0.9, 0.72, 0.25, 0.42, 0.3, 0.42),
-      ...poly([[-0.85, 0.96, 0.2], [0.05, 0.96, -0.25], [0.9, 0.96, 0.25]])
+      ...poly([[-1.05, 0.16, -0.58], [1.05, 0.16, -0.58], [1.05, 0.16, 0.58], [-1.05, 0.16, 0.58]], 1),
+      ...B(-0.66, 0.36, 0, 0.46, 0.34, 0.78),
+      ...B(0, 0.36, 0, 0.46, 0.34, 0.78),
+      ...B(0.66, 0.36, 0, 0.46, 0.34, 0.78)
     ];
-    // Tier 3: ML & RCA Core — Call-graph + neural inference nodes
-    const ml = [
-      ...C(0, 1.55, 0, 1.35, 44),
-      ...C(0, 1.55, 0, 1.1, 36),
-      ...C(0, 1.55, 0, 0.85, 32),
-      ...C(0, 1.55, 0, 0.45, 24)
+    // Tier 3: ML & RCA — Clean 4-node call graph + single outer ring
+    const ml = [...C(0, 1.25, 0, 1.02, 32)];
+    const gPts = [[0, 1.45, 0], [-0.68, 1.2, -0.25], [0.68, 1.2, -0.25], [0, 1.2, 0.68]];
+    gPts.forEach(([x, y, z]) => ml.push(...C(x, y, z, 0.12, 12)));
+    ml.push(S(gPts[0], gPts[1]), S(gPts[0], gPts[2]), S(gPts[0], gPts[3]), S(gPts[1], gPts[3]), S(gPts[2], gPts[3]));
+    // Minimal corner bus lines linking the 3 tiers
+    const bus = [
+      S([-0.98, -0.65, -0.58], [-0.98, 1.2, -0.58]),
+      S([0.98, -0.65, 0.58], [0.98, 1.2, 0.58])
     ];
-    const gPts = [[-0.85, 1.55, -0.35], [0, 1.85, 0], [0.85, 1.55, -0.3], [-0.4, 1.55, 0.6], [0.45, 1.55, 0.55]];
-    gPts.forEach(([x, y, z]) => ml.push(...C(x, y, z, 0.14, 12), ...C(x, y, z, 0.22, 14), S([x, 1.45, z], [x, y, z])));
-    for (let i = 0; i < gPts.length - 1; i++) ml.push(S(gPts[i], gPts[i + 1]));
-    ml.push(S(gPts[0], gPts[2]), S(gPts[1], gPts[3]), S(gPts[1], gPts[4]), S(gPts[0], gPts[4]), S(gPts[2], gPts[3]));
-    // Vertical bus pillars linking all 3 specialties
-    const bus = [];
-    for (const [x, z] of [[-1.25, -0.75], [1.25, -0.75], [-1.25, 0.75], [1.25, 0.75]]) {
-      bus.push(S([x, -0.55, z], [x, 1.55, z]), ...C(x, 0.45, z, 0.08, 8));
-    }
     return {
-      r: 2.85, ctr: [0, 0.52, 0], cam: { yaw: 0.68, pit: 0.44 }, floor: -0.72,
+      r: 2.65, ctr: [0, 0.32, 0], cam: { yaw: 0.62, pit: 0.42 }, floor: -0.78,
       parts: [
-        part('Embedded · ESP32 + RS485', 0, edge, [0, -0.7, 0]),
-        part('Full-Stack · Docker + APIs', 0, devops, [0, 0.05, 0]),
-        part('ML & RCA · Inference Core', 1, ml, [0, 0.85, 0]),
-        part('System Spine', 0, bus, [0, 0, 0])
+        part('01 · ESP32 Edge', 0, edge, [0, -0.55, 0]),
+        part('02 · API & Docker', 0, devops, [0, 0, 0]),
+        part('03 · ML & RCA', 1, ml, [0, 0.65, 0]),
+        part('Telemetry Bus', 0, bus, [0, 0, 0])
       ],
       flows: [
-        { pts: [[-0.5, -0.35, 0], [-0.85, 0.72, 0.2], [0.05, 0.72, -0.25], [0, 1.85, 0]], sp: 0.22, n: 3, c: 1 },
-        { pts: [[1.05, 0.36, -0.45], [0.9, 0.72, 0.25], [0.45, 1.55, 0.55]], sp: 0.24, n: 2, c: 0 }
+        { pts: [[0, -0.47, 0], [-0.66, 0.36, 0], [0, 0.36, 0], [0, 1.45, 0]], sp: 0.22, n: 2, c: 1 },
+        { pts: [[0.8, -0.08, -0.45], [0.66, 0.36, 0], [0.68, 1.2, -0.25]], sp: 0.2, n: 2, c: 0 }
       ],
-      rings: [{ c: [0, 1.55, 0], r0: 0.25, r1: 1.55, per: 2.6, ax: 'y' }, { c: [-0.5, -0.26, 0], r0: 0.2, r1: 1.0, per: 2.2, ax: 'y' }]
+      rings: [{ c: [0, 1.45, 0], r0: 0.18, r1: 1.05, per: 3.0, ax: 'y' }]
     };
   };
 
@@ -288,8 +275,8 @@
   const views = [];
   rig.querySelectorAll('canvas[data-hero]').forEach((cv) => {
     const m = MODELS[cv.dataset.hero]();
-    const v = view(cv, m, { acc: '#ff5a36', glow: 0.9, spin: 0.28, zoom: 1.12, cy: 0.55, dpr: 4 });
-    const sheet = cv.closest('.sheet');
+    const v = view(cv, m, { acc: '#ff5a36', glow: 0.9, spin: 0.24, zoom: 1.18, cy: 0.5, dpr: 4 });
+    const sheet = cv.closest('.sheet, .bp-slab');
     views.push({ v, sheet });
     if (sheet) {
       sheet.addEventListener('pointerenter', () => v.explode(1));
@@ -373,6 +360,22 @@
       read.textContent = 'X ' + (cx >= 0 ? '+' : '') + cx.toFixed(2) + ' · Y ' + (cy >= 0 ? '+' : '') + cy.toFixed(2) + ' · Z ' + String(Math.round(90 + p * 320)).padStart(3, '0');
     }
   })(0);
+
+  const bpSlab = document.getElementById('bpSlab');
+  if (bpSlab && !reduce) {
+    rig.addEventListener('pointermove', (e) => {
+      if (innerWidth <= 1240) return;
+      const r = bpSlab.getBoundingClientRect();
+      const nx = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2;
+      const ny = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 2;
+      bpSlab.style.setProperty('--bp-rx', `${(0.6 - ny * 1.4).toFixed(2)}deg`);
+      bpSlab.style.setProperty('--bp-ry', `${(-1.6 + nx * 1.8).toFixed(2)}deg`);
+    }, { passive: true });
+    rig.addEventListener('pointerleave', () => {
+      bpSlab.style.removeProperty('--bp-rx');
+      bpSlab.style.removeProperty('--bp-ry');
+    });
+  }
 
   /* ---------- Drag & Drop for every floating hero card (preserves clicks on links) ---------- */
   const draggables = [...rig.querySelectorAll('.sheet, .h3d-card, .hero-contact-card')];
