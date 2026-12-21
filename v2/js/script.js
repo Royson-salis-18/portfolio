@@ -287,7 +287,7 @@ for(const d of[-.15,.15])o.push(sg([-.7,.52,z+d],[.7,.52,z+d]),sg([-.7,0,z+d],[.
 for(let x=-.7;x<=.71;x+=.1)o.push([x,.52,z-.15,x,.52,z+.15],[x,0,z-.15,x,0,z+.15]);return o};
 const pcb=(x,y,z,w,d)=>{const o=[...box(x,y,z,w,.06,d)];for(let i=0;i<6;i++){const zz=z-d/2+d*(i+.5)/6;o.push(sg([x-w/2+.05,y+.035,zz],[x+w/2-.05,y+.035,zz]))}for(let i=0;i<4;i++){const xx=x-w/2+w*(i+.5)/4;o.push(sg([xx,y+.035,z-d/2+.05],[xx,y+.035,z+d/2-.05]))}return o};
 const chip=(x,y,z,s)=>[...box(x,y+.09,z,s,.07,s),...pins(x-s/2,y+.05,z-s/2+.02,Math.floor(s/.05),0,.05,.04)];
-const ch=[...box(0,.4,0,2,.3,1),...box(0,.4,0,1.9,.26,.9),...rect(0,.56,0,1.9,1),...trk(.72),...trk(-.72),...cyl(.7,.26,0,.04,1.5,8,{ax:'z'}),...cyl(-.7,.26,0,.04,1.5,8,{ax:'z'}),...box(1.04,.3,0,.07,.18,.5),...cyl(1.08,.3,-.15,.05,.06,10,{ax:'x'}),...cyl(1.08,.3,.15,.05,.06,10,{ax:'x'})];
+const ch=[...box(0,.4,0,2,.3,1),...box(0,.4,0,1.9,.26,.9),...rect(0,.56,0,1.9,1),...trk(.72),...trk(-.72),...cyl(.7,.26,0,.04,1.5,8,{ax:'z'}),...cyl(-.7,.26,0,.04,1.5,8,{ax:'z'}),...box(1.04,.3,0,.07,.18,.5),...cyl(1.08,.3,-.15,.05,.06,10,{ax:'x'}),...cyl(1.08,.3,.15,.05,.06,10,{ax:'x'}),...box(-.9,.6,.42,.22,.08,.22),...cyl(-.9,.8,.42,.045,.5,10,{rings:1}),...sphere(-.9,1.05,.42,.07,3,5),...circ(-.9,1.05,.42,.1,12,'x'),...box(1.14,.45,0,.12,.18,1.1)];
 for(let x=-.9;x<=.91;x+=.15)ch.push(sg([x,.56,-.45],[x,.56,.45]));
 const ctl=[...pcb(0,.62,.2,.66,.5),...box(-.05,.8,.22,.36,.16,.3),...box(-.05,.9,.22,.26,.02,.22),...pins(-.22,.65,-.04,8,.07,0,.08),...pins(-.22,.65,.44,8,.07,0,.08),...chip(.2,.65,.12,.12),...chip(.2,.65,.34,.12),...cyl(-.3,.7,.42,.03,.04,8)];
 const x0=0,y0=.62,z0=-.3,pca=[...box(x0,y0,z0,.7,.07,.4),...rect(x0,y0+.04,z0,.6,.32)];
@@ -301,9 +301,10 @@ servoW.push(...pipe([[hx,y0+.1,z0-.22],[hx+(k%2?.15:-.15),.9+.08*k,z0-.3+(k*.03)
 }
 const drv=[];[[.5,.22],[.5,-.22]].forEach(([x,z])=>drv.push(...pcb(x,.62,z,.36,.4),...fins(x,.74,z,.3,.14,.3,6),...pins(x-.13,.66,z-.2,4,.09,0,.08)));
 const pw=[...box(-.6,.7,-.25,.5,.25,.5),...box(-.6,.84,-.25,.46,.02,.46),...chip(-.6,.84,-.25,.3),...pcb(-.6,.92,.25,.4,.26),...cyl(-.5,.98,.25,.08,.08,10),...cyl(-.8,.87,.12,.02,.07,6),...cyl(-.4,.87,.38,.02,.07,6)];
-const P0=[-.9,1.05,.42],L=.9,A=.4,tp=[P0[0],P0[1]+L*Math.cos(A),P0[2]+L*Math.sin(A)];
+const P0=[-.9,1.05,.42],L=.9,A=0,tp=[P0[0],P0[1]+L*Math.cos(A),P0[2]+L*Math.sin(A)];
 const arc=[];for(let t=-.7;t<=.7001;t+=.07)arc.push([P0[0],P0[1]+L*Math.cos(t),P0[2]+L*Math.sin(t)]);
-const pend=[...box(-.9,.6,.42,.22,.08,.22),...cyl(-.9,.8,.42,.045,.5,10,{rings:1}),...sphere(-.9,1.05,.42,.07,3,5),...circ(-.9,1.05,.42,.1,12,'x'),...tl(P0,tp,.03,.03,6,2),...box(tp[0],tp[1],tp[2],.16,.2,.22),...box(tp[0]-.02,tp[1],tp[2],.22,.06,.24),...cyl(tp[0]+.1,tp[1],tp[2],.06,.08,12,{ax:'x'}),...circ(tp[0]+.15,tp[1],tp[2],.065,12,'x'),...circ(tp[0],tp[1],tp[2],.15,14,'x'),...poly(arc)];
+ch.push(...poly(arc));
+const pend=[...tl(P0,tp,.03,.03,6,2),...box(tp[0],tp[1],tp[2],.16,.2,.22),...box(tp[0]-.02,tp[1],tp[2],.22,.06,.24),...cyl(tp[0]+.1,tp[1],tp[2],.06,.08,12,{ax:'x'}),...circ(tp[0]+.15,tp[1],tp[2],.065,12,'x'),...circ(tp[0],tp[1],tp[2],.15,14,'x')];
 const B=[.95,.62,0],S=[1.0,1.0,0],E=[1.45,1.35,0],W=[1.95,.9,0],G=[2.35,.3,0];
 const arm=[...cyl(B[0],.58,0,.2,.1,18,{rings:1}),...box(B[0],.68,0,.24,.12,.24),...tl(B,S,.07,.07,8,2),...box(S[0],S[1],0,.2,.2,.26),...circ(S[0],S[1],.13,.09,14,'z'),...tl(S,E,.065,.05,8,5),...box(E[0],E[1],0,.18,.18,.24),...circ(E[0],E[1],.13,.09,14,'z'),...tl(E,W,.05,.04,8,5),...box(W[0],W[1],0,.16,.16,.22),...circ(W[0],W[1],.12,.08,12,'z'),...tl(W,G,.04,.035,8,3),...cyl(W[0],W[1],0,.1,.12,12,{ax:'x'}),...pipe([[B[0],.7,.14],[S[0],S[1],.14],[E[0],E[1],.14],[W[0],W[1],.14]],.012,5,.15)];
 const grip=[...box(G[0],G[1]+.02,0,.16,.1,.22),...tl([G[0],G[1],.08],[G[0]-.05,.1,.1],.02,.015,6,2),...tl([G[0],G[1],-.08],[G[0]-.05,.1,-.1],.02,.015,6,2)];
@@ -311,7 +312,7 @@ const TG=[2.35,.1,0];
 const trash=[...sphere(TG[0]+.32,.12,.1,.1,3,6),...sphere(TG[0]+.6,.12,-.1,.1,3,6),...cyl(TG[0],TG[1],0,.09,.18,14),...circ(TG[0],TG[1]+.09,0,.09,14),...circ(TG[0],TG[1]-.09,0,.09,14),...circ(TG[0],TG[1]+.04,0,.04,8)];
 const yolo=[...box(TG[0],.12,0,.46,.46,.46),...rectV(TG[0],.5,0,.5,.12),...textV(TG[0],.5,.01,.4,1,.1,3),sg([TG[0],.12,-.2],[TG[0],.12,.2]),sg([TG[0]-.2,.12,0],[TG[0]+.2,.12,0])];
 const BR=[1.12,.2,0];const bin=[...box(.35,.7,0,.95,.5,.75),...box(.35,.8,0,.85,.42,.65),...fins(.35,.72,0,.9,.45,.7,5),...box(.35,.98,0,.95,.04,.75),...rectV(.35,1.1,.37,.95,.28),...cyl(-.07,1.2,.38,.02,.12,6,{ax:'z'})];
-const brush=[...cyl(BR[0],BR[1],0,.2,1.0,16,{ax:'z',rings:3}),...box(BR[0]+.02,BR[1]+.25,0,.12,.18,1.1)];
+const brush=[...cyl(BR[0],BR[1],0,.2,1.0,16,{ax:'z',rings:3})];
 for(let i=0;i<12;i++){const a=i/12*T,x=BR[0]+Math.cos(a)*.2,y=BR[1]+Math.sin(a)*.2,x2=BR[0]+Math.cos(a)*.36,y2=BR[1]+Math.sin(a)*.36;for(const z of[-.45,-.15,.15,.45])brush.push([x,y,z,x2,y2,z])}
 const wi=[],WP=[[-.4,.78,.1],[-.1,.78,-.05],[.3,.65,0],[.5,.6,-.15],[-.6,.9,-.25],[-.3,1.0,.35]];
 for(let i=0;i<WP.length-1;i++)wi.push(...pipe([WP[i],WP[i+1]],.008,4,.1));
@@ -710,7 +711,12 @@ window.openMap=(cx,cy)=>{mp.style.setProperty('--cx',cx+'px');mp.style.setProper
   const ORDER = ['map','aris','armor','nutri','pie','resume','doc','fund','solo','rover','saas','gesture','watch'];
   const COL_HEX = {map:0xff5a36, aris:0xff5a36, armor:0xff5a36, nutri:0xff5a36, pie:0xff5a36, resume:0xff5a36, doc:0xff5a36, fund:0xff5a36, solo:0xff5a36, rover:0xff5a36, saas:0xff5a36, gesture:0xff5a36, watch:0xff5a36};
   const NN = {map:true, nutri:true, resume:true, doc:true, rover:true, gesture:true};   // systems with a neural-network overlay
-  const MOTION = {};
+  const MOTION = {
+    rover: {
+      5: { piv: [-0.9, 1.05, 0.42], swingX: 0.48, freq: 1.85 },
+      10: { piv: [1.12, 0.2, 0], spinZ: -5.5 }
+    }
+  };
   const lineIn  = new T.LineBasicMaterial({color:INK, transparent:true, opacity:0.5});
   const assemblies = [];
 
@@ -1248,7 +1254,15 @@ window.openMap=(cx,cy)=>{mp.style.setProperty('--cx',cx+'px');mp.style.setProper
           (climbingFigure ? 0.85 + climb * 1.02 + Math.sin(time * 7) * 0.035 : pt.basePos.y) + pt.e.y * exScale,
           (climbingFigure ? 1.22 : pt.basePos.z) + pt.e.z * exScale
         );
-        pt.line.rotation.set(0, 0, 0);
+        if(pt.mot && !reduce){
+          pt.line.rotation.set(
+            pt.mot.swingX ? Math.sin(time * (pt.mot.freq || 1.85)) * pt.mot.swingX : 0,
+            0,
+            pt.mot.spinZ ? time * pt.mot.spinZ : 0
+          );
+        } else {
+          pt.line.rotation.set(0, 0, 0);
+        }
         const isOn = hasActive && pt.idx === activeIdx;
         const flick = pt.accent ? 0.85 + 0.15*Math.sin(time*6 + pt.e.x*9) : 1;
         const baseOp = isOn ? 1 : (hasActive ? 0.28 : (pt.accent ? 0.96 : 0.56) * flick);
