@@ -31,7 +31,7 @@ const dial=(cx,cy,cz,r,ticks,ax='z',a0=Math.PI*.8,a1=Math.PI*2.2)=>{const o=[...
 const needle=(cx,cy,cz,r,a,ax='z')=>[sg([cx,cy,cz],mp(ax,cx,cy,cz,Math.cos(a)*r,0,Math.sin(a)*r)),...circ(cx,cy,cz,r*.1,8,ax)];
 
 const M=(()=>{
-const P=(n,hot,s,a)=>({n,hot:!!hot,s,a:a||null});
+const P=(n,hot,s,a,x)=>({n,hot:!!hot,s,a:a||null,x:x||''});
 const M={};
 M.map={title:'Microservice Mapper',desc:'Finds the root cause in a tangle of containers by learning the call graph over SSH, with nothing installed on the host.',r:3.5,ctr:[0,.5,0],yaw:.6,pit:.5,build(){
 const N=[[-1.7,-1],[0,-1.5],[1.7,-.9],[-1.2,.8],[.55,.5],[1.8,1.2]],top=i=>[N[i][0],.34,N[i][1]],cont=[],rc=[],edge=[],fl=[];
@@ -279,6 +279,151 @@ wrap('solo',r=>{const nb=[...rect(.95,.05,-1,.8,.6),...rect(1.75,.05,-1,.8,.6),.
 wrap('map',r=>{const rt=[...box(2.4,.12,2.6,.8,.14,.5),...cyl(2.1,.35,2.6,.02,.4,6),...cyl(2.4,.35,2.6,.02,.4,6),...cyl(2.7,.35,2.6,.02,.4,6)];for(let i=0;i<5;i++)rt.push(...circ(2.15+i*.15,.2,2.86,.015,6));const up=[...box(3,.2,2.6,.9,.4,.6),...rect(3,.41,2.6,.8,.5),...box(3,.2,2.91,.3,.1,.02),...text(3,.42,2.6,.5,2,.1,3)];r.parts.push(P('Firewall router with antennas',0,rt,[2.4,.8,2.6]),P('UPS power backup',0,up,[3,.6,2.6]))});
 wrap('aris',r=>{const gp=[...cyl(2.2,.15,-.8,.2,.1,18),...circ(2.2,.2,-.8,.14,14),...sphere(2.2,.2,-.8,.14,2,6)],lr=[...pipe([[1.58,2.3,-.25],[1.58,3.1,-.25]],.01,6,.15),...circ(1.58,3.1,-.25,.04,8)],fu=[];for(let i=0;i<4;i++)fu.push(...box(-.95+i*.14,.19,.65,.08,.06,.06),...cyl(-.95+i*.14,.2,.7,.02,.06,6));r.parts.push(P('GPS puck antenna',0,gp,[2.2,.5,-.8]),P('Lightning rod',0,lr,[1.58,3.2,-.25]),P('Fuse and relay row',0,fu,[-.8,.35,.67]))});
 wrap('armor',r=>{const dp=[...box(2.8,.3,-2.6,.8,.5,.6),...rectV(2.8,.3,-2.29,.5,.3),sg([2.8,.2,-2.28],[2.8,.4,-2.28]),sg([2.7,.3,-2.28],[2.9,.3,-2.28]),...cyl(2.8,.65,-2.6,.12,.2,10),...sphere(2.8,.8,-2.6,.12,3,6)],ct=[...rectV(2.2,2.4,-2.6,1.4,1.1)];for(let i=0;i<3;i++)ct.push(...rectV(2.2,2.7-i*.3,-2.59,1.25,.24),...circ(1.7,2.7-i*.3,-2.58,.07,8,'z'),...textV(2.3,2.7-i*.3,-2.58,.7,2,.07,i+3));r.parts.push(P('Emergency dispatch beacon',1,dp,[2.8,1,-2.6]),P('SOS contact list',0,ct,[2.2,3.1,-2.6]))});
+
+/* ---------- CORE 10 · Trash-Collecting Rover ---------- */
+M.rover={title:'Trash-Collecting Rover',desc:'A tracked rover with a pendulum ESP32-CAM that swings toward trash, a 6-DOF arm that tracks the target, and a front brush that sweeps trash into a front bin.',r:3.9,ctr:[.5,.95,0],yaw:.6,pit:.42,build(){
+const trk=z=>{const o=[...circ(-.7,.26,z,.26,20,'z'),...circ(.7,.26,z,.26,20,'z'),...circ(-.7,.26,z,.1,10,'z'),...circ(.7,.26,z,.1,10,'z'),...circ(.7,.26,z,.2,12,'z')];
+for(const d of[-.15,.15])o.push(sg([-.7,.52,z+d],[.7,.52,z+d]),sg([-.7,0,z+d],[.7,0,z+d]),...circ(.7,.26,z+d,.26,12,'z',-Math.PI/2,Math.PI/2),...circ(-.7,.26,z+d,.26,12,'z',Math.PI/2,Math.PI*1.5));
+for(let x=-.7;x<=.71;x+=.1)o.push([x,.52,z-.15,x,.52,z+.15],[x,0,z-.15,x,0,z+.15]);return o};
+const pcb=(x,y,z,w,d)=>{const o=[...box(x,y,z,w,.06,d)];for(let i=0;i<6;i++){const zz=z-d/2+d*(i+.5)/6;o.push(sg([x-w/2+.05,y+.035,zz],[x+w/2-.05,y+.035,zz]))}for(let i=0;i<4;i++){const xx=x-w/2+w*(i+.5)/4;o.push(sg([xx,y+.035,z-d/2+.05],[xx,y+.035,z+d/2-.05]))}return o};
+const chip=(x,y,z,s)=>[...box(x,y+.09,z,s,.07,s),...pins(x-s/2,y+.05,z-s/2+.02,Math.floor(s/.05),0,.05,.04)];
+const ch=[...box(0,.4,0,2,.3,1),...box(0,.4,0,1.9,.26,.9),...rect(0,.56,0,1.9,1),...trk(.72),...trk(-.72),...cyl(.7,.26,0,.04,1.5,8,{ax:'z'}),...cyl(-.7,.26,0,.04,1.5,8,{ax:'z'}),...box(1.04,.3,0,.07,.18,.5),...cyl(1.08,.3,-.15,.05,.06,10,{ax:'x'}),...cyl(1.08,.3,.15,.05,.06,10,{ax:'x'})];
+for(let x=-.9;x<=.91;x+=.15)ch.push(sg([x,.56,-.45],[x,.56,.45]));
+const ctl=[...pcb(0,.62,.2,.66,.5),...box(-.05,.8,.22,.36,.16,.3),...box(-.05,.9,.22,.26,.02,.22),...pins(-.22,.65,-.04,8,.07,0,.08),...pins(-.22,.65,.44,8,.07,0,.08),...chip(.2,.65,.12,.12),...chip(.2,.65,.34,.12),...cyl(-.3,.7,.42,.03,.04,8)];
+const pca=[...pcb(0,.62,-.3,.66,.36),...chip(-.2,.65,-.3,.14),...box(-.05,.78,-.3,.2,.1,.18)];
+for(let k=0;k<6;k++)pca.push(...pins(-.28+k*.1,.68,-.46,3,0,.05,.14));
+const wr=[...pipe([[-.25,.82,-.3],[-.1,1.0,-.05],[.5,1.02,-.02],[.95,.8,-.1]],.012,5,.1),...pipe([[-.15,.82,-.3],[-.02,1.08,-.1],[.6,1.12,-.05],[.95,.88,-.12]],.012,5,.1),...pipe([[-.05,.82,-.3],[.06,1.04,-.18],[.7,1.0,-.16],[.95,.84,-.16]],.012,5,.1)];
+const drv=[];[[.5,.22],[.5,-.22]].forEach(([x,z])=>drv.push(...pcb(x,.62,z,.36,.4),...fins(x,.74,z,.3,.14,.3,6),...pins(x-.13,.66,z-.2,4,.09,0,.08)));
+const pw=[...box(-.6,.7,-.25,.5,.25,.5),...box(-.6,.84,-.25,.46,.02,.46),...chip(-.6,.84,-.25,.3),...pcb(-.6,.92,.25,.4,.26),...cyl(-.5,.98,.25,.08,.08,10),...cyl(-.8,.87,.12,.02,.07,6),...cyl(-.4,.87,.38,.02,.07,6)];
+const P0=[-.9,1.05,.42],L=.9,A=.4,tp=[P0[0],P0[1]+L*Math.cos(A),P0[2]+L*Math.sin(A)];
+const arc=[];for(let t=-.7;t<=.7001;t+=.07)arc.push([P0[0],P0[1]+L*Math.cos(t),P0[2]+L*Math.sin(t)]);
+const pend=[...box(-.9,.6,.42,.22,.08,.22),...cyl(-.9,.8,.42,.045,.5,10,{rings:1}),...sphere(-.9,1.05,.42,.07,3,5),...circ(-.9,1.05,.42,.1,12,'x'),...tl(P0,tp,.03,.03,6,2),...box(tp[0],tp[1],tp[2],.16,.2,.22),...box(tp[0]-.02,tp[1],tp[2],.22,.06,.24),...cyl(tp[0]+.1,tp[1],tp[2],.06,.08,12,{ax:'x'}),...circ(tp[0]+.15,tp[1],tp[2],.065,12,'x'),...circ(tp[0],tp[1],tp[2],.15,14,'x'),...poly(arc)];
+const B=[.95,.62,0],S=[1.0,1.0,0],E=[1.45,1.35,0],W=[1.95,.9,0],G=[2.35,.3,0];
+const arm=[...cyl(B[0],.58,0,.2,.1,18,{rings:1}),...box(B[0],.68,0,.24,.12,.24),...tl(B,S,.07,.07,8,2),...box(S[0],S[1],0,.2,.2,.26),...circ(S[0],S[1],.13,.09,14,'z'),...tl(S,E,.065,.05,8,5),...box(E[0],E[1],0,.18,.18,.24),...circ(E[0],E[1],.13,.09,14,'z'),...tl(E,W,.05,.04,8,5),...box(W[0],W[1],0,.16,.16,.22),...circ(W[0],W[1],.12,.08,12,'z'),...tl(W,G,.04,.035,8,3),...cyl(W[0],W[1],0,.1,.12,12,{ax:'x'}),...pipe([[B[0],.7,.14],[S[0],S[1],.14],[E[0],E[1],.14],[W[0],W[1],.14]],.012,5,.15)];
+const grip=[...box(G[0],G[1]+.02,0,.16,.1,.22),...tl([G[0],G[1],.08],[G[0]-.05,.1,.1],.02,.015,6,2),...tl([G[0],G[1],-.08],[G[0]-.05,.1,-.1],.02,.015,6,2)];
+const TG=[2.35,.1,0];
+const trash=[...sphere(TG[0]+.32,.12,.1,.1,3,6),...sphere(TG[0]+.6,.12,-.1,.1,3,6),...cyl(TG[0],TG[1],0,.09,.18,14),...circ(TG[0],TG[1]+.09,0,.09,14),...circ(TG[0],TG[1]-.09,0,.09,14),...circ(TG[0],TG[1]+.04,0,.04,8)];
+const yolo=[...box(TG[0],.12,0,.46,.46,.46),...rectV(TG[0],.5,0,.5,.12),...textV(TG[0],.5,.01,.4,1,.1,3),sg([TG[0],.12,-.2],[TG[0],.12,.2]),sg([TG[0]-.2,.12,0],[TG[0]+.2,.12,0])];
+const BR=[1.12,.2,0];const bin=[...box(.35,.7,0,.95,.5,.75),...box(.35,.8,0,.85,.42,.65),...fins(.35,.72,0,.9,.45,.7,5),...box(.35,.98,0,.95,.04,.75),...rectV(.35,1.1,.37,.95,.28),...cyl(-.07,1.2,.38,.02,.12,6,{ax:'z'})];const brush=[...cyl(BR[0],BR[1],0,.2,1.0,16,{ax:'z',rings:3}),...box(BR[0]+.02,BR[1]+.25,0,.12,.18,1.1)];for(let i=0;i<12;i++){const a=i/12*T,x=BR[0]+Math.cos(a)*.2,y=BR[1]+Math.sin(a)*.2,x2=BR[0]+Math.cos(a)*.36,y2=BR[1]+Math.sin(a)*.36;for(const z of[-.45,-.15,.15,.45])brush.push([x,y,z,x2,y2,z])}
+const data=[tp,P0,[-.4,.8,.1],[0,.82,-.1],[.95,.7,0],S,E,W,G];
+const motion=[TG,[1.6,.2,0],[BR[0],BR[1],0],[.35,.9,0]];
+return{parts:[
+P('Chassis, deck and bumper',0,ch,[-.5,.1,.85],'Tracked chassis with treads and a deck carries the rover, and an ultrasonic bumper guards the front.'),
+P('Battery pack and buck converter',0,pw,[-.6,.7,-.45],'A cell pack powers everything, and a buck converter steps it down for the ESP32 and servos.'),
+P('Main ESP32 controller board',0,ctl,[0,.82,.45],'The main ESP32 board runs the control loop and sends commands to the drivers and servo board.'),
+P('Motor drivers, two boards',0,drv,[.5,.85,.4],'Two driver boards with heatsinks turn ESP32 commands into left and right track speed.'),
+P('Servo driver and split pins',0,pca.concat(wr),[0,.85,-.55],'A servo driver board splits control into one 3-pin header per servo, so each joint is driven alone.'),
+P('ESP32-CAM on swing pendulum',1,pend,[tp[0],tp[1]+.15,tp[2]],'The ESP32-CAM hangs on a pendulum that swings left or right toward the trash, clear of the arm.'),
+P('YOLO detection box',1,yolo,[TG[0],.5,0],'The optimised YOLO model draws a box around the trash it finds and sets the arm target.'),
+P('6-DOF robot arm',1,arm,[E[0],E[1]+.1,0],'Six joints (base, shoulder, elbow, wrist pitch, wrist roll, gripper) move to follow the target.'),
+P('Gripper and target trash',0,grip.concat(trash),[G[0],G[1]+.05,0],'The gripper closes on the can-like target and lifts it off the ground.'),
+P('Front collection bin',1,bin,[.35,1.2,0],'An open bin at the front collects whatever the brush sweeps up off the floor.'),
+P('Rotating front brush',1,brush,[BR[0],BR[1]+.3,0],'A motor-driven rotating brush at the front sweeps trash up off the floor and into the bin.')],
+flows:[{pts:data,sp:.2,n:3,hot:1},{pts:motion,sp:.18,n:3,hot:1}],
+rings:[{c:[TG[0],.1,0],r0:.1,r1:.5,per:1.8,ax:'y'},{c:[BR[0],BR[1],0],r0:.2,r1:.5,per:.9,ax:'z'}]}}};
+
+/* ---------- BONUS 2 · Hand-Gesture PC Control ---------- */
+M.gesture={title:'Hand-Gesture PC Control',desc:'A webcam tracks 21 hand landmarks with MediaPipe, and PyAutoGUI turns pinches and swipes into cursor moves, clicks and scrolls.',r:3.5,ctr:[0,1,0],yaw:.55,pit:.42,build(){
+const Hd={w:[0,.6],t:[[-.2,.75],[-.3,.95],[-.3,1.18],[-.25,1.42]],i:[[-.12,1.05],[-.11,1.3],[-.1,1.48],[-.1,1.62]],m:[[.05,1.08],[.05,1.36],[.05,1.56],[.05,1.7]],r:[[.2,1.03],[.2,1.28],[.2,1.46],[.2,1.58]],p:[[.33,.95],[.34,1.15],[.34,1.28],[.34,1.38]]},Z=.8,L=a=>[a[0],a[1],Z];
+const hand=[],all=[Hd.w,...Hd.t,...Hd.i,...Hd.m,...Hd.r,...Hd.p];all.forEach(a=>hand.push(...circ(a[0],a[1],Z,.04,8,'z')));
+[[Hd.w,...Hd.t],[Hd.w,Hd.i[0]],Hd.i,[Hd.i[0],Hd.m[0]],Hd.m,[Hd.m[0],Hd.r[0]],Hd.r,[Hd.r[0],Hd.p[0]],Hd.p,[Hd.w,Hd.p[0]]].forEach(ch=>{for(let k=0;k<ch.length-1;k++)hand.push(...tl(L(ch[k]),L(ch[k+1]),.03,.027,6,1))});
+[[-.5,.5],[.5,.5],[.5,1.8],[-.5,1.8]].forEach(([x,y])=>{const sx=x<0?1:-1,sy=y<1?1:-1;hand.push(sg([x,y,Z],[x+sx*.15,y,Z]),sg([x,y,Z],[x,y+sy*.15,Z]))});
+const desk=[...box(0,-.05,-.2,4.4,.1,2.8),...box(-2,-.6,-1.4,.12,1,.12),...box(2,-.6,-1.4,.12,1,.12),...box(-2,-.6,1,.12,1,.12),...box(2,-.6,1,.12,1,.12),...box(0,1.3,-1.2,2.5,1.4,.1),...rectV(0,1.3,-1.14,2.3,1.2),...cyl(0,.35,-1.2,.06,.7,8,{rings:2}),...box(0,.03,-1.1,.7,.05,.4),...box(0,.08,.35,1.6,.05,.5)];
+for(let j=1;j<4;j++)desk.push(sg([-.8,.11,.1+j*.12],[.8,.11,.1+j*.12]));for(let i=1;i<12;i++)desk.push(sg([-.8+i*.133,.11,.1],[-.8+i*.133,.11,.6]));
+const wc=[...box(0,2.1,-1.18,.4,.14,.1),...cyl(0,2.1,-1.1,.05,.04,14,{ax:'z'}),...circ(0,2.1,-1.08,.07,14,'z'),...circ(.14,2.1,-1.1,.015,6,'z'),...box(0,2.02,-1.2,.2,.04,.1)];
+const fr=[...rectV(0,1.2,Z,2,1.6)];[[-1,.4],[1,.4],[1,2],[-1,2]].forEach(([x,y])=>fr.push(sg([0,2.1,-1.1],[x,y,Z])));
+const mp2=[];for(let i=0;i<5;i++){const s=1.2-i*.2,x=-2.6+i*.3;mp2.push(...box(x,1.3,.2,.06,s,s),...rectX(x+.04,1.3,.2,s*.8,s*.8));if(i)mp2.push(sg([x-.3,1.3+(1.2-(i-1)*.2)/2,.2+(1.2-(i-1)*.2)/2],[x,1.3+s/2,.2+s/2]),sg([x-.3,1.3-(1.2-(i-1)*.2)/2,.2-(1.2-(i-1)*.2)/2],[x,1.3-s/2,.2-s/2]))}for(let k=0;k<7;k++)mp2.push(...circ(-1.2,.8+k*.14,.2,.04,8,'x'));
+const cur=[...rectV(0,1.3,-1.13,2.3,1.2),...poly([[.3,1.3,-1.12],[.3,.95,-1.12],[.4,1.05,-1.12],[.5,.9,-1.12],[.57,.95,-1.12],[.47,1.1,-1.12],[.6,1.1,-1.12]],1),...rectV(1.05,1.3,-1.12,.08,1.1),...box(1.05,1.45,-1.11,.08,.3,.02),...rectV(-.6,1.65,-1.12,.9,.3),...textV(-.8,1.65,-1.11,.6,3,.07,3),...rectV(-.4,1.0,-1.12,1,.5)];
+const pc=[sg([-.25,1.42,Z],[-.1,1.62,Z]),sg([-.27,1.4,Z],[-.27,1.45,Z]),sg([-.08,1.6,Z],[-.08,1.65,Z]),...circ(-.17,1.52,Z,.1,12,'z'),...circ(-.17,1.52,Z,.16,16,'z',0,Math.PI)];
+const ms=[...bloft([[1.95,.12,.03,.1],[1.8,.13,.05,.14],[1.6,.13,.05,.15],[1.4,.12,.03,.1]]),sg([1.65,.18,0],[1.9,.18,0]),sg([1.78,.18,-.14],[1.78,.18,.14]),...cyl(1.75,.19,0,.025,.05,8,{ax:'x'}),...pipe([[1.4,.1,0],[1,.08,-.5],[.2,.06,-1]],.012,5,.1)];
+return{parts:[
+P('Desk and monitor',0,desk,[2.1,.3,-1.2],'A desk setup: monitor, stand and keyboard, with no mouse touch needed for the gesture control.'),
+P('Webcam',0,wc,[0,2.45,-1.2],'A standard webcam on the monitor top is the only sensor; it watches the hand in front of the screen.'),
+P('Hand and 21 landmarks',1,hand,[.6,1.9,Z],'MediaPipe finds 21 landmarks on the hand, wrist to fingertips, in every camera frame.'),
+P('Camera view frustum',0,fr,[1,.4,Z],'The webcam sees a pyramid of space; the hand has to stay inside it to be tracked.'),
+P('MediaPipe hand model',0,mp2,[-2.3,2,.2],'A small neural network turns each camera frame into hand landmark positions, on the PC.'),
+P('Pinch distance',0,pc,[-.5,1.9,Z],'The distance between thumb tip and index tip decides a click or a scroll.'),
+P('On-screen cursor and scroll',1,cur,[.3,1.9,-1.12],'The cursor, clicks and scroll bar on the screen follow the hand with no physical mouse.'),
+P('PyAutoGUI bridge and mouse',0,ms,[1.7,.45,0],'PyAutoGUI sends the computed moves, clicks and scrolls to the operating system as mouse input.')],
+flows:[{pts:[[0,2.1,-1.1],[0,1.4,Z]],sp:.3,n:3},{pts:[[-.5,1.3,Z],[-1.2,1.3,.5],[-2,1.3,.2]],sp:.25,n:3},{pts:[[-2.4,1.3,.2],[-1.5,2.4,-.6],[.3,1.2,-1.1]],sp:.2,n:3,hot:1}],
+rings:[{c:[-.17,1.52,Z],r0:.1,r1:.5,per:1.8,ax:'z'},{c:[.3,1.2,-1.1],r0:.1,r1:.5,per:2.2,ax:'z'}]}}};
+
+/* ---------- BONUS 3 · ESP8266 Wristwatch ---------- */
+M.watch={title:'ESP8266 Wristwatch',desc:'A horizontal smartwatch with a clear case: an ESP8266 board, a small OLED, a LiPo cell, USB-C charging and a strap that runs top and bottom.',r:3.9,ctr:[0,0,0],yaw:.3,pit:.22,build(){
+const cs=[...box(0,0,0,3.0,1.9,.5),...box(0,0,0,2.8,1.7,.4),...box(0,0,.26,2.96,1.86,.03),...cyl(-1.5,.4,.05,.09,.2,12,{ax:'x'}),...circ(-1.6,.4,.05,.06,10,'x'),...cyl(-1.5,-.3,-.05,.06,.2,10,{ax:'x'})];
+[[-1.35,.8],[1.35,.8],[-1.35,-.8],[1.35,-.8]].forEach(([x,y])=>cs.push(...circ(x,y,.27,.05,8,'z')));
+const ol=[...box(.55,0,.3,1.9,1.45,.04),...rectV(.55,0,.33,1.7,1.25),...textV(.55,.2,.34,1.1,1,.1,1),...textV(.55,-.1,.34,.8,1,.08,5),sg([-.3,.52,.34],[1.4,.52,.34]),...box(1.2,.6,.34,.25,.1,.02),sg([-.3,-.25,.34],[1.4,-.25,.34])];
+for(const x of[-.1,.3,.7,1.1])ol.push(...circ(x,-.42,.34,.07,8,'z'));
+const es=[...box(-.85,0,0,.8,1.5,.06),...box(-.85,.3,.07,.55,.5,.1),...box(-.85,.3,.13,.4,.3,.02),...box(-.85,.6,.07,.55,.06,.1),...pins(-1.2,.03,-.6,9,0,.13,.06),...pins(-.5,.03,-.6,9,0,.13,.06),...box(-.6,.07,-.3,.22,.1,.22),...box(-.6,.07,.25,.22,.1,.22),...cyl(-.55,-.45,.05,.13,.05,12,{ax:'z'})];
+const bt=[...box(.35,0,-.12,2.3,1.45,.14),...box(.35,0,-.12,2.2,1.35,.14),...box(-.5,0,-.12,.6,.3,.14)];
+const usb=[...box(-1.45,-.55,0,.15,.2,.26),...box(-1.5,-.55,0,.03,.14,.2),...pipe([[-1.37,-.55,0],[-1.1,-.55,-.1],[-.85,-.1,.05]],.012,5,.1)];
+const imu=[...box(-.2,-.5,.1,.25,.2,.08),...circ(-.2,-.5,.15,.05,6,'z'),...pins(-.3,-.55,.14,3,.1,0,.04)];
+const vib=[...cyl(.2,-.8,.05,.12,.12,12,{ax:'z'}),...circ(.2,-.8,.11,.05,8,'z')];
+const st=[...box(0,2.0,-.02,1.3,2.1,.06),...box(0,-2.0,-.02,1.3,2.1,.06)];
+for(let i=0;i<4;i++){st.push(sg([-.6,1.25+i*.45,.04],[.6,1.5+i*.45,.04]),sg([-.6,-2.75+i*.45,.04],[.6,-2.5+i*.45,.04]),...circ(0,-2.5+i*.25,.04,.04,6,'z'))}
+st.push(...box(0,2.85,.05,1.6,.3,.1),...rectV(0,2.85,.08,1.4,.22));
+const back=[...box(0,0,-.27,2.9,1.8,.04),...circ(.2,0,-.3,.4,24,'z'),...circ(.2,0,-.3,.25,18,'z'),...circ(-1.2,.8,-.3,.05,8,'z')];
+const data=[[-.85,.3,.1],[-.25,.2,.2],[.55,.2,.34]],power=[[-1.5,-.55,0],[-.85,-.1,.05],[.35,-.1,-.12]];
+return{parts:[
+P('Case and buttons',0,cs,[1.4,.9,.25],'A clear rectangular case holds the stack, with a side button and corner screws.'),
+P('OLED display',1,ol,[.55,.2,.34],'The small OLED shows the time, date, battery and a row of notification icons.'),
+P('ESP8266 module and PCB',1,es,[-.85,.6,.1],'The ESP8266 runs the watch firmware, keeps time over Wi-Fi and drives the display.'),
+P('LiPo battery',0,bt,[1.0,-.7,-.12],'A flat LiPo cell powers the whole watch for a day or more.'),
+P('USB-C charger board',0,usb,[-1.5,-.55,0],'A charger board takes power from a USB-C cable and charges the battery safely.'),
+P('IMU motion sensor',0,imu,[-.2,-.5,.15],'An accelerometer and gyro detect wrist raises and steps.'),
+P('Vibration motor',0,vib,[.2,-.8,.11],'A tiny eccentric motor buzzes the wrist for alerts.'),
+P('Strap and buckle',0,st,[0,3.0,0],'A strap runs over the top and bottom of the case, closed by a buckle.'),
+P('Back cover and sensor',0,back,[-1.2,.8,-.3],'The back plate holds the charging pads and a skin-contact sensor ring.')],
+flows:[{pts:data,sp:.3,n:3,hot:1},{pts:power,sp:.2,n:2}],
+rings:[{c:[-.85,.3,.1],r0:.2,r1:1,per:2.2,ax:'z'}]}}};
+
+const wrap2=(k,f)=>{const b=M[k].build;M[k].build=()=>{const r=b();f(r);return r}};
+wrap2('rover',r=>{
+const pin=r.parts.findIndex(p=>p.n.startsWith('Servo driver'));
+if(pin>=0){
+const x0=0,y0=.62,z0=-.3,pcb=[...box(x0,y0,z0,.7,.07,.4),...rect(x0,y0+.04,z0,.6,.32)];
+for(let i=0;i<5;i++)pcb.push(sg([x0-.3,y0+.04,z0-.2+i*.1],[x0+.3,y0+.04,z0-.2+i*.1]));
+for(let i=0;i<7;i++)pcb.push(sg([x0-.3+i*.1,y0+.04,z0-.2],[x0-.3+i*.1,y0+.04,z0+.2]));
+pcb.push(...box(x0-.2,y0+.1,z0,.14,.06,.14),...box(x0+.22,y0+.1,z0-.12,.1,.05,.1));
+const headers=[],servoW=[];for(let k=0;k<6;k++){const hx=x0-.27+k*.108;
+headers.push(...pins(hx,y0+.035,z0-.22,3,0,.0,.11));
+for(let p=0;p<3;p++)headers.push(...box(hx,y0+.07,z0-.22+p*.055,.02,.07,.02));
+servoW.push(...pipe([[hx,y0+.1,z0-.22],[hx+(k%2?.15:-.15),.9+.08*k,z0-.3+(k*.03)],[.95-.1*k,.3+.06*k,-.05+k*.04]],.009,4,.12));
+}
+r.parts[pin]=P('PWM Servo Driver Board',0,pcb.concat(headers,servoW),[x0,y0+.12,z0-.45],'A dedicated PWM servo driver board splits control into a 3-pin header for each of the six joints.');
+}
+const wi=[],WP=[[-.4,.78,.1],[-.1,.78,-.05],[.3,.65,0],[.5,.6,-.15],[-.6,.9,-.25],[-.3,1.0,.35]];
+for(let i=0;i<WP.length-1;i++)wi.push(...pipe([WP[i],WP[i+1]],.008,4,.1));
+r.parts.push(P('Internal wiring harness',0,wi,[-.1,.95,.1],'Signal and power wires route between the controller, drivers and servo board.'));
+const scr=[...box(0,.42,.5,.3,.1,.03),...rect(0,.42,.52,.24,.08),...text(0,.43,.53,.2,1,.06,2),...pins(-.1,.38,.46,4,.07,0,.03)];
+r.parts.push(P('Status OLED screen',0,scr,[0,.5,.5],'A small status screen on the deck shows battery level and pickup count.'));
+const ant=[...cyl(-.9,.9,-.4,.015,.5,6,{rings:2}),...circ(-.9,1.15,-.4,.04,8)];
+r.parts.push(P('Wi-Fi antenna',0,ant,[-.9,1.2,-.4],'An external antenna gives the ESP32 a stronger link back to its base station.'));
+});
+wrap2('gesture',r=>{
+const cbl=[...pipe([[0,2.05,-1.15],[0,1.6,-.6],[0,1.0,-.1]],.012,5,.15)];
+r.parts.push(P('USB cable to PC',0,cbl,[0,1.6,-.6],'A USB cable carries the raw camera stream from the webcam into the PC.'));
+const hub=[...box(1.6,.2,.4,.3,.06,.2),...circ(1.68,.24,.47,.02,6,'z'),...circ(1.52,.24,.47,.02,6,'z'),...pipe([[1.6,.23,.5],[1.5,.4,.6]],.01,4,.08)];
+r.parts.push(P('USB hub',0,hub,[1.6,.3,.5],'A small hub keeps the webcam and keyboard connected over one port.'));
+const kb=[...box(.2,.07,.4,1.4,.04,.45)];for(let i=0;i<10;i++)for(let j=0;j<4;j++)kb.push(...rect(-.4+i*.15,.1,.25+j*.1,.1,.07));
+r.parts.push(P('Keyboard',0,kb,[.2,.15,.6],'The keyboard stays for typing; gestures replace the mouse, not the keys.'));
+const nails=[];const tips=[[-.1,1.62],[-.1,1.3],[.05,1.56],[.2,1.46],[.34,1.28]];tips.forEach(([x,y])=>nails.push(...circ(x,y,.82,.015,6,'z')));
+r.parts.push(P('Fingertip markers',1,nails,[0,1.65,.82],'Each fingertip is a tracked landmark the model watches for a pinch or a swipe.'));
+});
+wrap2('watch',r=>{
+const sp=[...cyl(-.55,-.5,.08,.08,.04,16,{ax:'z'})];for(let i=1;i<5;i++)sp.push(...circ(-.55,-.5,.08+i*.008,.08-i*.012,10,'z'));
+r.parts.push(P('Speaker',0,sp,[-.55,-.5,.08],'A tiny speaker on the back gives the watch an audible alert alongside the vibration motor.'));
+const xt=[...box(-.65,.75,.1,.1,.06,.05),...pins(-.65,.72,.08,2,.1,0,.03)];
+r.parts.push(P('Crystal oscillator',0,xt,[-.65,.8,.1],'A crystal oscillator keeps the ESP8266 clock accurate for timekeeping.'));
+const btn=[...cyl(1.55,.5,.1,.04,.12,10,{ax:'x'}),...cyl(1.55,-.5,.1,.04,.12,10,{ax:'x'}),...cyl(1.55,0,.1,.04,.18,10,{ax:'x'})];
+r.parts.push(P('Side buttons',0,btn,[1.55,.5,.1],'Three side buttons select modes, confirm and scroll through watch faces.'));
+const ant=[...pipe([[-1.3,.5,.05],[-1.55,.75,.05],[-1.35,.95,.05]],.012,5,.1)];
+r.parts.push(P('Wi-Fi antenna trace',0,ant,[-1.45,.85,.05],'A printed antenna trace keeps the ESP8266 synced to network time over Wi-Fi.'));
+const wv=[];for(let r2=0;r2<2;r2++)for(let i=0;i<10;i++){const y0=1.2+r2*2.05,x0=-.6+i*.13;wv.push(sg([x0,y0,.045],[x0+.07,y0+(i%2?.06:-.06),.045]))}
+r.parts.push(P('Strap weave texture',0,wv,[0,2.9,.045],'A woven texture on the strap adds grip and the look of ballistic nylon.'));
+const sc=[];[[-1.3,.78],[1.3,.78],[-1.3,-.78],[1.3,-.78]].forEach(([x,y])=>sc.push(...cyl(x,y,.27,.025,.08,8,{ax:'z'})));
+r.parts.push(P('Corner screws',0,sc,[1.3,.78,.27],'Four corner screws clamp the clear front and back shells to the frame.'));
+});
 /* ---- renderer ---- */
 
 const sourceModels=M, adapted={};
@@ -305,7 +450,7 @@ Object.entries(sourceModels).forEach(([sourceKey,entry])=>{
       p.s.forEach(q=>{x+=q[0]+q[3];y+=q[1]+q[4];z+=q[2]+q[5]});
       const anchor=[x/(2*n||1),y/(2*n||1),z/(2*n||1)];
       const d=[anchor[0]-ctr[0],anchor[1]-ctr[1]+.4,anchor[2]-ctr[2]],len=Math.hypot(...d)||1;
-      return {n:p.n,c:(p.hot ?? p.c)?1:0,s:p.s,a:anchor,e:d.map(v=>v/len*1.1)};
+      return {n:p.n,c:(p.hot ?? p.c)?1:0,s:p.s,a:anchor,e:d.map(v=>v/len*1.1),x:p.x||''};
     });
     return {r:sourceKey==='nutri'?4.15:entry.r,ctr,cam:{yaw:entry.yaw,pit:entry.pit},parts,
       flows:(data.flows||[]).map(f=>({...f,c:f.c==null?(f.hot?1:0):f.c})),
@@ -568,9 +713,9 @@ window.openMap=(cx,cy)=>{mp.style.setProperty('--cx',cx+'px');mp.style.setProper
   }
 
   /* ---------- XR models, animated with per-system colors & moving parts ---------- */
-  const ORDER = ['map','aris','armor','nutri','saas','resume','doc','fund','solo','pie'];
-  const COL_HEX = {map:0xff5a36, aris:0xff5a36, armor:0xff5a36, nutri:0xff5a36, saas:0xff5a36, resume:0xff5a36, doc:0xff5a36, fund:0xff5a36, solo:0xff5a36, pie:0xff5a36};
-  const NN = {map:true, nutri:true, resume:true, doc:true};   // systems with a neural-network overlay
+  const ORDER = ['map','aris','armor','nutri','pie','resume','doc','fund','solo','rover','saas','gesture','watch'];
+  const COL_HEX = {map:0xff5a36, aris:0xff5a36, armor:0xff5a36, nutri:0xff5a36, pie:0xff5a36, resume:0xff5a36, doc:0xff5a36, fund:0xff5a36, solo:0xff5a36, rover:0xff5a36, saas:0xff5a36, gesture:0xff5a36, watch:0xff5a36};
+  const NN = {map:true, nutri:true, resume:true, doc:true, rover:true, gesture:true};   // systems with a neural-network overlay
   const MOTION = {};
   const lineIn  = new T.LineBasicMaterial({color:INK, transparent:true, opacity:0.5});
   const assemblies = [];
@@ -612,7 +757,7 @@ window.openMap=(cx,cy)=>{mp.style.setProperty('--cx',cx+'px');mp.style.setProper
       line.userData.key = key;
       line.userData.base = partMat.opacity;
       group.add(line);
-      return {line, mat: partMat, basePos: new T.Vector3(piv[0], piv[1], piv[2]), e: new T.Vector3(p.e[0], p.e[1], p.e[2]), accent: !!p.c, anchor: p.a, mot, idx};
+      return {line, mat: partMat, basePos: new T.Vector3(piv[0], piv[1], piv[2]), e: new T.Vector3(p.e[0], p.e[1], p.e[2]), accent: !!p.c, anchor: p.a, mot, idx, x: p.x || ''};
     });
 
     // Live paths: follow explicit m.flows polylines so packets ride the actual API/network links
@@ -843,7 +988,7 @@ window.openMap=(cx,cy)=>{mp.style.setProperty('--cx',cx+'px');mp.style.setProper
     a.selectedIdx = idx;
     if(list) [...list.children].forEach((c,k)=>c.classList.toggle('is-selected', k === idx));
     const pt = a.parts[idx];
-    const expl = (window.XR_EXPL && window.XR_EXPL[key] && window.XR_EXPL[key][idx]) || 'Component of the ' + key.toUpperCase() + ' architecture.';
+    const expl = (window.XR_EXPL && window.XR_EXPL[key] && window.XR_EXPL[key][idx]) || pt.x || 'Component of the ' + key.toUpperCase() + ' architecture.';
     box.innerHTML = '';
     const head = document.createElement('div'); head.className = 'se-head';
     const kEl = document.createElement('span'); kEl.className = 'se-k'; kEl.textContent = 'Part ' + (idx + 1) + ' of ' + a.parts.length;

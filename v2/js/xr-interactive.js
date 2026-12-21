@@ -103,7 +103,7 @@ pie:[
 window.XR_EXPL=EXPL;
 for(const k of Object.keys(XR.M)){
   const orig=XR.M[k];
-  XR.M[k]=()=>{const m=orig();m.key=k;m.parts.forEach((p,i)=>{p.x=(EXPL[k]||[])[i]||""});return m};
+  XR.M[k]=()=>{const m=orig();m.key=k;m.parts.forEach((p,i)=>{p.x=p.x||(EXPL[k]||[])[i]||""});return m};
 }
 
 /* style for the explanation panel */
