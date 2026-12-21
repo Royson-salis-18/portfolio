@@ -1024,7 +1024,7 @@ window.openMap=(cx,cy)=>{mp.style.setProperty('--cx',cx+'px');mp.style.setProper
     const exBtn = sec.querySelector('[data-rover-explode]');
     if(exBtn){
       exBtn.addEventListener('click', ()=>{
-        const next = a.manualTarget > 0.5 ? 0 : 1;
+        const next = a.manualTarget > 0.25 ? 0 : 0.48;
         a.manualTarget = next;
         exBtn.textContent = next ? 'Assemble rover' : 'Explode parts';
       });
