@@ -43,12 +43,12 @@ p{margin:0 0 16px;max-width:60ch}
 .label{color:var(--dim);display:block}
 
 
-.progress{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);z-index:7}
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);z-index:7}
 #stage{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
 main{position:relative;z-index:1}
 
 /* Header */
-.top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px max(22px,env(safe-area-inset-left,0px));background:linear-gradient(rgba(7,8,8,.85),transparent)}
+.top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px max(22px,env(safe-area-inset-left,0px));background:rgba(7,8,8,.92)}
 .mark{font-family:'Instrument Serif',serif;font-style:italic;font-size:22px;text-decoration:none}
 nav{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end}
 nav a{color:var(--dim);text-decoration:none;transition:color .3s}
@@ -170,7 +170,7 @@ nav a:hover{color:var(--acc)}
   .rail{display:none}
   .scene{align-items:flex-end;padding-top:100px;padding-bottom:170px}
   .scene.left .panel,.scene.right .panel{margin:0}
-  .panel{background:linear-gradient(transparent,rgba(7,8,8,.94) 30%);padding-top:70px}
+  .panel{background:rgba(7,8,8,.94);padding-top:70px}
   nav a{font-size:10px}nav{gap:12px}
   .mark{font-size:18px}
   .film{left:50%;transform:translateX(-50%);max-width:calc(100% - 32px)}
@@ -187,7 +187,7 @@ nav a:hover{color:var(--acc)}
 .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;transition:transform .4s}
 .nav-links a:hover::after,.nav-links a.on::after{transform:scaleX(1)}
 .nav-links a.on{color:var(--ink)}
-.top{background:linear-gradient(rgba(7,8,8,.92),rgba(7,8,8,.55) 70%,transparent)}
+.top{background:rgba(7,8,8,.92)}
 
 /* Hero card stack: floating 3D cards with your details */
 .stack3d{position:absolute;right:4vw;top:50%;margin-top:-250px;width:min(400px,38vw);height:500px;transform-style:preserve-3d;perspective:1100px;pointer-events:none;z-index:2}

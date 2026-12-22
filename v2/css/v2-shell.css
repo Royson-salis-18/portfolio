@@ -105,17 +105,96 @@ body.light .ver-btn:hover {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   background: transparent;
-  color: var(--dim);
-  border: 1px solid var(--line);
+  color: #070808;
+  border: 1px solid rgba(255,90,54,.3);
   padding: 7px 12px;
   cursor: pointer;
-  transition: border-color 0.25s, color 0.25s, background 0.25s;
+  transition: border-color .15s, color .15s, transform .15s, box-shadow .15s;
+  border-radius: 4px;
 }
 .hero-ver-link:hover {
-  border-color: var(--acc);
-  color: var(--acc);
-  background: rgba(255, 90, 54, 0.08);
+  border-color: #ff5a36;
+  color: #ff5a36;
+  background: rgba(255,90,54,.08);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255,90,54,.2);
 }
+.hero-ver-link:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Version pill & btn: solid orange fill, dark text */
+.ver-pill,
+.ver-btn,
+button[data-open-legacy],
+a[data-open-legacy],
+.hero-ver-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  background: #ff5a36 !important;
+  color: #070808 !important;
+  font: 700 9px/1 "JetBrains Mono", ui-monospace, monospace !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+  padding: 8px 11px !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  transition: background .15s, transform .15s !important;
+}
+.ver-pill:hover,
+.ver-btn:hover,
+button[data-open-legacy]:hover,
+a[data-open-legacy]:hover,
+.hero-ver-link:hover {
+  background: #ff7a55 !important;
+  color: #070808 !important;
+}
+.ver-pill:active,
+.ver-btn:active,
+button[data-open-legacy]:active,
+a[data-open-legacy]:active,
+.hero-ver-link:active {
+  transform: translateY(1px) scale(0.98) !important;
+  background: #ff5a36 !important;
+}
+
+/* Fixed top version buttons */
+.top .ver-pill,
+.top .ver-btn,
+body.light .top .ver-pill,
+body.light .top .ver-btn {
+  display: inline-flex !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  background: #ff5a36 !important;
+  color: #070808 !important;
+  font: 700 9px/1 "JetBrains Mono", ui-monospace, monospace !important;
+}
+.top .ver-btn::after { content: "v1" !important; color: #070808 !important; }
+.top:hover .ver-btn,
+.top:focus-within .ver-btn,
+.top.is-expanded .ver-btn,
+body.light .top:hover .ver-btn,
+body.light .top:focus-within .ver-btn,
+body.light .top.is-expanded .ver-btn {
+  width: 100% !important;
+  flex: 1 1 100% !important;
+  padding: 0 10px !important;
+  color: #070808 !important;
+  font-size: 9px !important;
+}
+.top:hover .ver-btn::after,
+.top:focus-within .ver-btn::after,
+.top.is-expanded .ver-btn::after { content: none !important; }
 
 /* 4. Full-screen Legacy v1.5.3 Archive Overlay */
 .legacy-modal {
@@ -370,15 +449,9 @@ body.light .scene-explain {
 .rig-glow {
   position: absolute;
   inset: -14% -18%;
-  background: radial-gradient(closest-side, rgba(255, 90, 54, 0.22), rgba(255, 90, 54, 0.05) 55%, transparent 75%);
-  filter: blur(18px);
-  animation: rigPulse 5s ease-in-out infinite;
+  background: transparent;
   pointer-events: none;
 }
-@keyframes rigPulse {
-  50% { opacity: 0.55; transform: scale(1.06); }
-}
-
 .sheet {
   position: relative;
   left: auto;
@@ -471,7 +544,7 @@ body.ready .sheet {
   position: relative;
   height: 156px;
   border-bottom: 1px solid var(--line);
-  background: radial-gradient(ellipse at 50% 55%, rgba(255, 90, 54, 0.1), transparent 70%);
+  background: transparent;
 }
 .sh-view.short {
   height: 156px;
@@ -1657,7 +1730,8 @@ body.light .hero-contact-card {
 /* 14. v2.15: Sticky scroll-driven Hero Intro Stage (cards introduce themselves in center before System 01) */
 .hero-stage-track {
   position: relative;
-  height: 300vh;
+  /* Shorter sticky runway: the hero still eases out, but the next section arrives quickly. */
+  height: 160vh;
 }
 .hero-stage-track > #top {
   position: sticky;

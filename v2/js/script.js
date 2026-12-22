@@ -836,6 +836,7 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
   const MOTION = {
     rover: {
       5: { piv: [-0.9, 1.05, 0.42], swingX: 0.48, freq: 1.85 },
+      7: { piv: [0.95, 0.62, 0], swingY: 0.34, swingZ: 0.14, freq: 1.15 },
       10: { piv: [1.75, 0.2, 0], spinZ: -5.5 }
     }
   };
@@ -1149,12 +1150,27 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
     box.hidden = true;
     sec.appendChild(box);
     explainBoxes[key] = box;
-    const exBtn = sec.querySelector('[data-rover-explode]');
+    let exBtn = sec.querySelector('[data-rover-explode], [data-explode-toggle]');
+    if (!exBtn) {
+      let linksWrap = panel.querySelector('.card-links');
+      if (!linksWrap) {
+        linksWrap = document.createElement('div');
+        linksWrap.className = 'card-links';
+        panel.appendChild(linksWrap);
+      }
+      exBtn = document.createElement('button');
+      exBtn.type = 'button';
+      exBtn.setAttribute('data-explode-toggle', '');
+      exBtn.textContent = 'Explode parts';
+      linksWrap.prepend(exBtn);
+    }
     if (exBtn) {
+      exBtn.classList.add('explode-btn');
       exBtn.addEventListener('click', () => {
         const next = a.manualTarget > 0.25 ? 0 : 0.48;
         a.manualTarget = next;
-        exBtn.textContent = next ? 'Assemble rover' : 'Explode parts';
+        exBtn.classList.toggle('is-exploded', !!next);
+        exBtn.textContent = next ? 'Assemble' : 'Explode parts';
       });
     }
   });
@@ -1377,10 +1393,11 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
           (climbingFigure ? 1.22 : pt.basePos.z) + pt.e.z * exScale
         );
         if (pt.mot && !reduce) {
+          const f = pt.mot.freq || 1.85;
           pt.line.rotation.set(
-            pt.mot.swingX ? Math.sin(time * (pt.mot.freq || 1.85)) * pt.mot.swingX : 0,
-            0,
-            pt.mot.spinZ ? time * pt.mot.spinZ : 0
+            pt.mot.swingX ? Math.sin(time * f) * pt.mot.swingX : 0,
+            pt.mot.swingY ? Math.sin(time * f) * pt.mot.swingY : 0,
+            pt.mot.spinZ ? time * pt.mot.spinZ : (pt.mot.swingZ ? Math.sin(time * f * 2) * pt.mot.swingZ : 0)
           );
         } else {
           pt.line.rotation.set(0, 0, 0);
@@ -1562,9 +1579,19 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
   document.body.classList.add('ready');
   document.dispatchEvent(new Event('portfolio:ready'));
 
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
-  }), { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
+  // site-motion.js replaces the CSS reveal with anime.js when it is available.
+  // Resolve the hook at callback time because that script loads after this one.
+  const reveal = (els) => {
+    const hook = window.__portfolioReveal;
+    if (typeof hook === 'function') hook(els);
+    else els.forEach(el => el.classList.add('on'));
+  };
+  const io = new IntersectionObserver(es => {
+    const visible = es.filter(e => e.isIntersecting).map(e => e.target);
+    if (!visible.length) return;
+    reveal(visible);
+    visible.forEach(el => io.unobserve(el));
+  }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.rv,[data-reveal]').forEach(el => io.observe(el));
 
   // Typed joke, starts when it comes into view
@@ -1672,16 +1699,51 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
     opener = document.activeElement;
     const M = XR.M[key]();
     const acc = COL[key] || '#ff5a36';
+    const sec = document.querySelector(`[data-model="${key}"]`);
+    const kicker = sec?.querySelector('.kicker')?.textContent?.trim() || ('Plate · ' + NAME[key]);
+    const lede = sec?.querySelector('.lede')?.textContent?.trim() || '';
+    const desc = sec?.querySelector('p:not(.lede):not(.metric)')?.textContent?.trim() || '';
+    const metric = sec?.querySelector('.metric')?.textContent?.trim() || '';
+    const extLink = sec?.querySelector('.card-links a');
+
     mp.innerHTML =
-      '<button class="mx hb" type="button">Close ✕</button>' +
-      '<p class="mono mut">Plate · ' + NAME[key] + '</p>' +
-      '<h2>' + NAME[key] + '</h2>' +
+      '<div class="mp-head">' +
+        '<div><p class="mono mut" id="pm-kicker"></p><h2>' + NAME[key] + '</h2></div>' +
+        '<div class="mp-head-actions">' +
+          (extLink ? '<a class="hb mp-ext" target="_blank" rel="noopener"></a>' : '') +
+          '<button class="mx hb" type="button">Close ✕</button>' +
+        '</div>' +
+      '</div>' +
       '<div class="mb"><div class="ma">' +
       '<canvas id="pm-3d" aria-label="Interactive 3D model of ' + NAME[key] + '"></canvas>' +
-      '<div class="mono rd">Drag to rotate · tap a number · ' + M.parts.length + ' parts</div>' +
-      '<button type="button" class="xb mono" id="pm-xb">Explode view</button>' +
-      '</div><ol class="co mono" id="pm-list"></ol></div>';
+      '<div class="ma-bar"><div class="mono rd">Drag to rotate · tap a number · ' + M.parts.length + ' parts</div>' +
+      '<button type="button" class="xb mono" id="pm-xb">Explode view</button></div>' +
+      '</div><div class="mp-side">' +
+      '<div class="mp-brief">' +
+        (lede ? '<p class="mp-lede" id="pm-lede"></p>' : '') +
+        (desc ? '<p class="mp-desc" id="pm-desc"></p>' : '') +
+        (metric ? '<p class="mp-metric mono" id="pm-metric"></p>' : '') +
+      '</div>' +
+      '<div class="mp-inspector" id="pm-inspector">' +
+        '<span class="mp-insp-k mono">SELECTED COMPONENT</span>' +
+        '<b id="pm-insp-title">Hover or tap any part (' + M.parts.length + ' total)</b>' +
+        '<p id="pm-insp-body">Highlight a numbered node on the 3D model or pick a part below to inspect its role in the system.</p>' +
+      '</div>' +
+      '<ol class="co mono" id="pm-list"></ol>' +
+      '</div></div>';
 
+    document.getElementById('pm-kicker').textContent = kicker;
+    if (lede) document.getElementById('pm-lede').textContent = lede;
+    if (desc) document.getElementById('pm-desc').textContent = desc;
+    if (metric) document.getElementById('pm-metric').textContent = metric;
+    if (extLink) {
+      const a = mp.querySelector('.mp-ext');
+      a.href = extLink.href;
+      a.textContent = extLink.textContent.trim();
+    }
+
+    const inspTitle = document.getElementById('pm-insp-title');
+    const inspBody = document.getElementById('pm-insp-body');
     const list = document.getElementById('pm-list');
     M.parts.forEach((q, i) => {
       const li = document.createElement('li');
@@ -1693,6 +1755,14 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
     const hl = i => {
       if (xv) xv.hl(i);
       [...list.children].forEach((l, k) => l.classList.toggle('on', k === i));
+      if (i >= 0 && M.parts[i]) {
+        const q = M.parts[i];
+        inspTitle.textContent = String(i + 1).padStart(2, '0') + ' · ' + q.n;
+        inspBody.textContent = q.d || q.desc || 'Active subsystem in ' + NAME[key] + '. Click or drag on the 3D plate to inspect connections.';
+      } else {
+        inspTitle.textContent = 'Hover or tap any part (' + M.parts.length + ' total)';
+        inspBody.textContent = 'Highlight a numbered node on the 3D model or pick a part below to inspect its role in the system.';
+      }
     };
     list.addEventListener('mouseover', e => { const l = e.target.closest('li'); if (l) hl(+l.dataset.i); });
     list.addEventListener('mouseleave', () => hl(-1));

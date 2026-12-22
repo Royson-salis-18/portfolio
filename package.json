@@ -1,0 +1,17 @@
+{
+  "name": "royson-portfolio",
+  "version": "2.82.0",
+  "private": true,
+  "description": "Interactive 3D CAD portfolio for Royson Salis",
+  "scripts": {
+    "start": "npx --yes serve ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Royson-salis-18/portfolio.git"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "animejs": "^5.1.0"
+  }
+}

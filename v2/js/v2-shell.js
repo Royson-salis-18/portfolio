@@ -32,7 +32,7 @@
   triggers.forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      window.location.href = 'v1.5.3.html';
+      openLegacy(btn);
     });
   });
 
@@ -50,14 +50,14 @@
   const cmdClose = document.getElementById('cmd-close');
 
   const COMMANDS = [
-    { label: '01 · Home (Top of Site)', hint: 'Section', run: () => window.scrollTo({ top: 0, behavior: 'smooth' }) },
-    { label: '02 · 10 Shipped Systems', hint: 'Section', run: () => document.getElementById('rca')?.scrollIntoView({ behavior: 'smooth' }) },
-    { label: '03 · Location & Contact Globe', hint: 'Section', run: () => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }) },
-    { label: '04 · Experience & Education', hint: 'Section', run: () => document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' }) },
-    { label: '05 · Profile & Tech Stack', hint: 'Section', run: () => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }) },
-    { label: '06 · Interests', hint: 'Section', run: () => document.getElementById('interests')?.scrollIntoView({ behavior: 'smooth' }) },
-    { label: '07 · Off-script', hint: 'Section', run: () => document.getElementById('joke')?.scrollIntoView({ behavior: 'smooth' }) },
-    { label: '08 · Smaller Experiments & Certs', hint: 'Section', run: () => document.getElementById('also')?.scrollIntoView({ behavior: 'smooth' }) },
+    { label: '01 · Home (Top of Site)', hint: 'Section', run: () => window.scrollTo({ top: 0, behavior: 'auto' }) },
+    { label: '02 · 10 Shipped Systems', hint: 'Section', run: () => document.getElementById('rca')?.scrollIntoView({ behavior: 'auto' }) },
+    { label: '03 · Location & Contact Globe', hint: 'Section', run: () => document.getElementById('contact')?.scrollIntoView({ behavior: 'auto' }) },
+    { label: '04 · Experience & Education', hint: 'Section', run: () => document.getElementById('experience')?.scrollIntoView({ behavior: 'auto' }) },
+    { label: '05 · Profile & Tech Stack', hint: 'Section', run: () => document.getElementById('about')?.scrollIntoView({ behavior: 'auto' }) },
+    { label: '06 · Interests', hint: 'Section', run: () => document.getElementById('interests')?.scrollIntoView({ behavior: 'auto' }) },
+    { label: '07 · Off-script', hint: 'Section', run: () => document.getElementById('joke')?.scrollIntoView({ behavior: 'auto' }) },
+    { label: '08 · Smaller Experiments & Certs', hint: 'Section', run: () => document.getElementById('also')?.scrollIntoView({ behavior: 'auto' }) },
     { label: 'Toggle Blue / Black Mode', hint: 'Key B', run: () => document.body.classList.toggle('light') },
     { label: 'Open Karkala Blueprint Map', hint: 'Map', run: () => { if (typeof window.openMap === 'function') window.openMap(innerWidth / 2, innerHeight / 2); } },
     { label: 'Open Legacy v1.5.3 (Standalone)', hint: 'Archive', run: () => { window.location.href = 'v1.5.3.html'; } }
@@ -104,7 +104,7 @@
   document.querySelectorAll('a[href="#top"]').forEach((a) => {
     a.addEventListener('click', (e) => {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
       history.replaceState(null, '', '#top');
     });
   });
@@ -400,8 +400,8 @@
         htpTry.onclick = null;
       }
       if (st.scrollTo) {
-        if (st.scrollTo === '#top') window.scrollTo({ top: 0, behavior: 'smooth' });
-        else document.querySelector(st.scrollTo)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (st.scrollTo === '#top') window.scrollTo({ top: 0, behavior: 'auto' });
+        else document.querySelector(st.scrollTo)?.scrollIntoView({ behavior: 'auto', block: 'center' });
       }
       clearSpot();
       const applySpotAndPos = () => {

@@ -71,11 +71,6 @@
       U = (Math.min(W, H * 1.3) / (R * 2.05)) * (o.zoom || 1);
       g.globalCompositeOperation = 'source-over';
       g.clearRect(0, 0, W, H);
-      const hg = g.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * 0.62);
-      hg.addColorStop(0, col(acc, 0.2 * GL));
-      hg.addColorStop(0.5, col(acc, 0.06 * GL));
-      hg.addColorStop(1, col(acc, 0));
-      g.fillStyle = hg; g.fillRect(0, 0, W, H);
       g.globalCompositeOperation = 'lighter'; g.lineCap = 'round'; g.lineJoin = 'round';
 
       const fy = M0.floor ?? 0;
@@ -144,7 +139,6 @@
   const tilt = document.getElementById('heroTilt');
   const read = document.getElementById('heroRead');
   if (!rig || !tilt) return;
-  setTimeout(() => document.body.classList.add('ready'), 160);
 
   /* CAD helpers */
   const S = (a, b) => [a[0], a[1], a[2], b[0], b[1], b[2]];
@@ -181,48 +175,7 @@
   };
   const part = (n, c, s, e) => ({ n, c, s, a: null, e: e || [0, 0, 0] });
 
-  /* Model A (Specialties): Clean 3-tier Edge-to-Cloud Architecture (ESP32 -> API/Docker -> ML/RCA) */
-  const board = () => {
-    // Tier 1: Embedded ESP32 PCB + MCU + Antenna
-    const edge = [
-      ...B(0, -0.65, 0, 2.2, 0.08, 1.4),
-      ...B(0, -0.54, 0, 0.72, 0.14, 0.72),
-      ...CYL(0.8, -0.35, -0.45, 0.04, 0.55, 1, 10)
-    ];
-    // Tier 2: API & Docker — 3 clean service blocks on a minimal frame
-    const devops = [
-      ...poly([[-1.05, 0.16, -0.58], [1.05, 0.16, -0.58], [1.05, 0.16, 0.58], [-1.05, 0.16, 0.58]], 1),
-      ...B(-0.66, 0.36, 0, 0.46, 0.34, 0.78),
-      ...B(0, 0.36, 0, 0.46, 0.34, 0.78),
-      ...B(0.66, 0.36, 0, 0.46, 0.34, 0.78)
-    ];
-    // Tier 3: ML & RCA — Clean 4-node call graph + single outer ring
-    const ml = [...C(0, 1.25, 0, 1.02, 32)];
-    const gPts = [[0, 1.45, 0], [-0.68, 1.2, -0.25], [0.68, 1.2, -0.25], [0, 1.2, 0.68]];
-    gPts.forEach(([x, y, z]) => ml.push(...C(x, y, z, 0.12, 12)));
-    ml.push(S(gPts[0], gPts[1]), S(gPts[0], gPts[2]), S(gPts[0], gPts[3]), S(gPts[1], gPts[3]), S(gPts[2], gPts[3]));
-    // Minimal corner bus lines linking the 3 tiers
-    const bus = [
-      S([-0.98, -0.65, -0.58], [-0.98, 1.2, -0.58]),
-      S([0.98, -0.65, 0.58], [0.98, 1.2, 0.58])
-    ];
-    return {
-      r: 2.65, ctr: [0, 0.32, 0], cam: { yaw: 0.62, pit: 0.42 }, floor: -0.78,
-      parts: [
-        part('01 · ESP32 Edge', 0, edge, [0, -0.55, 0]),
-        part('02 · API & Docker', 0, devops, [0, 0, 0]),
-        part('03 · ML & RCA', 1, ml, [0, 0.65, 0]),
-        part('Telemetry Bus', 0, bus, [0, 0, 0])
-      ],
-      flows: [
-        { pts: [[0, -0.47, 0], [-0.66, 0.36, 0], [0, 0.36, 0], [0, 1.45, 0]], sp: 0.22, n: 2, c: 1 },
-        { pts: [[0.8, -0.08, -0.45], [0.66, 0.36, 0], [0.68, 1.2, -0.25]], sp: 0.2, n: 2, c: 0 }
-      ],
-      rings: [{ c: [0, 1.45, 0], r0: 0.18, r1: 1.05, per: 3.0, ax: 'y' }]
-    };
-  };
-
-  /* Model B (Profile Snapshot): Karkala Coordinate Beacon + 4 Orbiting Career Milestone Satellites */
+  /* Profile Snapshot: Karkala Coordinate Beacon + 4 Orbiting Career Milestone Satellites */
   const stack = () => {
     // Wireframe globe hemisphere & latitude arcs centered on Karkala
     const globe = [];
@@ -271,12 +224,10 @@
     };
   };
 
-  const MODELS = { board, stack };
   const views = [];
-  rig.querySelectorAll('canvas[data-hero]').forEach((cv) => {
-    const m = MODELS[cv.dataset.hero]();
-    const v = view(cv, m, { acc: '#ff5a36', glow: 0.9, spin: 0.24, zoom: 1.18, cy: 0.5, dpr: 4 });
-    const sheet = cv.closest('.sheet, .bp-slab');
+  rig.querySelectorAll('canvas[data-hero="stack"]').forEach((cv) => {
+    const v = view(cv, stack(), { acc: '#ff5a36', glow: 0.9, spin: 0.24, zoom: 1.18, cy: 0.5, dpr: 4 });
+    const sheet = cv.closest('.bp-slab');
     views.push({ v, sheet });
     if (sheet) {
       sheet.addEventListener('pointerenter', () => v.explode(1));
@@ -289,31 +240,17 @@
     new IntersectionObserver((es) => es.forEach((e) => views.forEach(({ v }) => (e.isIntersecting ? v.start() : v.stop())))).observe(hero);
   }
 
-  /* Align #top .hero-rig right edge with .hero-version left edge on desktop */
-  const syncRigRight = () => {
-    const hv = document.querySelector('.hero-version');
-    if (hv && innerWidth > 820) {
-      const r = hv.getBoundingClientRect();
-      if (r.width > 0) {
-        const rightPx = Math.max(84, Math.round(innerWidth - r.left + 8));
-        rig.style.setProperty('--rig-right', rightPx + 'px');
-      }
-    }
-  };
-  syncRigRight();
-  addEventListener('resize', syncRigRight, { passive: true });
-
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let tx = 0, ty = 0, cx = 0, cy = 0, dragLock = false;
+  let tx = 0, ty = 0, cx = 0, cy = 0;
   if (!reduce) {
     addEventListener('pointermove', (e) => {
-      if (dragLock) return;
-      if (e.target && e.target.closest && e.target.closest('.hero-contact-card, .h3d-card, .sheet')) return;
+      if (e.target && e.target.closest && e.target.closest('a, button')) return;
       tx = (e.clientX / innerWidth) * 2 - 1;
       ty = (e.clientY / innerHeight) * 2 - 1;
     }, { passive: true });
   }
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const heroPanel = document.querySelector('#top .panel');
   (function loop(t) {
     requestAnimationFrame(loop);
     // Tablets and phones use a flowing card deck instead of the desktop spotlight stage.
@@ -324,10 +261,9 @@
       tilt.style.top = '0px';
       rig.style.opacity = '1';
       rig.classList.remove('is-intro');
-      const introPanel = document.querySelector('#top .panel');
-      if (introPanel) {
-        introPanel.style.opacity = '';
-        introPanel.style.transform = '';
+      if (heroPanel) {
+        heroPanel.style.opacity = '';
+        heroPanel.style.transform = '';
       }
       if (read) read.textContent = 'RESPONSIVE BLUEPRINT DECK';
       return;
@@ -336,17 +272,8 @@
     const maxP = trackEl ? Math.max(1, trackEl.offsetHeight - innerHeight) : innerHeight;
     const p = clamp(scrollY / maxP, 0, 1);
     const past = scrollY > maxP + innerHeight;
-    const versions = document.querySelectorAll(".hero-version");
-    versions.forEach((version, i) => {
-      if (i > 0) version.remove();
-      else version.classList.toggle("is-leaving", p > 0.92 || past);
-    });
     if (past) return;
-    const hoveringInteractive = rig.querySelector('.hero-contact-card:hover, .h3d-card:hover');
-    if (!hoveringInteractive && !dragLock) {
-      cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
-    }
-    const s = t * 0.001;
+    cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
     const intro = clamp((p - 0.04) / 0.12, 0, 1);
     const px = (cx * 12) * (1 - intro * 0.85);
     const py = (-cy * 8) * (1 - intro * 0.85);
@@ -356,6 +283,7 @@
     tilt.style.top = Math.round(py) + 'px';
     const fadeOut = p > 0.92 ? clamp((1 - p) / 0.08, 0, 1) : 1;
     rig.style.opacity = fadeOut.toFixed(3);
+    if (heroPanel) heroPanel.style.opacity = fadeOut.toFixed(3);
     if (read) {
       read.textContent = 'X ' + (cx >= 0 ? '+' : '') + cx.toFixed(2) + ' · Y ' + (cy >= 0 ? '+' : '') + cy.toFixed(2) + ' · Z ' + String(Math.round(90 + p * 320)).padStart(3, '0');
     }
@@ -375,203 +303,5 @@
       bpSlab.style.removeProperty('--bp-rx');
       bpSlab.style.removeProperty('--bp-ry');
     });
-  }
-
-  /* ---------- Drag & Drop for every floating hero card (preserves clicks on links) ---------- */
-  const draggables = [...rig.querySelectorAll('.sheet, .h3d-card, .hero-contact-card')];
-  let topZ = 30;
-  draggables.forEach((el) => {
-    let dragging = false, rotating = false, sx = 0, sy = 0, startX = 0, startY = 0, startRect = null, moved = 0;
-    const style = getComputedStyle(el);
-    const tiltDefault = (axis) => Number.parseFloat(style.getPropertyValue(`--card-tilt-${axis}`)) || 0;
-    ['x', 'y', 'z'].forEach((axis) => {
-      const key = `tilt${axis.toUpperCase()}`;
-      el.dataset[key] = String(tiltDefault(axis));
-      el.dataset[`defaultTilt${axis.toUpperCase()}`] = String(tiltDefault(axis));
-    });
-    const readTilt = (axis) => Number(el.dataset[`tilt${axis.toUpperCase()}`] || 0);
-    const writeTilt = (x, y, z) => {
-      el.dataset.tiltX = String(x); el.dataset.tiltY = String(y); el.dataset.tiltZ = String(z);
-      el.style.setProperty('--card-tilt-x', `${x}deg`);
-      el.style.setProperty('--card-tilt-y', `${y}deg`);
-      el.style.setProperty('--card-tilt-z', `${z}deg`);
-    };
-    el.setAttribute('draggable', 'false');
-    el.addEventListener('dragstart', (e) => e.preventDefault());
-    el.querySelectorAll('a, img').forEach((child) => {
-      child.setAttribute('draggable', 'false');
-      child.addEventListener('dragstart', (e) => e.preventDefault());
-    });
-    let activeDrag = false;
-    el.addEventListener('pointerdown', (e) => {
-      if (innerWidth <= 820) return;
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      // Never intercept clicks on inner links/buttons (e.g., Quick Contact pills, Sheet links)
-      const innerControl = e.target.closest('a, button, input, select, textarea');
-      if (innerControl && innerControl !== el) return;
-      dragging = true; activeDrag = false; rotating = e.shiftKey || e.altKey; moved = 0;
-      sx = e.clientX; sy = e.clientY;
-    });
-    el.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - sx, dy = e.clientY - sy;
-      moved = Math.hypot(dx, dy);
-      if (!activeDrag) {
-        if (moved <= 6) return;
-        activeDrag = true;
-        if (el.tabIndex >= 0) el.focus({ preventScroll: true });
-        if (!rotating) {
-          const currentTranslate = getComputedStyle(el).translate;
-          const offsets = currentTranslate === 'none' ? [0, 0] : currentTranslate.split(/\s+/).map((part) => Number.parseFloat(part) || 0);
-          startX = offsets[0] || 0;
-          startY = offsets[1] || 0;
-          startRect = el.getBoundingClientRect();
-          dragLock = true;
-          tx = cx;
-          ty = cy;
-        }
-        el.classList.add(rotating ? 'is-rotating' : 'is-dragging');
-        el.style.zIndex = String(++topZ);
-        try { el.setPointerCapture(e.pointerId); } catch {}
-      }
-      if (rotating) {
-        writeTilt(
-          readTilt('x') - dy * 0.18,
-          readTilt('y') + dx * 0.18,
-          readTilt('z') + (dx - dy) * 0.035
-        );
-        return;
-      }
-      // Free dragging with no viewport clamping; initial resting position remains set
-      el.style.translate = `${Math.round(startX + dx)}px ${Math.round(startY + dy)}px`;
-    });
-    const endDrag = (e) => {
-      if (!dragging) return;
-      dragging = false;
-      if (activeDrag && !rotating && moved > 6) {
-        el.dataset.userPlaced = 'true';
-        el.style.opacity = '1';
-      }
-      if (activeDrag) {
-        try { if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId); } catch {}
-      }
-      activeDrag = false;
-      if (!rotating) dragLock = false;
-      el.classList.remove('is-dragging');
-      el.classList.remove('is-rotating');
-      requestAnimationFrame(() => { moved = 0; });
-    };
-    el.addEventListener('pointerup', endDrag);
-    el.addEventListener('pointercancel', endDrag);
-    el.addEventListener('click', (e) => {
-      if (moved > 6) {
-        e.preventDefault();
-        e.stopPropagation();
-        moved = 0;
-      }
-    }, true);
-    if (!el.matches('a,button,[tabindex]')) el.tabIndex = 0;
-    el.addEventListener('keydown', (e) => {
-      const axis = e.key.toLowerCase();
-      if (!e.shiftKey || !'xyz'.includes(axis) || e.ctrlKey || e.metaKey) return;
-      e.preventDefault();
-      const step = e.altKey ? -10 : 10;
-      const angles = { x: readTilt('x'), y: readTilt('y'), z: readTilt('z') };
-      angles[axis] += step;
-      writeTilt(angles.x, angles.y, angles.z);
-      el.style.zIndex = String(++topZ);
-    });
-  });
-
-  /* ---------- Cinematic scroll-linked center spotlight sequence on sticky hero stage ---------- */
-  if (!reduce && matchMedia('(min-width:1241px)').matches) {
-    const trackEl = document.getElementById('heroTrack');
-    const heroPanel = document.querySelector('#top .panel');
-    const seq = [
-      rig.querySelector('.sheet.a'),
-      rig.querySelector('.sheet.b'),
-      rig.querySelector('.h3d-exp'),
-      rig.querySelector('.h3d-stk'),
-      rig.querySelector('.h3d-sys'),
-      rig.querySelector('.hero-contact-card')
-    ].filter(Boolean);
-
-    // Measure resting offsets inside #heroTilt so spotlighting glides each card cleanly to exact center
-    const restCenters = seq.map((el) => ({
-      cx: el.offsetLeft + el.offsetWidth / 2,
-      cy: el.offsetTop + el.offsetHeight / 2
-    }));
-
-    function applyHeroScrollSeq() {
-      const maxP = trackEl ? Math.max(1, trackEl.offsetHeight - innerHeight) : innerHeight;
-      const p = clamp(scrollY / maxP, 0, 1);
-      if (p < 0.04) {
-        rig.classList.remove('is-intro');
-        if (heroPanel) {
-          heroPanel.style.opacity = '';
-          heroPanel.style.transform = '';
-        }
-        seq.forEach((el) => {
-          if (el.dataset.userPlaced === 'true') return;
-          el.classList.remove('is-spotlight');
-          el.style.translate = '';
-          el.style.scale = '';
-          el.style.opacity = '';
-          el.style.zIndex = '';
-        });
-        return;
-      }
-
-      rig.classList.add('is-intro');
-      const rigW = tilt.clientWidth || 720;
-      const rigH = tilt.clientHeight || 610;
-      const targetX = rigW * 0.48;
-      const targetY = rigH * 0.48;
-      // Gently dim left panel while the cards take center spotlight
-      if (heroPanel) {
-        heroPanel.style.opacity = (0.35 + (1 - clamp((p - 0.04) / 0.14, 0, 1)) * 0.65).toFixed(3);
-      }
-      const normP = clamp((p - 0.04) / 0.88, 0, 1);
-      // 3-phase rhythm per card: quick glide in -> calm long hold in center -> smooth return to resting hover spot
-      const seg = normP * seq.length;
-      const activeIdx = Math.min(seq.length - 1, Math.floor(seg));
-      const local = seg - activeIdx; // 0..1 within this card's window
-      const easeOutCubic = (u) => 1 - Math.pow(1 - u, 3);
-      const easeInCubic = (u) => u * u * u;
-      let hold = 1;
-      if (local < 0.22) hold = easeOutCubic(local / 0.22);        // fast move in -> slow settle
-      else if (local > 0.78) hold = 1 - easeInCubic((local - 0.78) / 0.22); // smooth glide back
-
-      seq.forEach((el, idx) => {
-        if (el.classList.contains('is-dragging') || el.dataset.userPlaced === 'true') return;
-        const isOn = idx === activeIdx;
-        const rc = restCenters[idx];
-        if (isOn) {
-          const dx = (targetX - rc.cx) * hold;
-          const dy = (targetY - rc.cy) * hold;
-          // Integer 2D translate at native 1:1 scale so text never blurs
-          el.style.translate = Math.round(dx) + 'px ' + Math.round(dy) + 'px';
-          el.style.scale = '';
-          el.style.opacity = (0.45 + hold * 0.55).toFixed(3);
-          el.style.zIndex = '35';
-          el.classList.toggle('is-spotlight', hold > 0.45);
-        } else {
-          // Rest cleanly in its natural hover position, softly dimmed
-          el.style.translate = '';
-          el.style.scale = '';
-          el.style.opacity = '0.24';
-          el.style.zIndex = String(4 + idx);
-          el.classList.remove('is-spotlight');
-        }
-      });
-    }
-    addEventListener('scroll', applyHeroScrollSeq, { passive: true });
-    addEventListener('resize', () => {
-      seq.forEach((el, idx) => {
-        restCenters[idx] = { cx: el.offsetLeft + el.offsetWidth / 2, cy: el.offsetTop + el.offsetHeight / 2 };
-      });
-      applyHeroScrollSeq();
-    }, { passive: true });
-    applyHeroScrollSeq();
   }
 })();
