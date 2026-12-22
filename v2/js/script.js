@@ -836,7 +836,6 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
   const MOTION = {
     rover: {
       5: { piv: [-0.9, 1.05, 0.42], swingX: 0.48, freq: 1.85 },
-      7: { piv: [0.95, 0.62, 0], swingY: 0.34, swingZ: 0.14, freq: 1.15 },
       10: { piv: [1.75, 0.2, 0], spinZ: -5.5 }
     }
   };
@@ -1150,27 +1149,12 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
     box.hidden = true;
     sec.appendChild(box);
     explainBoxes[key] = box;
-    let exBtn = sec.querySelector('[data-rover-explode], [data-explode-toggle]');
-    if (!exBtn) {
-      let linksWrap = panel.querySelector('.card-links');
-      if (!linksWrap) {
-        linksWrap = document.createElement('div');
-        linksWrap.className = 'card-links';
-        panel.appendChild(linksWrap);
-      }
-      exBtn = document.createElement('button');
-      exBtn.type = 'button';
-      exBtn.setAttribute('data-explode-toggle', '');
-      exBtn.textContent = 'Explode parts';
-      linksWrap.prepend(exBtn);
-    }
+    const exBtn = sec.querySelector('[data-rover-explode]');
     if (exBtn) {
-      exBtn.classList.add('explode-btn');
       exBtn.addEventListener('click', () => {
         const next = a.manualTarget > 0.25 ? 0 : 0.48;
         a.manualTarget = next;
-        exBtn.classList.toggle('is-exploded', !!next);
-        exBtn.textContent = next ? 'Assemble' : 'Explode parts';
+        exBtn.textContent = next ? 'Assemble rover' : 'Explode parts';
       });
     }
   });
@@ -1393,11 +1377,10 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
           (climbingFigure ? 1.22 : pt.basePos.z) + pt.e.z * exScale
         );
         if (pt.mot && !reduce) {
-          const f = pt.mot.freq || 1.85;
           pt.line.rotation.set(
-            pt.mot.swingX ? Math.sin(time * f) * pt.mot.swingX : 0,
-            pt.mot.swingY ? Math.sin(time * f) * pt.mot.swingY : 0,
-            pt.mot.spinZ ? time * pt.mot.spinZ : (pt.mot.swingZ ? Math.sin(time * f * 2) * pt.mot.swingZ : 0)
+            pt.mot.swingX ? Math.sin(time * (pt.mot.freq || 1.85)) * pt.mot.swingX : 0,
+            0,
+            pt.mot.spinZ ? time * pt.mot.spinZ : 0
           );
         } else {
           pt.line.rotation.set(0, 0, 0);

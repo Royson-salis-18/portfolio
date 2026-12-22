@@ -1962,24 +1962,3 @@ body.light .bp-landscape, body.light .bp-metrics-box, body.light .bp-metrics-box
   #md .mp-head { flex-direction:column; align-items:flex-start; }
   #md .co { grid-template-columns:1fr; max-height:34vh; }
 }
-
-.card-links .explode-btn {
-  background:transparent;
-  border:1px solid rgba(255,90,54,.65);
-  color:#ff8b67;
-  padding:7px 12px;
-  font:600 10.5px/1 'JetBrains Mono',ui-monospace,monospace;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  cursor:pointer;
-  transition:background .2s ease,color .2s ease,border-color .2s ease,transform .15s ease;
-}
-.card-links .explode-btn:hover,
-.card-links .explode-btn.is-exploded {
-  background:#ff5a36;
-  border-color:#ff5a36;
-  color:#080909;
-}
-.card-links .explode-btn:active {
-  transform:scale(0.98);
-}
