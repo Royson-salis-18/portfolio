@@ -1414,39 +1414,25 @@ body.light .top .nav-links a:hover {
   background: rgba(175, 212, 255, 0.14) !important;
 }
 
-body.light .top .ver-pill {
-  background: rgba(175, 212, 255, 0.12) !important;
-  border: 1px solid rgba(175, 212, 255, 0.28) !important;
-  color: #eef5ff !important;
-  border-radius: 0 !important;
-}
-
 body.light .top .ver-btn {
-  background: #ff5a36 !important;
-  border: 1px solid #ff5a36 !important;
-  color: #050506 !important;
-  border-radius: 0 !important;
-  font-size: 9.5px !important;
-  padding: 0 4px !important;
-  letter-spacing: 0 !important;
+  background: rgba(255, 90, 54, 0.14) !important;
+  border-color: rgba(255, 90, 54, 0.45) !important;
+  color: #ffb099 !important;
 }
 
 body.light .top .fbtn {
-  background: rgba(175, 212, 255, 0.12) !important;
-  border: 1px solid rgba(175, 212, 255, 0.28) !important;
-  color: #eef5ff !important;
-  border-radius: 0 !important;
+  background: #ff5a36 !important;
+  border-color: #ff5a36 !important;
+  color: #050506 !important;
 }
 
 body.light .top .sw {
-  background: #0a254d !important;
-  border: 1px solid rgba(175, 212, 255, 0.3) !important;
-  border-radius: 0 !important;
+  background: #ff5a36 !important;
+  border-color: #ff5a36 !important;
 }
 
 body.light .top .sw i {
-  background: #ff5a36 !important;
-  border-radius: 0 !important;
+  background: transparent !important;
 }
 
 /* Project cards in Blue mode */
@@ -2089,39 +2075,25 @@ body.light .top .nav-links a:hover {
   background: rgba(175, 212, 255, 0.14) !important;
 }
 
-body.light .top .ver-pill {
-  background: rgba(175, 212, 255, 0.12) !important;
-  border: 1px solid rgba(175, 212, 255, 0.28) !important;
-  color: #eef5ff !important;
-  border-radius: 0 !important;
-}
-
 body.light .top .ver-btn {
-  background: #ff5a36 !important;
-  border: 1px solid #ff5a36 !important;
-  color: #050506 !important;
-  border-radius: 0 !important;
-  font-size: 9.5px !important;
-  padding: 0 4px !important;
-  letter-spacing: 0 !important;
+  background: rgba(255, 90, 54, 0.14) !important;
+  border-color: rgba(255, 90, 54, 0.45) !important;
+  color: #ffb099 !important;
 }
 
 body.light .top .fbtn {
-  background: rgba(175, 212, 255, 0.12) !important;
-  border: 1px solid rgba(175, 212, 255, 0.28) !important;
-  color: #eef5ff !important;
-  border-radius: 0 !important;
+  background: #ff5a36 !important;
+  border-color: #ff5a36 !important;
+  color: #050506 !important;
 }
 
 body.light .top .sw {
-  background: #0a254d !important;
-  border: 1px solid rgba(175, 212, 255, 0.3) !important;
-  border-radius: 0 !important;
+  background: #ff5a36 !important;
+  border-color: #ff5a36 !important;
 }
 
 body.light .top .sw i {
-  background: #ff5a36 !important;
-  border-radius: 0 !important;
+  background: transparent !important;
 }
 
 /* Project cards in Blue mode */
