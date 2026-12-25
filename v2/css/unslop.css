@@ -872,7 +872,18 @@ body {
   color: #ffffff !important;
 }
 
-/* Hero + #heroRig fluid responsive grid (balanced gap, never pushed too far right or overlapping .top rail) */
+/* Hero + #heroRig fluid responsive grid (left-anchored hero card, zero sticky scroll gap) */
+.hero-stage-track {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+.hero-stage-track > #top {
+  position: relative !important;
+  top: auto !important;
+  height: auto !important;
+}
+
 #top .hero-rig {
   opacity: 1 !important;
   visibility: visible !important;
