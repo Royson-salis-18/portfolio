@@ -718,7 +718,7 @@ body.light .sheet {
   gap: 0 !important;
   background: rgba(7, 8, 8, 0.94) !important;
   border: 1px solid rgba(244, 244, 240, 0.24) !important;
-  box-shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 90, 54, 0.12);
+  box-shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.95);
 }
 .top::before,
 .top::after {
@@ -3257,19 +3257,7 @@ body.light .hero-tour-popover {
     z-index: 4;
     pointer-events: none;
   }
-  /* Bold orange asymmetric ear tab visibly peeking out at top-left shoulder */
-  #top .panel::before {
-    content: "";
-    position: absolute;
-    left: -14px;
-    top: 4px;
-    width: 62px;
-    height: 106px;
-    background: var(--acc);
-    clip-path: polygon(0 22px, 22px 0, 100% 0, 100% 100%, 0 calc(100% - 18px));
-    z-index: 1;
-    pointer-events: none;
-  }
+  #top .panel::before,
   #top .panel::after {
     display: none !important;
   }

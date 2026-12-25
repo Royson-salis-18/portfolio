@@ -92,6 +92,34 @@
       }
       g.lineWidth = 1; g.strokeStyle = col(WH, 0.18); g.stroke();
 
+      if (M0.sphereCore) {
+        const sc = M0.sphereCore, sp = prj(sc.c[0], sc.c[1], sc.c[2]);
+        const sr = sc.r * U * ((R * 3.4) / (R * 3.4 - sp[2]));
+        g.save();
+        g.globalCompositeOperation = 'source-over';
+        g.beginPath(); g.arc(sp[0], sp[1], sr, 0, T);
+        const sg = g.createRadialGradient(sp[0] - sr * 0.34, sp[1] - sr * 0.34, sr * 0.08, sp[0], sp[1], sr);
+        sg.addColorStop(0, '#2a2f36');
+        sg.addColorStop(0.5, '#121418');
+        sg.addColorStop(1, '#050607');
+        g.fillStyle = sg; g.fill();
+        g.clip();
+        g.strokeStyle = 'rgba(255,255,255,0.045)';
+        g.lineWidth = 1;
+        for (let k = -4; k <= 4; k++) {
+          const yy = sp[1] + k * (sr * 0.22);
+          g.beginPath(); g.moveTo(sp[0] - sr, yy); g.lineTo(sp[0] + sr, yy); g.stroke();
+        }
+        g.restore();
+        g.save();
+        g.globalCompositeOperation = 'source-over';
+        g.beginPath(); g.arc(sp[0], sp[1], sr, Math.PI * 0.9, Math.PI * 1.65);
+        g.strokeStyle = 'rgba(255,255,255,0.22)';
+        g.lineWidth = 1.2;
+        g.stroke();
+        g.restore();
+      }
+
       const dim = hl >= 0;
       parts.forEach((p, i) => {
         const off = [p.e[0] * ex, p.e[1] * ex, p.e[2] * ex], on = !dim || hl === i;
@@ -208,6 +236,7 @@
     }
     return {
       r: 3.05, ctr: [0, 0.65, 0], cam: { yaw: 0.55, pit: 0.42 }, floor: -0.78,
+      sphereCore: { c: [0, 0.65, 0], r: 1.13 },
       parts: [
         part('Karkala · 13.21°N 74.99°E', 0, globe, [0, 0, 0]),
         part('Home Beacon', 1, beacon, [0, 0.65, 0]),

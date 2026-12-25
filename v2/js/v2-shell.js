@@ -489,3 +489,25 @@
     });
   }
 })();
+
+
+/* ---------- Inline Project Details toggle (View Details on each system card) ---------- */
+(() => {
+  document.querySelectorAll('.view-details').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const id = btn.dataset.project;
+      const panel = document.getElementById('details-' + id);
+      if (!panel) return;
+      const willShow = panel.hidden;
+      // hide all other details panels
+      document.querySelectorAll('.project-details').forEach((p) => { p.hidden = true; });
+      document.querySelectorAll('.view-details').forEach((b) => { b.textContent = 'View Details'; });
+      if (willShow) {
+        panel.hidden = false;
+        btn.textContent = 'Hide Details';
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+  });
+})();

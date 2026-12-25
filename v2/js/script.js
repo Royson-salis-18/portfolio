@@ -615,12 +615,12 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
     const cf = new Path2D(), cb = new Path2D(); trace(WL, cf, cb); x.strokeStyle = 'rgba(255,255,255,.12)'; x.stroke(cb); x.lineWidth = 1.3 / r; x.strokeStyle = 'rgba(255,255,255,.9)'; x.stroke(cf);
     const hf = new Path2D(), hb = new Path2D(); trace(IC, hf, hb); x.lineWidth = 2 / r; x.strokeStyle = 'rgba(245,154,69,.95)'; x.stroke(hf); x.restore();
     x.beginPath(); x.arc(cx, cy, r, 0, 7); x.strokeStyle = '#fff'; x.lineWidth = 1; x.stroke();
-    CT.forEach(q => { const p = pj(q); if (p[2] > 0) { const s = sc(p, cx, cy, r); x.fillStyle = '#f59a45'; x.fillRect(s[0] - 1.5, s[1] - 1.5, 3, 3) } });
+    CT.forEach(q => { const p = pj(q); if (p[2] > 0) { const s = sc(p, cx, cy, r); x.fillStyle = '#ff5a36'; x.fillRect(s[0] - 1.5, s[1] - 1.5, 3, 3) } });
     x.save(); x.translate(cx, cy); x.rotate(-.35); x.strokeStyle = 'rgba(245,154,69,.5)'; x.setLineDash([4, 5]); x.beginPath(); x.ellipse(0, 0, r * 1.38, r * .42, 0, 0, 7); x.stroke(); x.setLineDash([]); const oa = ms / 1800; x.fillStyle = '#fff'; x.beginPath(); x.arc(Math.cos(oa) * r * 1.38, Math.sin(oa) * r * .42, 3.2, 0, 7); x.fill(); x.restore();
     const m = pj(MK); mk.v = m[2] > .05; if (mk.v) {
-      const s = sc(m, cx, cy, r), pu = (ms / 900) % 1; mk.x = s[0]; mk.y = s[1]; x.strokeStyle = '#ef5a6a'; x.globalAlpha = 1 - pu; x.lineWidth = 1.5; x.beginPath(); x.arc(s[0], s[1], 5 + pu * 20, 0, 7); x.stroke(); x.globalAlpha = 1;
-      x.fillStyle = '#ef5a6a'; x.beginPath(); x.arc(s[0], s[1], hov ? 6 : 4, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 1; x.beginPath(); x.arc(s[0], s[1], hov ? 13 : 9, 0, 7); x.stroke();
-      x.strokeStyle = '#888'; x.beginPath(); x.moveTo(s[0] + 8, s[1] - 8); x.lineTo(s[0] + 34, s[1] - 34); x.lineTo(Math.min(W - 6, s[0] + 190), s[1] - 34); x.stroke(); x.font = '11px "JetBrains Mono",monospace'; x.fillStyle = '#fff'; x.fillText('KARKALA', s[0] + 38, s[1] - 40); x.fillStyle = hov ? '#ef5a6a' : '#999'; x.font = '10px "JetBrains Mono",monospace'; x.fillText(hov ? 'CLICK TO ZOOM IN ▸' : '13.215°N 74.9925°E · CLICK ▸', s[0] + 38, s[1] - 22)
+      const s = sc(m, cx, cy, r), pu = (ms / 900) % 1; mk.x = s[0]; mk.y = s[1]; x.strokeStyle = '#ff5a36'; x.globalAlpha = 1 - pu; x.lineWidth = 1.5; x.beginPath(); x.arc(s[0], s[1], 5 + pu * 20, 0, 7); x.stroke(); x.globalAlpha = 1;
+      x.fillStyle = '#ff5a36'; x.beginPath(); x.arc(s[0], s[1], hov ? 6 : 4, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 1; x.beginPath(); x.arc(s[0], s[1], hov ? 13 : 9, 0, 7); x.stroke();
+      x.strokeStyle = '#888'; x.beginPath(); x.moveTo(s[0] + 8, s[1] - 8); x.lineTo(s[0] + 34, s[1] - 34); x.lineTo(Math.min(W - 6, s[0] + 190), s[1] - 34); x.stroke(); x.font = '11px "JetBrains Mono",monospace'; x.fillStyle = '#fff'; x.fillText('KARKALA', s[0] + 38, s[1] - 40); x.fillStyle = hov ? '#ff5a36' : '#999'; x.font = '10px "JetBrains Mono",monospace'; x.fillText(hov ? 'CLICK TO ZOOM IN ▸' : '13.215°N 74.9925°E · CLICK ▸', s[0] + 38, s[1] - 22)
     }
     {
       const hubs = [['BENGALURU', 12.97, 77.59], ['KOCHI', 9.93, 76.27], ['CHENNAI', 13.08, 80.27], ['MUMBAI', 19.08, 72.88], ['HYDERABAD', 17.38, 78.48]], a0 = pj(MK);
@@ -628,9 +628,9 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
         const q = pj([Math.cos(la * d2r), Math.sin(la * d2r), lo * d2r]); if (q[2] <= .05 || a0[2] <= .05) return; const A = sc(a0, cx, cy, r), B = sc(q, cx, cy, r), mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2, k = 1.35, qx = cx + (mx - cx) * k, qy = cy + (my - cy) * k;
         x.setLineDash([3, 4]); x.strokeStyle = 'rgba(245,154,69,.55)'; x.lineWidth = 1; x.beginPath(); x.moveTo(A[0], A[1]); x.quadraticCurveTo(qx, qy, B[0], B[1]); x.stroke(); x.setLineDash([]);
         const u = ((ms / 2600) + i * .2) % 1, px = (1 - u) * (1 - u) * A[0] + 2 * (1 - u) * u * qx + u * u * B[0], py = (1 - u) * (1 - u) * A[1] + 2 * (1 - u) * u * qy + u * u * B[1]; x.fillStyle = '#fff'; x.beginPath(); x.arc(px, py, 2, 0, 7); x.fill();
-        x.fillStyle = '#f59a45'; x.fillRect(B[0] - 2, B[1] - 2, 4, 4); x.fillStyle = 'rgba(255,255,255,.75)'; x.font = '9px "JetBrains Mono",monospace'; x.fillText(n, B[0] + 6, B[1] + 3)
+        x.fillStyle = '#ff5a36'; x.fillRect(B[0] - 2, B[1] - 2, 4, 4); x.fillStyle = 'rgba(255,255,255,.75)'; x.font = '9px "JetBrains Mono",monospace'; x.fillText(n, B[0] + 6, B[1] + 3)
       });
-      x.textAlign = 'right'; x.fillStyle = '#bbb'; x.font = '10px "JetBrains Mono",monospace'; x.fillText('BASE · KARKALA, KARNATAKA', W - 14, H - 40); x.fillStyle = '#ef5a6a'; x.fillText('IST UTC+5:30 · OPEN TO REMOTE & RELOCATION', W - 14, H - 26); x.textAlign = 'left'
+      x.textAlign = 'right'; x.fillStyle = '#bbb'; x.font = '10px "JetBrains Mono",monospace'; x.fillText('BASE · KARKALA, KARNATAKA', W - 14, H - 40); x.fillStyle = '#ff5a36'; x.fillText('IST UTC+5:30 · OPEN TO REMOTE & RELOCATION', W - 14, H - 26); x.textAlign = 'left'
     }
     x.fillStyle = '#666'; x.font = '9px "JetBrains Mono",monospace'; x.fillText('LON ' + (((-rot / d2r) % 360 + 360) % 360).toFixed(1) + '° · TILT 18.3°', 14, H - 12)
   };
@@ -712,7 +712,7 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
       const X = sx(lo), Y = sy(my(la)), mx = (hx + X) / 2, qy0 = (hy + Y) / 2 - Math.hypot(X - hx, Y - hy) * .32; x.strokeStyle = 'rgba(' + A + ',' + (.5 * fa).toFixed(3) + ')'; x.beginPath(); x.moveTo(hx, hy); x.quadraticCurveTo(mx, qy0, X, Y); x.stroke();
       const u = (t * .1 + i * .17) % 1, qx = (1 - u) * (1 - u) * hx + 2 * (1 - u) * u * mx + u * u * X, qy = (1 - u) * (1 - u) * hy + 2 * (1 - u) * u * qy0 + u * u * Y; x.fillStyle = 'rgba(255,255,255,' + fa.toFixed(3) + ')'; x.beginPath(); x.arc(qx, qy, 2.2, 0, 7); x.fill(); x.strokeStyle = 'rgba(255,255,255,' + (.6 * fa).toFixed(3) + ')'; x.beginPath(); x.arc(X, Y, 5, 0, 7); x.stroke()
     });
-    x.strokeStyle = '#ef5a6a'; x.setLineDash([3, 4]); x.lineDashOffset = -t * 12; x.beginPath(); x.arc(hx, hy, 20, 0, 7); x.stroke(); x.setLineDash([]); x.beginPath();[[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([a, b]) => { x.moveTo(hx + a * 30, hy + b * 20); x.lineTo(hx + a * 30, hy + b * 30); x.lineTo(hx + a * 20, hy + b * 30) }); x.stroke();
+    x.strokeStyle = '#ff5a36'; x.setLineDash([3, 4]); x.lineDashOffset = -t * 12; x.beginPath(); x.arc(hx, hy, 20, 0, 7); x.stroke(); x.setLineDash([]); x.beginPath();[[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([a, b]) => { x.moveTo(hx + a * 30, hy + b * 20); x.lineTo(hx + a * 30, hy + b * 30); x.lineTo(hx + a * 20, hy + b * 30) }); x.stroke();
     if (W >= 580) { const nr = ST ? ST.slice(0, 6).reduce((s, l) => s + l.length, 0) : 0, nw = ST ? ST[6].length : 0; x.fillStyle = 'rgba(255,255,255,.55)'; x.fillText('LAYERS  COAST · BORDER · RIVERS ' + (nw || '—') + ' · ROADS ' + (nr || '—'), 26, H - 50); x.fillText('FOCUS   KARKALA  13.215°N 74.993°E  ·  SWEEP ' + (R / pk).toFixed(0) + ' KM', 26, H - 36) }
     const vg = x.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .75); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, bp ? 'rgba(4,20,48,.6)' : 'rgba(0,0,0,.6)'); x.fillStyle = vg; x.fillRect(0, 0, W, H); x.restore()
   };
@@ -731,7 +731,7 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
     trace(RV, k, sx, sy, stp); x.strokeStyle = 'rgba(160,200,255,.55)'; x.lineWidth = 1; x.stroke();
     x.setLineDash([6, 5]); trace(BD, k, sx, sy, stp); x.strokeStyle = 'rgba(255,255,255,.4)'; x.stroke(); x.setLineDash([]);
     trace(CO, k, sx, sy, stp); x.strokeStyle = '#fff'; x.lineWidth = 1.4; x.stroke();
-    x.globalAlpha = 1; x.setLineDash([]); if (ST && k > 900) { const sa = clamp((k - 900) / 1800); extras(k, sx, sy, sa, bp); streets(k, sx, sy, sa, bp); if (k > 1500) roadLabels(sx, sy, bp) } if (stState === 'loading' || stState === 'error') { x.fillStyle = stState === 'error' ? '#ef5a6a' : 'rgba(255,255,255,.7)'; x.font = '10px "JetBrains Mono",monospace'; x.fillText(stMsg, 26, 86) }
+    x.globalAlpha = 1; x.setLineDash([]); if (ST && k > 900) { const sa = clamp((k - 900) / 1800); extras(k, sx, sy, sa, bp); streets(k, sx, sy, sa, bp); if (k > 1500) roadLabels(sx, sy, bp) } if (stState === 'loading' || stState === 'error') { x.fillStyle = stState === 'error' ? '#ff5a36' : 'rgba(255,255,255,.7)'; x.font = '10px "JetBrains Mono",monospace'; x.fillText(stMsg, 26, 86) }
     hud(ms, k, sx, sy, bp);
     const lv = k < 60 ? 1 : k < 160 ? 2 : k < 700 ? 3 : 4; x.font = '11px "JetBrains Mono",monospace';
     CITIES.forEach(([n, la, lo, l]) => { if (l > lv) return; const X = sx(lo), Y = sy(my(la)); if (X < 0 || X > W || Y < 0 || Y > H) return; if (l == 4 && k > 2500) { x.fillStyle = '#ff9a1f'; x.beginPath(); x.arc(X, Y, 3.6, 0, 7); x.fill(); x.fillStyle = 'rgba(255,154,31,.9)'; x.fillText(n.toUpperCase(), X + 9, Y + 4); return } x.fillStyle = '#fff'; x.fillRect(X - 2, Y - 2, 4, 4); x.fillStyle = 'rgba(255,255,255,.8)'; x.fillText(n.toUpperCase(), X + 7, Y + 4) });
@@ -1130,16 +1130,17 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
     if (!a || !list) return;
     a.parts.forEach((pt, idx) => {
       const li = document.createElement('li');
-      li.tabIndex = 0;
-      li.setAttribute('role', 'button');
       if (pt.accent) li.classList.add('acc');
-      li.textContent = pt.line.userData.name;
-      li.addEventListener('pointerenter', () => { a.chipHover = true; a.chipIdx = idx; });
-      li.addEventListener('pointerleave', () => { a.chipHover = false; a.chipIdx = -1; });
-      li.addEventListener('focus', () => { a.chipHover = true; a.chipIdx = idx; });
-      li.addEventListener('blur', () => { a.chipHover = false; a.chipIdx = -1; });
-      li.addEventListener('click', () => showStageExplain(key, a.selectedIdx === idx ? -1 : idx));
-      li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showStageExplain(key, a.selectedIdx === idx ? -1 : idx); } });
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'part-chip';
+      btn.textContent = pt.line.userData.name;
+      btn.addEventListener('pointerenter', () => { a.chipHover = true; a.chipIdx = idx; });
+      btn.addEventListener('pointerleave', () => { a.chipHover = false; a.chipIdx = -1; });
+      btn.addEventListener('focus', () => { a.chipHover = true; a.chipIdx = idx; });
+      btn.addEventListener('blur', () => { a.chipHover = false; a.chipIdx = -1; });
+      btn.addEventListener('click', () => showStageExplain(key, a.selectedIdx === idx ? -1 : idx));
+      li.appendChild(btn);
       list.appendChild(li);
     });
     const box = document.createElement('div');
@@ -1149,14 +1150,28 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
     box.hidden = true;
     sec.appendChild(box);
     explainBoxes[key] = box;
-    const exBtn = sec.querySelector('[data-rover-explode]');
-    if (exBtn) {
-      exBtn.addEventListener('click', () => {
-        const next = a.manualTarget > 0.25 ? 0 : 0.48;
-        a.manualTarget = next;
-        exBtn.textContent = next ? 'Assemble rover' : 'Explode parts';
-      });
-    }
+    // Add Explode / Assemble button to every [data-model] card
+    const existingEx = sec.querySelector('[data-rover-explode]');
+    if (existingEx) existingEx.remove();
+    const linksWrap = sec.querySelector('.card-links') || (() => {
+      const d = document.createElement('div');
+      d.className = 'card-links';
+      sec.querySelector('.panel')?.appendChild(d);
+      return d;
+    })();
+    const exBtn = document.createElement('button');
+    exBtn.type = 'button';
+    exBtn.className = 'explode-btn mono';
+    exBtn.textContent = 'Explode parts';
+    exBtn.setAttribute('aria-pressed', 'false');
+    exBtn.addEventListener('click', () => {
+      const next = a.manualTarget > 0.25 ? 0 : 0.48;
+      a.manualTarget = next;
+      exBtn.textContent = next ? 'Assemble' : 'Explode parts';
+      exBtn.classList.toggle('is-exploded', !!next);
+      exBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+    });
+    linksWrap.appendChild(exBtn);
   });
 
   /* ---------- hover, free 3D drag rotation, and click-to-explain ---------- */
@@ -1688,6 +1703,7 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
     const desc = sec?.querySelector('p:not(.lede):not(.metric)')?.textContent?.trim() || '';
     const metric = sec?.querySelector('.metric')?.textContent?.trim() || '';
     const extLink = sec?.querySelector('.card-links a');
+    const detailPoints = sec ? [...sec.querySelectorAll('.project-details li')].map(li => li.textContent.trim()).filter(Boolean) : [];
 
     mp.innerHTML =
       '<div class="mp-head">' +
@@ -1705,6 +1721,7 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
       '<div class="mp-brief">' +
         (lede ? '<p class="mp-lede" id="pm-lede"></p>' : '') +
         (desc ? '<p class="mp-desc" id="pm-desc"></p>' : '') +
+        (detailPoints.length ? '<ul class="mp-details-list" id="pm-details-list"></ul>' : '') +
         (metric ? '<p class="mp-metric mono" id="pm-metric"></p>' : '') +
       '</div>' +
       '<div class="mp-inspector" id="pm-inspector">' +
@@ -1718,6 +1735,14 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
     document.getElementById('pm-kicker').textContent = kicker;
     if (lede) document.getElementById('pm-lede').textContent = lede;
     if (desc) document.getElementById('pm-desc').textContent = desc;
+    if (detailPoints.length) {
+      const ul = document.getElementById('pm-details-list');
+      detailPoints.forEach(pt => {
+        const li = document.createElement('li');
+        li.textContent = pt;
+        ul.appendChild(li);
+      });
+    }
     if (metric) document.getElementById('pm-metric').textContent = metric;
     if (extLink) {
       const a = mp.querySelector('.mp-ext');
@@ -1770,18 +1795,25 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
     mp.querySelector('.mx').focus();
   }
 
-  // An "Open plate" button on each project panel
+  // Merged "View Details ↗" button inside .card-links on each project panel
   document.querySelectorAll('[data-model]').forEach(sec => {
     const key = sec.dataset.model;
     if (!XR.M[key]) return;
     const panel = sec.querySelector('.panel');
     if (!panel) return;
+    sec.querySelectorAll('.view-details').forEach(vd => vd.remove());
+    const linksWrap = sec.querySelector('.card-links') || (() => {
+      const d = document.createElement('div');
+      d.className = 'card-links';
+      panel.appendChild(d);
+      return d;
+    })();
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'plate-btn mono';
-    b.textContent = 'Open interactive plate ↗';
+    b.textContent = 'View Details ↗';
     b.addEventListener('click', () => open(key));
-    panel.appendChild(b);
+    linksWrap.prepend(b);
   });
 
   addEventListener('keydown', e => { if (e.key === 'Escape' && !md.hidden) close(); });

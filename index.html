@@ -18,10 +18,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  </noscript>
   <link rel="stylesheet" href="v2/css/style.css?v=2.82.7">
-  <link rel="stylesheet" href="v2/css/v2-shell.css?v=2.82.7">
+  <link rel="stylesheet" href="v2/css/v2-shell.css?v=2.82.8">
   <link rel="stylesheet" href="v2/css/desktop-experience.css?v=2.82.7">
+  <link rel="stylesheet" href="v2/css/unslop.css?v=2.89">
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
@@ -44,25 +50,24 @@
           <p class="gate-overline"><span class="gate-alert-icon" aria-hidden="true"><svg viewBox="0 0 48 44">
                 <path d="M24 3 45 40H3L24 3Z" />
                 <path d="M24 15v12m0 6v.5" />
-              </svg></span> WARNING · LAST CHANCE TO TURN BACK</p>
-          <h2 id="gate-title">You were<br><em>warned.</em></h2>
-          <p id="gate-copy" class="gate-joke">you need to scroll in this and it is a must or else !!!!</p>
-          <p class="gate-note"><span>MANDATORY</span> · SCROLL THROUGH THE FULL PORTFOLIO</p>
+              </svg></span> Warning · last chance to turn back</p>
+          <h2 id="gate-title">You were<br><em>warned</em></h2>
+          <p id="gate-copy" class="gate-joke">You have to scroll this. The projects, the roles, and the ending are further down.</p>
+          <p class="gate-note"><span>Mandatory</span> · scroll the full portfolio</p>
         </div>
         <aside class="gate-console" aria-label="Scroll warning details">
           <div class="gate-console-head"><span>SCROLL PROTOCOL</span><span>REQUIRED / 01</span></div>
           <div class="gate-readout" aria-label="Portfolio navigation details">
             <div class="gate-readout-row"><span class="gate-route-index">01</span><span
-                class="gate-readout-copy"><b>KEEP MOVING</b><small>Scroll through each section to complete the
-                  portfolio.</small></span><i class="gate-readout-mark" aria-hidden="true">↓</i></div>
-            <div class="gate-readout-row"><span class="gate-route-index">02</span><span class="gate-readout-copy"><b>THE
-                  NAV RAIL FOLLOWS</b><small>Your section marker stays with you all the way down.</small></span><i
+                class="gate-readout-copy"><b>Keep moving</b><small>Scroll each section to finish the portfolio.</small></span><i class="gate-readout-mark" aria-hidden="true">↓</i></div>
+            <div class="gate-readout-row"><span class="gate-route-index">02</span><span class="gate-readout-copy"><b>The
+                  rail follows</b><small>The section marker stays with you the whole way.</small></span><i
                 class="gate-readout-mark" aria-hidden="true">●</i></div>
-            <div class="gate-readout-row"><span class="gate-route-index">03</span><span class="gate-readout-copy"><b>NO
-                  SHORTCUTS</b><small>Projects, details, and the ending are further below.</small></span><i
+            <div class="gate-readout-row"><span class="gate-route-index">03</span><span class="gate-readout-copy"><b>No
+                  shortcut</b><small>Projects and the ending are further below.</small></span><i
                 class="gate-readout-mark" aria-hidden="true">···</i></div>
           </div>
-          <button class="gate-accept" type="button" data-gate-tour><span>01</span><b>OKAY, I ACCEPT</b><i
+          <button class="gate-accept" type="button" data-gate-tour><span>01</span><b>Okay, I accept</b><i
               aria-hidden="true">↓</i></button>
           <div class="gate-console-foot"><span><i></i> SCROLL REQUIRED</span><span>NO SKIP ROUTE</span></div>
         </aside>
@@ -73,7 +78,7 @@
 
   <header class="top">
     <button class="nav-rail-toggle" type="button" aria-label="Expand section menu" aria-expanded="false"
-      aria-controls="portfolio-sections"><span aria-hidden="true">☰</span><small>MENU</small></button>
+      aria-controls="portfolio-sections"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4.5h12M2 8h12M2 11.5h12" stroke="currentColor" stroke-width="1.5"/></svg></span><small>Menu</small></button>
     <nav class="nav-links" id="portfolio-sections" aria-label="Sections">
       <a href="#top">Home</a>
       <a href="#rca">Systems</a>
@@ -103,11 +108,11 @@
       aria-expanded="true" title="Minimize player">−</button>
     <button class="soundtrack-cover-button" id="open-soundtrack-cover" type="button"
       aria-label="Open the Midnight Overhaul cover artwork">
-      <img class="soundtrack-cover" src="assets/audio/midnight-overhaul-cover-black.svg" alt="">
+      <img class="soundtrack-cover" src="assets/audio/midnight-overhaul-cover-black.svg" width="56" height="56" alt="">
     </button>
     <div class="soundtrack-meta">
-      <span class="soundtrack-kicker">ORIGINAL SOUNDTRACK · 01</span>
-      <b>MIDNIGHT OVERHAUL</b>
+      <span class="soundtrack-kicker">Original soundtrack</span>
+      <b>Midnight Overhaul</b>
       <small>ROYSON SALIS · <span id="soundtrack-status">READY · 2:57</span></small>
     </div>
     <div class="soundtrack-deck">
@@ -117,10 +122,10 @@
       <span class="soundtrack-deck-signal" aria-hidden="true"><i></i><i></i><i></i></span>
       <button class="desktop-music" id="soundtrack-toggle" type="button" aria-label="Play the site soundtrack"
         aria-pressed="false">
-        <span class="music-glyph" aria-hidden="true">▶</span><span class="music-label">PLAY</span>
+        <span class="music-glyph" aria-hidden="true">▶</span><span class="music-label">Play</span>
       </button>
     </div>
-    <label class="soundtrack-volume"><span>VOL</span><input id="soundtrack-volume" type="range" min="0" max="1"
+    <label class="soundtrack-volume"><span>Volume</span><input id="soundtrack-volume" type="range" min="0" max="1"
         step="0.01" value="0.82" aria-label="Soundtrack volume"></label>
   </aside>
   <audio id="site-soundtrack" src="assets/audio/site-soundtrack.m4a" preload="none" loop></audio>
@@ -133,23 +138,30 @@
           <!-- Top 3 mini radial donut gauges -->
           <g transform="translate(158 34)">
             <circle cx="0" cy="0" r="10" fill="none" stroke="#181b1e" stroke-width="3" opacity=".18" />
-            <circle cx="0" cy="0" r="10" fill="none" stroke="#ff5a36" stroke-width="3" stroke-dasharray="42 22" transform="rotate(-90)" />
+            <circle cx="0" cy="0" r="10" fill="none" stroke="#ff5a36" stroke-width="3" stroke-dasharray="42 22"
+              transform="rotate(-90)" />
             <circle cx="28" cy="0" r="10" fill="none" stroke="#181b1e" stroke-width="3" opacity=".18" />
-            <circle cx="28" cy="0" r="10" fill="none" stroke="#0c0e10" stroke-width="3" stroke-dasharray="50 14" transform="rotate(-40 28 0)" />
+            <circle cx="28" cy="0" r="10" fill="none" stroke="#0c0e10" stroke-width="3" stroke-dasharray="50 14"
+              transform="rotate(-40 28 0)" />
             <circle cx="56" cy="0" r="10" fill="none" stroke="#181b1e" stroke-width="3" opacity=".18" />
-            <circle cx="56" cy="0" r="10" fill="none" stroke="#ff5a36" stroke-width="3" stroke-dasharray="28 36" transform="rotate(20 56 0)" />
+            <circle cx="56" cy="0" r="10" fill="none" stroke="#ff5a36" stroke-width="3" stroke-dasharray="28 36"
+              transform="rotate(20 56 0)" />
           </g>
           <!-- Outer precision degree tick ring & curved radial barcode centered at 250,250 -->
           <circle cx="250" cy="250" r="204" fill="none" stroke="rgba(12,14,16,0.22)" stroke-width="1" />
-          <circle cx="250" cy="250" r="194" fill="none" stroke="rgba(12,14,16,0.48)" stroke-width="4" stroke-dasharray="2 7" />
-          <circle cx="250" cy="250" r="168" fill="none" stroke="#0c0e10" stroke-width="6" stroke-dasharray="2 3 5 2 1 4 3 2" opacity=".78" />
-          <circle cx="250" cy="250" r="152" fill="none" stroke="#ff5a36" stroke-width="2.5" stroke-dasharray="85 260 35 600" stroke-dashoffset="30" />
+          <circle cx="250" cy="250" r="194" fill="none" stroke="rgba(12,14,16,0.48)" stroke-width="4"
+            stroke-dasharray="2 7" />
+          <circle cx="250" cy="250" r="168" fill="none" stroke="#0c0e10" stroke-width="6"
+            stroke-dasharray="2 3 5 2 1 4 3 2" opacity=".78" />
+          <circle cx="250" cy="250" r="152" fill="none" stroke="#ff5a36" stroke-width="2.5"
+            stroke-dasharray="85 260 35 600" stroke-dashoffset="30" />
           <!-- Crosshair & radial leaders -->
           <line x1="250" y1="26" x2="250" y2="54" stroke="rgba(12,14,16,0.5)" stroke-width="1" />
           <line x1="250" y1="446" x2="250" y2="474" stroke="rgba(12,14,16,0.5)" stroke-width="1" />
           <!-- Bottom-right mini spectrum wave graph box -->
           <g transform="translate(332 356)">
-            <rect x="0" y="0" width="56" height="44" rx="6" fill="#0b0d0f" stroke="rgba(255,90,54,0.65)" stroke-width="1" />
+            <rect x="0" y="0" width="56" height="44" rx="6" fill="#0b0d0f" stroke="rgba(255,90,54,0.65)"
+              stroke-width="1" />
             <path d="M4 28 Q14 10 26 24 T52 18 L52 40 L4 40 Z" fill="rgba(255,90,54,0.28)" />
             <path d="M4 28 Q14 10 26 24 T52 18" fill="none" stroke="#ff5a36" stroke-width="1.6" />
           </g>
@@ -181,7 +193,7 @@
         </div>
         <div class="cover-device-art-panel">
           <span>01 · MASTER</span>
-          <img src="assets/audio/midnight-overhaul-cover-black.svg"
+          <img src="assets/audio/midnight-overhaul-cover-black.svg" width="220" height="220"
             alt="Black and orange blueprint cover for Midnight Overhaul">
           <span>RS / ORIGINAL AUDIO</span>
         </div>
@@ -200,7 +212,7 @@
       </section>
       <div class="cover-dialog-caption">
         <span class="cover-dialog-overline">ORIGINAL SOUNDTRACK · 01 <i></i> 02:57 · LOOP</span>
-        <h2 id="soundtrack-cover-title">Midnight <em>Overhaul.</em></h2>
+        <h2 id="soundtrack-cover-title">Midnight <em>Overhaul</em></h2>
         <small>ROYSON SALIS · ENGINEER AFTER DARK</small>
         <div class="cover-dialog-trackline"><span>NOW SPINNING</span><span>01 / 01</span></div>
         <div class="cover-dialog-controls">
@@ -230,14 +242,14 @@
 
     <section class="mobile-hero" id="mobile-home">
       <p class="mobile-eyebrow">Systems &amp; full-stack engineer <span>· Karkala, India</span></p>
-      <h1>Royson<br><em>Salis.</em></h1>
+      <h1>Royson<br><em>Salis</em></h1>
       <p class="mobile-lede">I turn complex requirements into practical software and connected systems, from device to
         application.</p>
       <div class="mobile-actions">
         <a class="mobile-primary" href="mailto:roysonsalis2005@gmail.com">Get in touch <span>↗</span></a>
         <a href="https://github.com/Royson-salis-18" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
-      <div class="mobile-proof"><span>10 systems</span><span>345 tests</span><span>48 public repos</span><span>₹4L NAIN
+      <div class="mobile-proof"><span>10+ systems</span><span>62 GitHub repos</span><span>₹4L NAIN
           grant</span></div>
     </section>
 
@@ -293,15 +305,13 @@
                     <line x1="14" y1="1.5" x2="14" y2="14.5" stroke="currentColor" stroke-width="0.8" />
                   </svg></span>
               </div>
-              <button class="hero-version-chip" type="button" data-open-legacy
-                aria-label="Open portfolio version archive. Current portfolio version 2.82">PORTFOLIO <b>v2.82</b> ↗</button>
               <span class="panel-side-tag" aria-hidden="true">RS — 01</span>
               <span class="panel-barcode" aria-hidden="true"></span>
               <span class="kicker" data-reveal>Systems &amp; full-stack engineer</span>
               <button class="pron" id="pron" type="button" title="Hear the pronunciation">ROY-son SAH-lis</button>
               <h1 data-reveal>Royson <em>Salis.</em></h1>
-              <p class="lede" data-reveal>I turn complex requirements into clear architecture, connected components, and
-                products that can be tested, deployed, and understood.</p>
+              <p class="lede" data-reveal>I build software, embedded hardware, and AI tools—from wiring MCUs and Docker
+                pipelines to shipping interfaces people can actually use.</p>
               <div class="hero-dev-note" role="note" aria-label="Developer humor">
                 <blockquote>“Just one more <em>commit.</em>”</blockquote>
                 <p>Famous last words after midnight.</p>
@@ -341,8 +351,8 @@
                   <dd><a href="https://intellectaflow.com/" target="_blank" rel="noopener">DevOps intern, Intellectaflow
                       LLP ↗</a><br><a href="https://sylvedha.com" target="_blank" rel="noopener">CEO, Sylvedha LLP ↗</a>
                   </dd>
-                  <dt>Shipped</dt>
-                  <dd>10 systems · 345 tests · 48 public repos</dd>
+                  <dt>Built</dt>
+                  <dd>10+ systems · 62 GitHub repos</dd>
                   <dt>Milestones</dt>
                   <dd>BTS ’26 stall · ₹4L NAIN 2.0 · RCA paper under review</dd>
                   <dt>Open to</dt>
@@ -397,7 +407,8 @@
                 <div class="bp-landscape">
                   <div class="bp-left-pane">
                     <div class="bp-visual sh-view">
-                      <canvas data-hero="stack" aria-label="Interactive 3D Karkala beacon and career milestones globe"></canvas>
+                      <canvas data-hero="stack"
+                        aria-label="Interactive 3D Karkala beacon and career milestones globe"></canvas>
                       <div class="bp-pins" aria-hidden="true">
                         <span class="bp-pin tl"><i></i>01 · HOME</span>
                         <span class="bp-pin tr"><i></i>02 · SYLVEDHA</span>
@@ -408,36 +419,44 @@
                         EXPLODE</span>
                     </div>
                     <div class="bp-specs">
-                      <span class="bp-sec-label">02 · LOCATION &amp; DETAILS</span>
+                      <span class="bp-sec-label">02 · EDUCATION &amp; TOOLKIT</span>
                       <dl class="bp-dl">
-                        <dt>Coordinates</dt><dd>13.21° N, 74.99° E</dd>
-                        <dt>Education</dt><dd>B.E. AI &amp; ML · MITE, Moodbidri · 7.9 CGPA</dd>
-                        <dt>Milestones</dt><dd>BTS ’26 Stall (IIIT-B) · ₹4L NAIN 2.0 · RCA Paper</dd>
+                        <dt>Education</dt>
+                        <dd>B.E. AI &amp; ML · MITE, Moodbidri · 7.9 CGPA</dd>
+                        <dt>Languages</dt>
+                        <dd>Python · TypeScript · C++ · Kotlin · SQL</dd>
+                        <dt>Infra &amp; AI</dt>
+                        <dd>Docker · OpenTelemetry · Grafana · Local LLMs</dd>
+                        <dt>Hardware</dt>
+                        <dd>RPi · ESP32 · ESP8266 · STM32 · Arduino · RS485</dd>
                       </dl>
                     </div>
                   </div>
                   <div class="bp-right-pane">
                     <div class="bp-copy">
                       <span class="bp-sec-label">01 · SERVICES &amp; CAPABILITIES</span>
-                      <h3 class="bp-title">Hire me to <em>build it.</em></h3>
+                      <h2 class="bp-title">Hire me to <em>build it</em></h2>
                       <ul class="svc-list">
                         <li class="svc-row"><span class="svc-num">01</span>
-                          <div><b>Full-stack web apps</b><span>React · TypeScript · Node · FastAPI · Next-gen UI</span></div>
+                          <div><b>Full-stack web apps</b><span>React · TypeScript · Node · FastAPI · Next-gen UI</span>
+                          </div>
                         </li>
                         <li class="svc-row"><span class="svc-num">02</span>
-                          <div><b>DevOps &amp; reliability</b><span>Docker · CI/CD · Linux · OpenTelemetry · Grafana</span></div>
+                          <div><b>DevOps &amp; reliability</b><span>Docker · CI/CD · Linux · OpenTelemetry ·
+                              Grafana</span></div>
                         </li>
                         <li class="svc-row"><span class="svc-num">03</span>
-                          <div><b>AI &amp; embedded systems</b><span>Local LLM/RAG · Isolation Forest · ESP32 · RS485</span></div>
+                          <div><b>AI &amp; embedded systems</b><span>Local LLM/RAG · RPi · ESP32 · STM32 ·
+                              Arduino</span></div>
                         </li>
                       </ul>
                     </div>
                     <div class="bp-metrics-box">
                       <div class="stat-grid">
-                        <div class="stat-cell"><b>345</b><span>AUTOMATED TESTS</span></div>
+                        <div class="stat-cell"><b>10+</b><span>SYSTEMS BUILT</span></div>
                         <div class="stat-cell"><b>₹4L</b><span>NAIN 2.0 GRANT</span></div>
-                        <div class="stat-cell"><b>10</b><span>SHIPPED SYSTEMS</span></div>
-                        <div class="stat-cell"><b>48</b><span>PUBLIC REPOS</span></div>
+                        <div class="stat-cell"><b>2</b><span>ACTIVE ROLES</span></div>
+                        <div class="stat-cell"><b>62</b><span>GITHUB REPOS</span></div>
                       </div>
                       <a class="sheet-cta"
                         href="mailto:roysonsalis2005@gmail.com?subject=Engineering%20opportunity"><span>EMAIL ME TO
@@ -490,187 +509,315 @@
     <section id="rca" class="scene right" data-scene data-model="map">
       <div class="panel">
         <span class="kicker" data-reveal>System 01 · Observability · Research</span>
-        <h2 data-reveal>Microservice <em>Mapper.</em></h2>
-        <p class="lede" data-reveal>Failure prediction and root-cause analysis for Docker microservices.</p>
-        <p data-reveal>Telemetry comes in through OpenTelemetry. Anomalies are scored with Isolation Forest and a
-          dynamic Z-score, then probabilistic propagation over a call graph ranks the likely origins. The LLM layer
-          explains the findings, but only from the evidence.</p>
+        <h2 data-reveal>Microservice <em>Mapper</em></h2>
+        <p class="lede" data-reveal>Which service broke first? This tool quickly finds out, before errors pile up in the logs.</p>
+        <p data-reveal>It watches all services together, spots when things go wrong, and explains in plain words which
+          one caused the problem.</p>
         <p class="metric" data-reveal>345 automated tests · 15/15 security checks · co-authored paper under review</p>
         <ul class="parts" aria-label="Named parts of this system"></ul>
-        <div class="card-links"><a href="https://github.com/Royson-salis-18/profesional-ui-final-" target="_blank"
+        <div class="card-links"><button type="button" class="view-details" data-project="microservice-mapper">View Details</button><a href="https://github.com/Royson-salis-18/profesional-ui-final-" target="_blank"
             rel="noopener">Repository ↗</a></div>
       </div>
-    </section>
+          <div id="details-microservice-mapper" class="project-details" hidden>
+        <h3>Microservice Mapper</h3>
+        <p>Which service broke first? This tool quickly finds out, before errors pile up in the logs.</p>
+        <ul>
+        <li>Pulls OpenTelemetry traces over SSH without touching app code.</li>
+        <li>Scores anomalies with Isolation Forest and a dynamic Z-score.</li>
+        <li>Propagates failure through the live call graph to rank the likely origin.</li>
+        <li>A local model explains the root cause using only the gathered evidence.</li>
+        </ul>
+      </div>
+</section>
 
     <section id="aris" class="scene left" data-scene data-model="aris">
       <div class="panel">
         <span class="kicker" data-reveal>System 02 · IoT · Agriculture</span>
-        <h2 data-reveal>ARIS <em>field telemetry.</em></h2>
-        <p class="lede" data-reveal>Seven ESP32 subsystems, one cloud pipeline, three live dashboards.</p>
-        <p data-reveal>Dual ESP32 nodes read more than ten sensors over RS485, drive automated irrigation and lighting,
-          and send everything through Cloudflare Workers for ingestion and validation. Telegram alerts fire when
-          something fails.</p>
-        <p class="metric" data-reveal>Lead engineer across node firmware, live dashboard and Android app</p>
+        <h2 data-reveal>ARIS <em>field telemetry</em></h2>
+        <p class="lede" data-reveal>Two small computers watch a whole farm, and keep plants watered and lit on their own.</p>
+        <p data-reveal>More than ten soil and climate sensors feed the two ESP32 nodes. The nodes run the irrigation
+          and lighting, then send all readings to a cloud pipeline. If anything fails, you get an instant Telegram
+          alert.</p>
+        <p class="metric" data-reveal>Built the node firmware, Cloudflare ingestion API, dashboard, and Android app</p>
         <ul class="parts" aria-label="Named parts of this system"></ul>
-        <div class="card-links"><a href="https://aris-dashboard-h6jz.onrender.com/#/system" target="_blank"
+        <div class="card-links"><button type="button" class="view-details" data-project="aris">View Details</button><a href="https://aris-dashboard-h6jz.onrender.com/#/system" target="_blank"
             rel="noopener">Live dashboard ↗</a></div>
       </div>
-    </section>
+          <div id="details-aris" class="project-details" hidden>
+        <h3>ARIS Field Telemetry</h3>
+        <p>Two small computers watch a whole farm, and keep plants watered and lit on their own.</p>
+        <ul>
+        <li>Two ESP32 nodes read more than ten soil and climate sensors over RS485.</li>
+        <li>Nodes run automatic irrigation and grow lighting.</li>
+        <li>Readings go through a Cloudflare Workers pipeline for ingestion and validation.</li>
+        <li>If a sensor fails or a threshold trips, Telegram sends an instant alert.</li>
+        </ul>
+      </div>
+</section>
 
     <section id="armor" class="scene right" data-scene data-model="armor">
       <div class="panel">
         <span class="kicker" data-reveal>System 03 · Safety · Offline-first</span>
-        <h2 data-reveal>ARMOR <em>safety core.</em></h2>
-        <p class="lede" data-reveal>A rider safety app that keeps working with no internet.</p>
-        <p data-reveal>A hard impact starts a 30 second countdown, and the escalation runs from warn to check to SOS.
-          SOS goes out by SMS with a map link. The group is tracked inside a boundary ring, and a rider who separates is
-          flagged.</p>
-        <p class="metric" data-reveal>Built the offline Kotlin safety core and its 100 tests</p>
+        <h2 data-reveal>ARMOR <em>safety core</em></h2>
+        <p class="lede" data-reveal>Even without internet, you can call for help after a crash.</p>
+        <p data-reveal>If your phone detects a hard impact, a 30 second countdown starts. It then sends an SOS by
+          SMS with your live location. Your riding group is watched, and someone who leaves the safe zone is flagged.</p>
+        <p class="metric" data-reveal>Written in Kotlin · 100 unit &amp; state-machine tests</p>
         <ul class="parts" aria-label="Named parts of this system"></ul>
-        <div class="card-links"><a href="https://github.com/Royson-salis-18/Armour" target="_blank"
+        <div class="card-links"><button type="button" class="view-details" data-project="armor">View Details</button><a href="https://github.com/Royson-salis-18/Armour" target="_blank"
             rel="noopener">Repository ↗</a></div>
       </div>
-    </section>
+          <div id="details-armor" class="project-details" hidden>
+        <h3>ARMOR Safety Core</h3>
+        <p>Even without internet, you can call for help after a crash.</p>
+        <ul>
+        <li>Phone sensors detect a hard impact and start a 30 second countdown.</li>
+        <li>Escalation runs warn to check to SOS.</li>
+        <li>SOS goes out by SMS with a live GPS map link.</li>
+        <li>The riding group is tracked inside a boundary ring; anyone who leaves is flagged.</li>
+        </ul>
+      </div>
+</section>
 
     <section id="nutri" class="scene left" data-scene data-model="nutri">
       <div class="panel">
         <span class="kicker" data-reveal>System 04 · AgriTech · Full-stack</span>
-        <h2 data-reveal>NutriTech <em>chamber.</em></h2>
-        <p class="lede" data-reveal>A field advisor that helps farmers choose crops, plan fertilizer, predict yield and
-          decide what to do next.</p>
-        <p data-reveal>I led the system architecture, chamber CAD, and hardware-software integration. Soil and field
-          telemetry drive crop, fertilizer, and yield recommendations—backed by a ₹4L NAIN 2.0 grant and showcased at
-          the NAIN Innovation Conclave, IIIT Bangalore.</p>
-        <p class="metric" data-reveal>Technical lead: architecture, hardware vendors, API and ML service</p>
+        <h2 data-reveal>NutriTech <em>chamber</em></h2>
+        <p class="lede" data-reveal>Turn raw soil test numbers into easy decisions: which crop to plant, how much
+          fertilizer, and expected yield.</p>
+        <p data-reveal>Farmers get simple recommendations instead of raw NPK values. This was funded by a ₹4L NAIN 2.0
+          grant and shown at IIIT Bangalore.</p>
+        <p class="metric" data-reveal>₹4L NAIN 2.0 grant · shown at NAIN Innovation Conclave, IIIT-B</p>
         <ul class="parts" aria-label="Named parts of this system"></ul>
+        <div class="card-links"><button type="button" class="view-details" data-project="nutri">View Details</button></div>
       </div>
-    </section>
+          <div id="details-nutri" class="project-details" hidden>
+        <h3>NutriTech Chamber</h3>
+        <p>Turn raw soil test numbers into easy decisions: which crop to plant, how much fertilizer, and expected yield.</p>
+        <ul>
+        <li>I led the system architecture, chamber CAD, and hardware-software integration.</li>
+        <li>Soil and field telemetry drive crop, fertilizer, and yield recommendations.</li>
+        <li>Farmers get simple recommendations instead of raw NPK values.</li>
+        <li>Funded by a ₹4L NAIN 2.0 grant and shown at the NAIN Innovation Conclave, IIIT Bangalore.</li>
+        </ul>
+      </div>
+</section>
 
     <section id="pie" class="scene right" data-scene data-model="pie">
       <div class="panel">
         <span class="kicker" data-reveal>System 05 · AgriTech · Controlled environment</span>
-        <h2 data-reveal>PIE-auto <em>climate.</em></h2>
-        <p class="lede" data-reveal>Controlled-environment automation, validated on A-RIS hardware.</p>
-        <p data-reveal>An ESP32 drives climate control in a growth chamber, validated on an A-RIS node. Readings are
-          encrypted and synced to the cloud for analytics, and the same telemetry pipeline feeds a dataset.</p>
-        <p class="metric" data-reveal>Architected the automation, A-RIS validation, and encrypted cloud sync</p>
+        <h2 data-reveal>PIE-auto <em>climate</em></h2>
+        <p class="lede" data-reveal>A sealed chamber where an ESP32 automatically keeps temperature, humidity,
+          misting and grow lights at the right level.</p>
+        <p data-reveal>Every reading is recorded. The run creates a clean dataset that can be used for future AI
+          training.</p>
+        <p class="metric" data-reveal>Built the control loop, A-RIS validation, and encrypted cloud sync</p>
         <ul class="parts" aria-label="Named parts of this system"></ul>
+        <div class="card-links"><button type="button" class="view-details" data-project="pie">View Details</button></div>
       </div>
-    </section>
+          <div id="details-pie" class="project-details" hidden>
+        <h3>PIE-auto Climate</h3>
+        <p>A sealed chamber where an ESP32 automatically keeps temperature, humidity, misting and grow lights at the right level.</p>
+        <ul>
+        <li>An ESP32 drives the climate control loop inside a sealed chamber.</li>
+        <li>Every reading is encrypted and synced to the cloud.</li>
+        <li>Each run creates a clean dataset that can be used for future AI training.</li>
+        <li>Validated on A-RIS hardware.</li>
+        </ul>
+      </div>
+</section>
 
     <section id="resume" class="scene left" data-scene data-model="resume">
       <div class="panel">
         <span class="kicker" data-reveal>System 06 · Python · Explainable AI</span>
-        <h2 data-reveal>Resume <em>checker.</em></h2>
-        <p class="lede" data-reveal>It reads what applicants wrote, not what their files are called.</p>
-        <p data-reveal>It parses resume PDFs and an application form from a folder, matches each candidate by content,
-          and scores them 0 to 100 per criterion, so each score can be explained. Parsed resumes are cached by content
-          hash.</p>
-        <p class="metric" data-reveal>Built the parser, matcher and explainable scorer</p>
+        <h2 data-reveal>Resume <em>checker</em></h2>
+        <p class="lede" data-reveal>Score real skills, not just the file names.</p>
+        <p data-reveal>Point it at a folder of resume PDFs and an application form. It matches each candidate to the
+          requirements and gives a score with a simple reason for each result.</p>
+        <p class="metric" data-reveal>Python · content-hash caching · explainable per-criterion scoring</p>
         <ul class="parts" aria-label="Named parts of this system"></ul>
+        <div class="card-links"><button type="button" class="view-details" data-project="resume">View Details</button></div>
       </div>
-    </section>
+          <div id="details-resume" class="project-details" hidden>
+        <h3>Resume Checker</h3>
+        <p>Score real skills, not just the file names.</p>
+        <ul>
+        <li>Reads resume PDFs and an application form from a folder.</li>
+        <li>Matches each candidate to the requirements.</li>
+        <li>Scores each criterion from 0 to 100 with a written reason.</li>
+        <li>Parsed resumes are cached by content hash.</li>
+        </ul>
+      </div>
+</section>
 
     <section id="doc" class="scene right" data-scene data-model="doc">
       <div class="panel">
         <span class="kicker" data-reveal>System 07 · Local AI</span>
-        <h2 data-reveal>DocChat <em>on-device.</em></h2>
-        <p class="lede" data-reveal>Ask questions of your own PDFs, answered on your machine.</p>
-        <p data-reveal>Pages are chunked into passages, indexed, and matched to the question. A local model writes the
-          answer. No external API is called, so the cable can be cut and it still works.</p>
-        <p class="metric" data-reveal>Built the chunking, retrieval and local-model pipeline</p>
+        <h2 data-reveal>DocChat <em>on-device</em></h2>
+        <p class="lede" data-reveal>Ask questions about your own PDFs, with no internet needed.</p>
+        <p data-reveal>Your documents are turned into searchable notes, and a model on your machine answers from
+          them. Cut the internet and it still works.</p>
+        <p class="metric" data-reveal>Local RAG pipeline · Ollama · zero external API calls</p>
         <ul class="parts" aria-label="Named parts of this system"></ul>
+        <div class="card-links"><button type="button" class="view-details" data-project="doc">View Details</button></div>
       </div>
-    </section>
+          <div id="details-doc" class="project-details" hidden>
+        <h3>DocChat on-device</h3>
+        <p>Ask questions about your own PDFs, with no internet needed.</p>
+        <ul>
+        <li>Pages are chunked into passages and indexed.</li>
+        <li>A local model (Ollama) writes the answer from the index.</li>
+        <li>No external API is called, so the cable can be cut and it still works.</li>
+        </ul>
+      </div>
+</section>
 
     <section id="fund" class="scene left" data-scene data-model="fund">
       <div class="panel">
         <span class="kicker" data-reveal>System 08 · Web app</span>
-        <h2 data-reveal>MITE <em>Fundraiser.</em></h2>
-        <p class="lede" data-reveal>Browse college events, add to a cart, pay by UPI, and get the payment confirmed by
-          an admin.</p>
-        <p data-reveal>Students submit a UTR number and a screenshot as payment proof. The admin panel reviews each one
-          and confirms it, and payment status is stored in MongoDB behind JWT sessions.</p>
-        <p class="metric" data-reveal>Built the student, payment-proof and admin flows</p>
+        <h2 data-reveal>MITE <em>Fundraiser</em></h2>
+        <p class="lede" data-reveal>Students pick a college event, pay with UPI, and send a payment receipt for
+          verification.</p>
+        <p data-reveal>Admins check each receipt and confirm it. The payment status is stored safely in the backend.</p>
+        <p class="metric" data-reveal>Full-stack · UPI proof workflow · MongoDB + JWT</p>
         <ul class="parts" aria-label="Named parts of this system"></ul>
+        <div class="card-links"><button type="button" class="view-details" data-project="fund">View Details</button></div>
       </div>
-    </section>
+          <div id="details-fund" class="project-details" hidden>
+        <h3>MITE Fundraiser</h3>
+        <p>Students pick a college event, pay with UPI, and send a payment receipt for verification.</p>
+        <ul>
+        <li>Students pick a college event and pay via UPI.</li>
+        <li>They submit a UTR number and a screenshot as payment proof.</li>
+        <li>Admins check each receipt and confirm it.</li>
+        <li>Payment status is stored in MongoDB behind JWT sessions.</li>
+        </ul>
+      </div>
+</section>
 
     <section id="solo" class="scene right" data-scene data-model="solo">
       <div class="panel">
         <span class="kicker" data-reveal>System 09 · Gamified self-development</span>
-        <h2 data-reveal>Solo <em>Leveling.</em></h2>
-        <p class="lede" data-reveal>Self-development as a dungeon: clear tasks, level up, climb from E rank to S rank.
-        </p>
-        <p data-reveal>Five tasks clear a level. Power rating and XP segments show progress, and the S-rank gate sits at
-          the top of the climb.</p>
-        <p class="metric" data-reveal>The same idea built three ways: Flask, TypeScript, Flutter</p>
+        <h2 data-reveal>Solo <em>Leveling</em></h2>
+        <p class="lede" data-reveal>Turn daily habits into a game: complete tasks, level up, and climb from E rank to S
+          rank.</p>
+        <p data-reveal>Each day has five tasks. Power rating and progress show how close you are to the top.</p>
+        <p class="metric" data-reveal>Built 3× across Flask, TypeScript, and Flutter</p>
         <ul class="parts" aria-label="Named parts of this system"></ul>
+        <div class="card-links"><button type="button" class="view-details" data-project="solo">View Details</button></div>
       </div>
-    </section>
+          <div id="details-solo" class="project-details" hidden>
+        <h3>Solo Leveling</h3>
+        <p>Turn daily habits into a game: complete tasks, level up, and climb from E rank to S rank.</p>
+        <ul>
+        <li>Each day has five tasks.</li>
+        <li>Power rating and progress show how close you are to the top.</li>
+        <li>Streaks and XP track consistency across life stats.</li>
+        <li>The same idea was built three ways: Flask, TypeScript, Flutter.</li>
+        </ul>
+      </div>
+</section>
 
     <section id="rover" class="scene left" data-scene data-model="rover">
       <div class="panel">
         <span class="kicker" data-reveal>System 10 · Robotics · Edge Vision</span>
-        <h2 data-reveal>Trash-collecting <em>rover.</em></h2>
-        <p class="lede" data-reveal>ESP32-CAM firmware and a 6-DOF arm merged into one autonomous pickup system.</p>
-        <p data-reveal>An optimised YOLO model spots trash in the live camera feed, the 6-DOF arm picks it up and drops
-          it into the onboard bin, and a rotating front brush sweeps debris off the floor.</p>
-        <p class="metric" data-reveal>Tracked rover · ESP32-CAM · PWM servo driver · YOLO edge detection</p>
+        <h2 data-reveal>Trash-collecting <em>rover</em></h2>
+        <p class="lede" data-reveal>A small robot that finds litter, picks it up, and drops it in a bin.</p>
+        <p data-reveal>A camera model spots trash in the live view. The robot drives over it, a robotic arm picks it
+          up and drops it in the bin, and a brush sweeps the floor clean.</p>
+        <p class="metric" data-reveal>Tracked chassis · ESP32-CAM · PWM servo driver · YOLO detection</p>
         <ul class="parts" aria-label="Named parts of this system"></ul>
-        <div class="card-links"><button type="button" data-rover-explode>Explode parts</button><a
+        <div class="card-links"><button type="button" class="view-details" data-project="rover">View Details</button><button type="button" data-rover-explode>Explode parts</button><a
             href="https://drive.google.com/file/d/19_5qQfQEnVnaFQqEMvOnEQqSQvedCybe/view?usp=drive_link" target="_blank"
             rel="noopener">Rover demo video ↗</a></div>
       </div>
-    </section>
+          <div id="details-rover" class="project-details" hidden>
+        <h3>Trash-collecting Rover</h3>
+        <p>A small robot that finds litter, picks it up, and drops it in a bin.</p>
+        <ul>
+        <li>An optimized YOLO model spots litter in the live camera stream.</li>
+        <li>The robot steers to the litter and a 6-DOF arm picks it up.</li>
+        <li>A rotating front brush sweeps debris off the floor.</li>
+        <li>Picked items drop into the onboard bin.</li>
+        </ul>
+      </div>
+</section>
 
     <section id="saas" class="scene right" data-scene data-model="saas">
       <div class="panel">
         <span class="kicker" data-reveal>Bonus 01 · Platform</span>
-        <h2 data-reveal>SaaS <em>Suite.</em></h2>
-        <p class="lede" data-reveal>A zero-dependency Node platform for small B2B apps.</p>
-        <p data-reveal>One shared spine handles sessions, CSRF protection, plan limits per account, and Stripe and
-          Razorpay billing, with SQLite storage and scheduled jobs. Each small app runs on the same platform.</p>
+        <h2 data-reveal>SaaS <em>Suite</em></h2>
+        <p class="lede" data-reveal>A simple backend that small B2B apps can share.</p>
+        <p data-reveal>It provides user login, subscription plans, and payment handling. One small app can run on the
+          same base without adding heavy dependencies.</p>
         <p class="metric" data-reveal>165 tests passing · 0 runtime dependencies</p>
         <ul class="parts" aria-label="Named parts of this system"></ul>
-        <div class="card-links"><a href="https://github.com/Royson-salis-18/Saas" target="_blank"
+        <div class="card-links"><button type="button" class="view-details" data-project="saas">View Details</button><a href="https://github.com/Royson-salis-18/Saas" target="_blank"
             rel="noopener">Repository ↗</a></div>
       </div>
-    </section>
+          <div id="details-saas" class="project-details" hidden>
+        <h3>SaaS Suite</h3>
+        <p>A simple backend that small B2B apps can share.</p>
+        <ul>
+        <li>Handles user login (sessions) and CSRF protection.</li>
+        <li>Enforces plan quotas per account.</li>
+        <li>Uses SQLite storage with scheduled cron jobs.</li>
+        <li>Stripe and Razorpay handle billing. 165 tests pass, 0 runtime dependencies.</li>
+        </ul>
+      </div>
+</section>
 
     <section id="gesture" class="scene left" data-scene data-model="gesture">
       <div class="panel">
         <span class="kicker" data-reveal>Bonus 02 · Computer Vision</span>
-        <h2 data-reveal>Hand-Gesture <em>PC Control.</em></h2>
-        <p class="lede" data-reveal>Control cursor movement, clicks and scroll with your hand over a standard webcam.
-        </p>
-        <p data-reveal>MediaPipe tracks 21 hand landmarks in real time on-device, and PyAutoGUI maps pinches and swipes
-          to OS-level mouse actions with zero extra hardware.</p>
+        <h2 data-reveal>Hand-Gesture <em>PC Control</em></h2>
+        <p class="lede" data-reveal>Control your computer with hand gestures from a normal webcam.</p>
+        <p data-reveal>The camera tracks 21 hand landmarks. Pinches click, swipes scroll, and hand motion moves the
+          cursor. Nothing extra is needed.</p>
         <p class="metric" data-reveal>Python · OpenCV · MediaPipe · PyAutoGUI</p>
         <ul class="parts" aria-label="Named parts of this system"></ul>
-        <div class="card-links"><a href="https://github.com/Royson-salis-18/hand-gesture-pc-control" target="_blank"
+        <div class="card-links"><button type="button" class="view-details" data-project="gesture">View Details</button><a href="https://github.com/Royson-salis-18/hand-gesture-pc-control" target="_blank"
             rel="noopener">Repository ↗</a></div>
       </div>
-    </section>
+          <div id="details-gesture" class="project-details" hidden>
+        <h3>Hand-Gesture PC Control</h3>
+        <p>Control your computer with hand gestures from a normal webcam.</p>
+        <ul>
+        <li>MediaPipe tracks 21 hand landmarks in real time on-device.</li>
+        <li>PyAutoGUI maps pinches and swipes to OS-level mouse actions.</li>
+        <li>No extra hardware is needed.</li>
+        </ul>
+      </div>
+</section>
 
     <section id="watch" class="scene right" data-scene data-model="watch">
       <div class="panel">
         <span class="kicker" data-reveal>Bonus 03 · Embedded Hardware</span>
-        <h2 data-reveal>ESP8266 <em>Wristwatch.</em></h2>
-        <p class="lede" data-reveal>A custom smartwatch built around an ESP8266, OLED display, IMU and USB-C charging.
-        </p>
-        <p data-reveal>Syncs network time over Wi-Fi, detects wrist raises via the accelerometer/gyro, and drives alerts
-          through a micro vibration motor and buzzer inside a clear stacked enclosure.</p>
-        <p class="metric" data-reveal>ESP8266 · SSD1306 OLED · LiPo + TP4056 · Custom enclosure</p>
+        <h2 data-reveal>ESP8266 <em>Wristwatch</em></h2>
+        <p class="lede" data-reveal>A small custom smartwatch with a screen that shows the time.</p>
+        <p data-reveal>It syncs the clock over Wi-Fi, and you can control it by raising your wrist. Alerts can vibrate
+          or sound inside a small case.</p>
+        <p class="metric" data-reveal>ESP8266 · SSD1306 OLED · LiPo + TP4056 · Custom case</p>
         <ul class="parts" aria-label="Named parts of this system"></ul>
+        <div class="card-links"><button type="button" class="view-details" data-project="watch">View Details</button></div>
       </div>
-    </section>
+          <div id="details-watch" class="project-details" hidden>
+        <h3>ESP8266 Wristwatch</h3>
+        <p>A small custom smartwatch with a screen that shows the time.</p>
+        <ul>
+        <li>Uses an ESP8266, OLED display, IMU, and USB-C charging.</li>
+        <li>Syncs network time over Wi-Fi.</li>
+        <li>Wrist raise wakes the watch via the accelerometer/gyro.</li>
+        <li>Alerts can vibrate or sound inside a clear stacked case.</li>
+        </ul>
+      </div>
+</section>
 
     <!-- ============ LOCATION & CONTACT: merged 3D globe scene ============ -->
     <section id="contact" class="scene right" data-scene>
       <div class="panel">
         <span class="kicker" data-reveal>Location &amp; Contact</span>
-        <h2 data-reveal>Systems that <em>hold up.</em></h2>
+        <h2 data-reveal>Systems that <em>hold up</em></h2>
         <p class="lede" data-reveal>Open to full-stack, systems, AI/ML and DevOps roles, or ambitious collaborations.
           Drag the globe to spin it or tap the orange Karkala pin.</p>
         <dl class="facts" data-reveal>
@@ -699,7 +846,7 @@
     <section id="experience" class="chapter">
       <div class="chapter-in">
         <span class="kicker" data-reveal>Experience &amp; engineering</span>
-        <h2 data-reveal>Work, research &amp; <em>education.</em></h2>
+        <h2 data-reveal>Work, research &amp; <em>education</em></h2>
         <p class="chapter-lede" data-reveal>From co-founding an AgriTech LLP and interning in DevOps to publishing
           microservice RCA research.</p>
 
@@ -834,24 +981,24 @@
     <section id="about" class="chapter">
       <div class="chapter-in">
         <span class="kicker" data-reveal>Profile &amp; stack</span>
-        <h2 data-reveal>Tools for building <em>reliable systems.</em></h2>
-        <p class="chapter-lede" data-reveal>I design around the joins between layers: how a device reports, services
-          reason about its data, operations keep it healthy, and people make sense of the result.</p>
+        <h2 data-reveal>Tools I actually <em>build with</em></h2>
+        <p class="chapter-lede" data-reveal>I prefer working across the full stack—from soldering ESP32 sensor buses to
+          debugging Docker containers and shipping the frontend.</p>
         <blockquote class="quip" data-reveal>“My skills section used to look like I clicked <strong>‘Select
             all’</strong>.
-          I narrowed it down. The projects can provide the evidence.”
+          I cut the fluff—every item below is backed by a repo or a physical build above.”
         </blockquote>
 
         <div class="kp" data-reveal>
-          <div><b>48</b><small>public repositories</small></div>
-          <div><b>10</b><small>featured systems</small></div>
+          <div><b>62</b><small>GitHub repositories</small></div>
+          <div><b>10+</b><small>end-to-end systems</small></div>
           <div><b>₹4L</b><small>NAIN 2.0 govt. grant</small></div>
-          <div><b>1</b><small>paper under review</small></div>
+          <div><b>1</b><small>RCA paper under review</small></div>
         </div>
 
         <div class="stk-header" data-reveal>
           <span class="kicker">Core skills</span>
-          <p class="stk-note">A short list of strengths I can back up with shipped work.</p>
+          <p class="stk-note">What I reach for first when starting a new build.</p>
         </div>
         <div class="stk-grid" data-reveal>
           <div class="stk-box"><span class="stk-k"><svg class="stk-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -905,7 +1052,8 @@
             <p><b>Observability &amp; ML</b><span>OpenTelemetry · Grafana · Prometheus · Loki · OpenCV · MediaPipe ·
                 scikit-learn · local LLMs</span></p>
             <p><b>Data stores</b><span>PostgreSQL · Neo4j · MySQL · SQLite · MongoDB · Supabase</span></p>
-            <p><b>Embedded &amp; IoT</b><span>ESP32 · Raspberry Pi · RS485 · SIM7600X · Arduino</span></p>
+            <p><b>Embedded &amp; IoT</b><span>Raspberry Pi · ESP32 · ESP8266 · STM32 · Arduino · Jetson Nano (early) ·
+                RS485 · SIM7600X</span></p>
             <p><b>CAD &amp; 3D</b><span>Fusion 360 · Blender · enclosures · growth chambers</span></p>
             <p><b>Operating systems</b><span>Linux · macOS · Windows</span></p>
           </div>
@@ -916,38 +1064,35 @@
     <section id="interests" class="chapter">
       <div class="chapter-in">
         <span class="kicker" data-reveal>Interests</span>
-        <h2 data-reveal>Complex systems <em>&amp; real-world builds.</em></h2>
-        <p class="chapter-lede" data-reveal>Exploring how architecture, motion, hardware, and custom logic come together
-          into practical tools.</p>
+        <h2 data-reveal>What keeps me <em>building</em></h2>
+        <p class="chapter-lede" data-reveal>Where software architecture, interactive 3D, and physical hardware overlap.
+        </p>
         <div class="grid-2" data-reveal>
           <article class="card"><span class="n">01</span>
-            <h3>Complex systems &amp; architecture</h3>
-            <p>Mapping how services, data flows, and failure boundaries fit together cleanly before writing the code.
-            </p>
+            <h3>System architecture &amp; failure modes</h3>
+            <p>Tracing how services talk, where bottlenecks start, and how to isolate failures before users notice.</p>
           </article>
           <article class="card"><span class="n">02</span>
-            <h3>3D graphics &amp; interactive motion</h3>
-            <p>Exploring real-time 3D visuals, CAD-inspired layouts, and fluid site animations that make technical
-              interfaces intuitive.</p>
+            <h3>3D graphics &amp; interactive UI</h3>
+            <p>Building real-time 3D wireframes and motion that explain complex hardware/software instead of just
+              decorating a page.</p>
           </article>
           <article class="card"><span class="n">03</span>
-            <h3>Hardware, robotics &amp; embedded ML</h3>
-            <p>Working close to sensors, microcontrollers, and robotics — pairing physical hardware with lightweight
-              on-device ML.</p>
+            <h3>Robotics &amp; embedded ML</h3>
+            <p>Putting lightweight vision and inference directly on microcontrollers, rovers, and field sensors.</p>
           </article>
           <article class="card"><span class="n">04</span>
-            <h3>Custom logic &amp; algorithms</h3>
-            <p>Building decision logic and algorithms from first principles rather than treating every problem as a
-              black
-              box.</p>
+            <h3>First-principles logic</h3>
+            <p>Writing custom scoring, routing, and state machines by hand so every decision can be inspected and
+              debugged.</p>
           </article>
           <article class="card wide"><span class="n">05</span>
-            <h3>End-to-end real-world solutions</h3>
-            <p>Taking ideas from early prototype to deployed software and hardware for everyday problems — including
-              practical agri-tech systems when the field calls for it.</p>
+            <h3>Field-ready AgriTech</h3>
+            <p>Taking prototypes out of the lab—wiring waterproof enclosures, RS485 probes, and dashboards farmers can
+              actually rely on.</p>
           </article>
         </div>
-        <p class="bigline" data-reveal>“Build from first principles, test in the real world, keep the interface honest.”
+        <p class="bigline" data-reveal>“Test it on real hardware. Keep the interface honest.”
         </p>
       </div>
     </section>
@@ -967,112 +1112,122 @@
 
     <section id="also" class="chapter">
       <div class="chapter-in">
-        <span class="kicker" data-reveal>Also built &amp; certifications</span>
-        <h2 data-reveal>Smaller <em>experiments &amp; certs.</em></h2>
-        <ul class="idx" data-reveal>
-          <li><a href="https://github.com/Royson-salis-18/ai-roadmap-app" target="_blank" rel="noopener"><span
-                class="label">01 · FastAPI + React ↗</span><b>AI Roadmap &amp; Task Suite</b><em>Full-stack AI learning
-                roadmap tracker and interactive schedule visualizer</em></a></li>
-          <li><a href="https://github.com/Royson-salis-18/soil-pdf-to-sheets-manager" target="_blank"
-              rel="noopener"><span class="label">02 · Streamlit ↗</span><b>Soil PDF to Sheets</b><em>Streamlit pipeline
-                extracting soil test PDFs directly into Google Sheets</em></a></li>
-          <li><a href="https://github.com/Royson-salis-18/hand-gesture-pc-control" target="_blank" rel="noopener"><span
-                class="label">03 · Vision / CV ↗</span><b>Hand-Gesture PC Control</b><em>Webcam mouse, click, and
-                scroll controller built with MediaPipe &amp; PyAutoGUI</em></a></li>
-          <li><a href="https://github.com/Royson-salis-18/mediapipe-pose-face-experiments" target="_blank"
-              rel="noopener"><span class="label">04 · OpenCV ↗</span><b>MediaPipe Pose &amp; Face Lab</b><em>Real-time
-                face mesh, pose detection, and webcam landmark experiments</em></a></li>
-          <li><a href="https://github.com/Royson-salis-18/study-master-pro-pdf-notes" target="_blank"
-              rel="noopener"><span class="label">05 · PDF + Q&amp;A ↗</span><b>StudyMaster Pro</b><em>Interactive PDF
-                and text document Q&amp;A reader for structured study notes</em></a></li>
-          <li><a href="https://github.com/Royson-salis-18/youtube-learning-manager" target="_blank" rel="noopener"><span
-                class="label">06 · Python ↗</span><b>YouTube Learning Manager</b><em>Desktop
-                learning playlist and video manager with a cyberpunk UI</em></a></li>
-          <li><a href="https://github.com/Royson-salis-18/dasboard_e.s" target="_blank" rel="noopener"><span
-                class="label">07 · Streamlit + Plotly ↗</span><b>Agri Soil Telemetry</b><em>Tomato cultivation soil
-                monitoring dashboard connected to Google Sheets</em></a></li>
-          <li><a href="https://github.com/Royson-salis-18/Bird-data-ML-app" target="_blank" rel="noopener"><span
-                class="label">08 · ML ↗</span><b>Bird Data ML</b><em>Machine learning classifier with an interactive
-                Streamlit visualization</em></a></li>
-          <li><a href="https://github.com/Royson-salis-18/Arise-flutter-app" target="_blank" rel="noopener"><span
-                class="label">09 · Flutter ↗</span><b>Arise</b><em>Flutter habit tracker for daily
-                self-development</em></a></li>
-          <li><a href="https://github.com/Royson-salis-18/Nutritech-Dashboard" target="_blank" rel="noopener"><span
-                class="label">10 · Web ↗</span><b>NutriTech Dashboard</b><em>Telemetry dashboard and web interface for
-                NutriTech field units</em></a></li>
-          <li><a href="https://github.com/Royson-salis-18/griltalab" target="_blank" rel="noopener"><span
-                class="label">11 · TypeScript ↗</span><b>GrilTalab</b><em>TypeScript restaurant ordering and brand
-                web experience</em></a></li>
-          <li><a href="https://github.com/Royson-salis-18/ai-learning-task-manager" target="_blank" rel="noopener"><span
-                class="label">12 · Flask + SQLAlchemy ↗</span><b>AI Learning Task API</b><em>Structured AI learning
-                path and daily task tracking backend</em></a></li>
-        </ul>
-        <details class="toolkit-more repo-archive-more" data-reveal>
-          <summary><span>Other Public Repositories (19 archived · tools, UI &amp; notebooks)</span><em>Expand ▾</em>
+        <div class="also-split">
+          <div class="also-intro">
+            <span class="kicker" data-reveal>Also built &amp; certifications</span>
+            <h2 data-reveal>Smaller <em>experiments &amp; certs</em></h2>
+            <p class="chapter-lede" data-reveal>Focused utilities, computer-vision tools, telemetry dashboards, and verified credentials. Open the archive below to browse all 12 builds and 19 repositories.</p>
+            <div class="certs-strip" data-reveal aria-label="Certifications">
+              <div class="cert-item"><span>DeepLearning.AI</span><b>Neural Networks &amp; Deep Learning</b><small>Feb
+                  2025</small></div>
+              <div class="cert-item"><span>IBM · Coursera</span><b>Exploratory Data Analysis for ML</b><small>Jan
+                  2025</small></div>
+              <div class="cert-item"><span>Short courses</span><b>AI pipelines, IoT &amp; modern
+                  web</b><small>Ongoing</small></div>
+              <div class="cert-item"><span>In progress</span><b>AWS &amp; GCP cloud certifications</b><small>Target
+                  2026</small></div>
+            </div>
+          </div>
+          <ul class="idx also-featured" data-reveal aria-label="Featured experiments">
+            <li><a href="https://github.com/Royson-salis-18/ai-roadmap-app" target="_blank" rel="noopener"><span
+                  class="label">01 · FastAPI + React ↗</span><b>AI Roadmap &amp; Task Suite</b><em>Full-stack AI learning
+                  roadmap tracker and interactive schedule visualizer</em></a></li>
+            <li><a href="https://github.com/Royson-salis-18/soil-pdf-to-sheets-manager" target="_blank"
+                rel="noopener"><span class="label">02 · Streamlit ↗</span><b>Soil PDF to Sheets</b><em>Streamlit pipeline
+                  extracting soil test PDFs directly into Google Sheets</em></a></li>
+            <li><a href="https://github.com/Royson-salis-18/hand-gesture-pc-control" target="_blank" rel="noopener"><span
+                  class="label">03 · Vision / CV ↗</span><b>Hand-Gesture PC Control</b><em>Webcam mouse, click, and
+                  scroll controller built with MediaPipe &amp; PyAutoGUI</em></a></li>
+          </ul>
+        </div>
+
+        <details class="toolkit-more repo-archive-more" id="also-archive-toggle" data-reveal>
+          <summary><span>All 12 Experiments &amp; 19 Archived Repositories</span><em>Expand ▾</em>
           </summary>
-          <div class="toolkit-categories">
-            <div class="toolkit-cat">
-              <h5>Web &amp; UI Builds</h5>
-              <p>
-                <a href="https://github.com/Royson-salis-18/designer-hub" target="_blank" rel="noopener">designer-hub
-                  ↗</a> ·
-                <a href="https://github.com/Royson-salis-18/jujutsu-kaisen-sukuna-landing-page" target="_blank"
-                  rel="noopener">sukuna-landing-page ↗</a> ·
-                <a href="https://github.com/Royson-salis-18/winter_arc_todolist" target="_blank"
-                  rel="noopener">winter_arc_todolist ↗</a> ·
-                <a href="https://github.com/Royson-salis-18/Solo_Tasks" target="_blank" rel="noopener">Solo_Tasks ↗</a>
-                ·
-                <a href="https://github.com/Royson-salis-18/nutritech-landingpage" target="_blank"
-                  rel="noopener">nutritech-landingpage ↗</a> ·
-                <a href="https://github.com/Royson-salis-18/studio" target="_blank" rel="noopener">studio ↗</a> ·
-                <a href="https://github.com/Royson-salis-18/lumiere" target="_blank" rel="noopener">lumiere ↗</a> ·
-                <a href="https://github.com/Royson-salis-18/small-experiments" target="_blank"
-                  rel="noopener">small-experiments ↗</a>
-              </p>
-            </div>
-            <div class="toolkit-cat">
-              <h5>Python, Data &amp; Desktop</h5>
-              <p>
-                <a href="https://github.com/Royson-salis-18/Visualizer" target="_blank" rel="noopener">Visualizer ↗</a>
-                ·
-                <a href="https://github.com/Royson-salis-18/csv-excel-viewer" target="_blank"
-                  rel="noopener">csv-excel-viewer ↗</a> ·
-                <a href="https://github.com/Royson-salis-18/tkinter-calculator-filemanager" target="_blank"
-                  rel="noopener">tkinter-calculator-filemanager ↗</a> ·
-                <a href="https://github.com/Royson-salis-18/flask-rest-api-tutorial" target="_blank"
-                  rel="noopener">flask-rest-api-tutorial ↗</a> ·
-                <a href="https://github.com/Royson-salis-18/Recent-anime-release-app" target="_blank"
-                  rel="noopener">Recent-anime-release-app ↗</a> ·
-                <a href="https://github.com/Royson-salis-18/agrichat-bot-using-dhenu-api" target="_blank"
-                  rel="noopener">agrichat-bot-using-dhenu-api ↗</a>
-              </p>
-            </div>
-            <div class="toolkit-cat">
-              <h5>ML &amp; Notebooks</h5>
-              <p>
-                <a href="https://github.com/Royson-salis-18/movie-recommendation" target="_blank"
-                  rel="noopener">movie-recommendation ↗</a> ·
-                <a href="https://github.com/Royson-salis-18/MLrepo" target="_blank" rel="noopener">MLrepo ↗</a> ·
-                <a href="https://github.com/Royson-salis-18/ml_pipeline" target="_blank" rel="noopener">ml_pipeline
-                  ↗</a> ·
-                <a href="https://github.com/Royson-salis-18/kaggle-workshop" target="_blank"
-                  rel="noopener">kaggle-workshop ↗</a> ·
-                <a href="https://github.com/Royson-salis-18/experiments-rpi" target="_blank"
-                  rel="noopener">experiments-rpi ↗</a>
-              </p>
+          <div class="also-expanded-body">
+            <ul class="idx also-more-grid">
+              <li><a href="https://github.com/Royson-salis-18/mediapipe-pose-face-experiments" target="_blank"
+                  rel="noopener"><span class="label">04 · OpenCV ↗</span><b>MediaPipe Pose &amp; Face Lab</b><em>Real-time
+                    face mesh, pose detection, and webcam landmark experiments</em></a></li>
+              <li><a href="https://github.com/Royson-salis-18/study-master-pro-pdf-notes" target="_blank"
+                  rel="noopener"><span class="label">05 · PDF + Q&amp;A ↗</span><b>StudyMaster Pro</b><em>Interactive PDF
+                    and text document Q&amp;A reader for structured study notes</em></a></li>
+              <li><a href="https://github.com/Royson-salis-18/youtube-learning-manager" target="_blank" rel="noopener"><span
+                    class="label">06 · Python ↗</span><b>YouTube Learning Manager</b><em>Desktop
+                    learning playlist and video manager</em></a></li>
+              <li><a href="https://github.com/Royson-salis-18/dasboard_e.s" target="_blank" rel="noopener"><span
+                    class="label">07 · Streamlit + Plotly ↗</span><b>Agri Soil Telemetry</b><em>Tomato cultivation soil
+                    monitoring dashboard connected to Google Sheets</em></a></li>
+              <li><a href="https://github.com/Royson-salis-18/Bird-data-ML-app" target="_blank" rel="noopener"><span
+                    class="label">08 · ML ↗</span><b>Bird Data ML</b><em>Machine learning classifier with an interactive
+                    Streamlit visualization</em></a></li>
+              <li><a href="https://github.com/Royson-salis-18/Arise-flutter-app" target="_blank" rel="noopener"><span
+                    class="label">09 · Flutter ↗</span><b>Arise</b><em>Flutter habit tracker for daily
+                    self-development</em></a></li>
+              <li><a href="https://github.com/Royson-salis-18/Nutritech-Dashboard" target="_blank" rel="noopener"><span
+                    class="label">10 · Web ↗</span><b>NutriTech Dashboard</b><em>Telemetry dashboard and web interface for
+                    NutriTech field units</em></a></li>
+              <li><a href="https://github.com/Royson-salis-18/griltalab" target="_blank" rel="noopener"><span
+                    class="label">11 · TypeScript ↗</span><b>GrilTalab</b><em>TypeScript restaurant ordering and brand
+                    web experience</em></a></li>
+              <li><a href="https://github.com/Royson-salis-18/ai-learning-task-manager" target="_blank" rel="noopener"><span
+                    class="label">12 · Flask + SQLAlchemy ↗</span><b>AI Learning Task API</b><em>Structured AI learning
+                    path and daily task tracking backend</em></a></li>
+            </ul>
+            <div class="toolkit-categories">
+              <div class="toolkit-cat">
+                <h5>Web &amp; UI Builds</h5>
+                <p>
+                  <a href="https://github.com/Royson-salis-18/designer-hub" target="_blank" rel="noopener">designer-hub
+                    ↗</a> ·
+                  <a href="https://github.com/Royson-salis-18/jujutsu-kaisen-sukuna-landing-page" target="_blank"
+                    rel="noopener">sukuna-landing-page ↗</a> ·
+                  <a href="https://github.com/Royson-salis-18/winter_arc_todolist" target="_blank"
+                    rel="noopener">winter_arc_todolist ↗</a> ·
+                  <a href="https://github.com/Royson-salis-18/Solo_Tasks" target="_blank" rel="noopener">Solo_Tasks ↗</a>
+                  ·
+                  <a href="https://github.com/Royson-salis-18/nutritech-landingpage" target="_blank"
+                    rel="noopener">nutritech-landingpage ↗</a> ·
+                  <a href="https://github.com/Royson-salis-18/studio" target="_blank" rel="noopener">studio ↗</a> ·
+                  <a href="https://github.com/Royson-salis-18/lumiere" target="_blank" rel="noopener">lumiere ↗</a> ·
+                  <a href="https://github.com/Royson-salis-18/small-experiments" target="_blank"
+                    rel="noopener">small-experiments ↗</a>
+                </p>
+              </div>
+              <div class="toolkit-cat">
+                <h5>Python, Data &amp; Desktop</h5>
+                <p>
+                  <a href="https://github.com/Royson-salis-18/Visualizer" target="_blank" rel="noopener">Visualizer ↗</a>
+                  ·
+                  <a href="https://github.com/Royson-salis-18/csv-excel-viewer" target="_blank"
+                    rel="noopener">csv-excel-viewer ↗</a> ·
+                  <a href="https://github.com/Royson-salis-18/tkinter-calculator-filemanager" target="_blank"
+                    rel="noopener">tkinter-calculator-filemanager ↗</a> ·
+                  <a href="https://github.com/Royson-salis-18/flask-rest-api-tutorial" target="_blank"
+                    rel="noopener">flask-rest-api-tutorial ↗</a> ·
+                  <a href="https://github.com/Royson-salis-18/Recent-anime-release-app" target="_blank"
+                    rel="noopener">Recent-anime-release-app ↗</a> ·
+                  <a href="https://github.com/Royson-salis-18/agrichat-bot-using-dhenu-api" target="_blank"
+                    rel="noopener">agrichat-bot-using-dhenu-api ↗</a>
+                </p>
+              </div>
+              <div class="toolkit-cat">
+                <h5>ML &amp; Notebooks</h5>
+                <p>
+                  <a href="https://github.com/Royson-salis-18/movie-recommendation" target="_blank"
+                    rel="noopener">movie-recommendation ↗</a> ·
+                  <a href="https://github.com/Royson-salis-18/MLrepo" target="_blank" rel="noopener">MLrepo ↗</a> ·
+                  <a href="https://github.com/Royson-salis-18/ml_pipeline" target="_blank" rel="noopener">ml_pipeline
+                    ↗</a> ·
+                  <a href="https://github.com/Royson-salis-18/kaggle-workshop" target="_blank"
+                    rel="noopener">kaggle-workshop ↗</a> ·
+                  <a href="https://github.com/Royson-salis-18/experiments-rpi" target="_blank"
+                    rel="noopener">experiments-rpi ↗</a>
+                </p>
+              </div>
             </div>
           </div>
         </details>
-        <div class="certs-strip" data-reveal aria-label="Certifications">
-          <div class="cert-item"><span>DeepLearning.AI</span><b>Neural Networks &amp; Deep Learning</b><small>Feb
-              2025</small></div>
-          <div class="cert-item"><span>IBM · Coursera</span><b>Exploratory Data Analysis for ML</b><small>Jan
-              2025</small></div>
-          <div class="cert-item"><span>Short courses</span><b>AI pipelines, IoT &amp; modern
-              web</b><small>Ongoing</small></div>
-          <div class="cert-item"><span>In progress</span><b>AWS &amp; GCP cloud certifications</b><small>Target
-              2026</small></div>
-        </div>
       </div>
     </section>
 
@@ -1086,7 +1241,7 @@
             href="https://sylvedha.com/" target="_blank" rel="noopener noreferrer"
             aria-label="Sylvedha LLP website"><img
               src="https://sylvedha.com/_next/image?q=75&amp;url=%2Fimages%2Flogo-horizontal-dark-green.webp&amp;w=640"
-              alt="Sylvedha"></a>
+              width="140" height="32" alt="Sylvedha"></a>
         </div>
         <nav class="foot-quick-links" aria-label="Quick links"><span>QUICK LINKS</span><a href="#rca">Projects
             <b>↗</b></a><a href="#experience">Experience <b>↗</b></a><a href="#about">Toolkit <b>↗</b></a><a
@@ -1104,7 +1259,7 @@
               </svg>LinkedIn <i>↗</i></a><a class="foot-sylvedha-social" href="https://sylvedha.com/" target="_blank"
               rel="noopener" aria-label="Sylvedha website"><img
                 src="https://sylvedha.com/_next/image?q=75&amp;url=%2Fimages%2Flogo-horizontal-dark-green.webp&amp;w=640"
-                alt="Sylvedha"><i>↗</i></a><a href="https://www.instagram.com/thecertifiedafk/" target="_blank"
+                width="140" height="32" alt="Sylvedha"><i>↗</i></a><a href="https://www.instagram.com/thecertifiedafk/" target="_blank"
               rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="5" />
                 <circle cx="12" cy="12" r="4" />
@@ -1204,7 +1359,7 @@
   <script src="v2/js/hero.js?v=2.82.7"></script>
   <script src="v2/js/experience-wireframes.js"></script>
   <script src="v2/js/v2-shell.js?v=2.82.7"></script>
-  <script src="v2/js/experience-audio.js?v=2.82.7"></script>
+  <script src="v2/js/experience-audio.js?v=2.85"></script>
 </body>
 
 </html>

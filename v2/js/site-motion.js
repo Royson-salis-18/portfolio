@@ -69,14 +69,12 @@
     });
   };
 
-  // Scroll-linked depth for the story panels. The hero is excluded because
-  // hero.js owns its scroll fade and 3D rig.
+  // Scroll-linked depth for the story panels (starts at 0 to avoid initial CLS).
   document.querySelectorAll('main .scene[data-scene]:not(#top) > .panel').forEach((panel) => {
     const section = panel.closest('section');
     if (!section) return;
     animate(panel, {
-      translateY: [18, -18],
-      rotateX: [1.2, -1.2],
+      translateY: [0, -16],
       duration: 1000,
       ease: 'linear',
       autoplay: onScroll({
@@ -87,4 +85,77 @@
       })
     });
   });
+
+  // Studio Size x Anime.js: tactile spring press feedback on primary controls
+  const pressEase = typeof A.spring === 'function'
+    ? A.spring({ stiffness: 460, damping: 28, mass: 0.7 })
+    : 'out(3)';
+
+  document.addEventListener('pointerdown', (e) => {
+    const btn = e.target.closest('.plate-btn, .explode-btn, .sheet-cta, .xp-filters button');
+    if (!btn) return;
+    animate(btn, { scale: [1, 0.97], duration: 140, ease: 'out(2)' });
+  });
+
+  document.addEventListener('pointerup', (e) => {
+    const btn = e.target.closest('.plate-btn, .explode-btn, .sheet-cta, .xp-filters button');
+    if (!btn) return;
+    animate(btn, { scale: 1, duration: 280, ease: pressEase });
+  });
+
+  // Staggered chapter grid reveals for timeline, bento cards, and index tiles
+  const chapterGrids = [
+    '#experience .timeline li',
+    '#about .kp > div',
+    '#about .stk-box',
+    '#interests .card',
+    '#also .idx li',
+    '#also .cert-item'
+  ];
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      const batch = [];
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        batch.push(entry.target);
+      });
+      if (!batch.length) return;
+      utils.set(batch, { opacity: 0, translateY: 16 });
+      animate(batch, {
+        opacity: [0, 1],
+        translateY: [16, 0],
+        duration: 620,
+        delay: stagger(45),
+        ease: 'out(3)',
+        onComplete: () => clearMotionStyles(batch)
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+
+    chapterGrids.forEach((sel) => {
+      document.querySelectorAll(sel).forEach((el) => io.observe(el));
+    });
+  }
+
+  // Animated staggered cards when #also archive drawer opens
+  const alsoToggle = document.getElementById('also-archive-toggle');
+  if (alsoToggle) {
+    alsoToggle.addEventListener('toggle', () => {
+      const label = alsoToggle.querySelector('summary em');
+      if (label) label.textContent = alsoToggle.open ? 'Collapse ▴' : 'Expand ▾';
+      if (!alsoToggle.open) return;
+      const items = [...alsoToggle.querySelectorAll('.also-more-grid li, .toolkit-cat')];
+      if (!items.length) return;
+      utils.set(items, { opacity: 0, translateY: 14 });
+      animate(items, {
+        opacity: [0, 1],
+        translateY: [14, 0],
+        duration: 520,
+        delay: stagger(35),
+        ease: 'out(3)',
+        onComplete: () => clearMotionStyles(items)
+      });
+    });
+  }
 })();
