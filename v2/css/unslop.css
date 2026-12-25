@@ -1414,6 +1414,10 @@ body.light .top .nav-links a:hover {
   background: rgba(175, 212, 255, 0.14) !important;
 }
 
+body.light .top .ver-pill {
+  display: none !important;
+}
+
 body.light .top .ver-btn {
   background: rgba(255, 90, 54, 0.14) !important;
   border-color: rgba(255, 90, 54, 0.45) !important;
@@ -2073,6 +2077,10 @@ body.light .soundtrack-player.is-minimized {
 body.light .top .nav-links a.on,
 body.light .top .nav-links a:hover {
   background: rgba(175, 212, 255, 0.14) !important;
+}
+
+body.light .top .ver-pill {
+  display: none !important;
 }
 
 body.light .top .ver-btn {
