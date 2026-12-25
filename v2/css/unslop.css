@@ -1365,6 +1365,150 @@ blockquote,
   border-radius: 0 !important;
 }
 
+/* ===== Complete Blue Blueprint Mode (body.light) — Zero Black Bits Anywhere ===== */
+body.light {
+  --bg: #081e3f;
+  --bg2: #0c2954;
+  --ink: #eef5ff;
+  --dim: #a9c4e8;
+  --line: rgba(175, 212, 255, 0.22);
+  background:
+    radial-gradient(ellipse at 94% 12%, rgba(255, 90, 54, 0.08), transparent 44%),
+    #081e3f !important;
+  color: #eef5ff !important;
+}
+
+/* Hero #bpSlab & floating chrome in Blue mode */
+body.light #bpSlab .bp-face,
+body.light #bpSlab .bp-head,
+body.light #bpSlab .bp-specs,
+body.light #bpSlab .bp-right-pane,
+body.light #bpSlab .tb,
+body.light #bpSlab .bp-margin-top {
+  background-color: #092247 !important;
+  border-color: rgba(175, 212, 255, 0.22) !important;
+}
+
+body.light #bpSlab .bp-visual {
+  background-color: #061834 !important;
+  border-color: rgba(175, 212, 255, 0.22) !important;
+}
+
+body.light #bpSlab .bp-metrics-box .stat-grid,
+body.light #bpSlab .bp-links a {
+  background: linear-gradient(160deg, #0d2c5a 0%, #071b38 100%) !important;
+  border-color: rgba(175, 212, 255, 0.24) !important;
+  color: #eef5ff !important;
+}
+
+body.light .top,
+body.light .soundtrack-player,
+body.light .soundtrack-player.is-minimized {
+  background: rgba(8, 30, 64, 0.84) !important;
+  border-color: rgba(175, 212, 255, 0.26) !important;
+  color: #eef5ff !important;
+}
+
+body.light .top .nav-links a.on,
+body.light .top .nav-links a:hover {
+  background: rgba(175, 212, 255, 0.14) !important;
+}
+
+/* Project cards in Blue mode */
+body.light .scene[data-model] .panel {
+  background:
+    linear-gradient(rgba(175, 212, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(175, 212, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(175deg, rgba(12, 41, 84, 0.95) 0%, rgba(7, 26, 56, 0.97) 100%) !important;
+  background-size: 24px 24px, 24px 24px, auto !important;
+  border-color: rgba(175, 212, 255, 0.24) !important;
+  border-top-color: rgba(210, 232, 255, 0.42) !important;
+}
+
+body.light .scene .panel .metric,
+body.light .scene[data-model] .parts .part-chip,
+body.light .scene[data-model] .explode-btn,
+body.light .scene[data-model] .card-links a {
+  background: rgba(8, 28, 58, 0.72) !important;
+  border-color: rgba(175, 212, 255, 0.26) !important;
+  color: #dcebff !important;
+}
+
+/* All chapters (#experience, #about, #interests, #joke, #also) in Blue mode */
+body.light .chapter,
+body.light #experience.chapter,
+body.light #about.chapter,
+body.light #interests.chapter,
+body.light #joke.chapter,
+body.light #also.chapter {
+  background-color: #081e3f !important;
+  background-image:
+    linear-gradient(rgba(175, 212, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(175, 212, 255, 0.045) 1px, transparent 1px) !important;
+  background-size: 48px 48px !important;
+  border-top-color: rgba(175, 212, 255, 0.2) !important;
+}
+
+body.light #experience .xp-filters,
+body.light #experience .timeline li,
+body.light #about .quip,
+body.light #about .kp div,
+body.light #about .stk-box,
+body.light #about .toolkit-more,
+body.light #interests .card,
+body.light #also .also-featured li a,
+body.light #also .also-more-grid li a,
+body.light #also .cert-item,
+body.light #also .toolkit-more {
+  background-color: #0a254d !important;
+  background-image:
+    linear-gradient(rgba(175, 212, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(175, 212, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(160deg, #0e2f60 0%, #081e3f 100%) !important;
+  background-size: 20px 20px, 20px 20px, auto !important;
+  border-color: rgba(175, 212, 255, 0.24) !important;
+  color: #eef5ff !important;
+}
+
+body.light #experience .timeline li::before {
+  background: #081e3f !important;
+  box-shadow: 0 0 0 4px #081e3f !important;
+}
+
+body.light #experience .xp-filters button.active,
+body.light #experience .xp-filters button[aria-selected="true"] {
+  background: #eef5ff !important;
+  color: #081e3f !important;
+}
+
+/* Modal (#md) & Footer in Blue mode */
+body.light #md {
+  background: #071b38 !important;
+}
+
+body.light #md .ma,
+body.light #md .mp-brief,
+body.light #md .mp-inspector,
+body.light #md .co li {
+  background: #0a254d !important;
+  border-color: rgba(175, 212, 255, 0.24) !important;
+  color: #eef5ff !important;
+}
+
+body.light .foot.foot-standard {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255, 90, 54, 0.08), transparent 44%),
+    #061834 !important;
+  border-top-color: rgba(175, 212, 255, 0.22) !important;
+}
+
+body.light .foot-quick-links a,
+body.light .foot-standard-contact nav a {
+  background: rgba(175, 212, 255, 0.06) !important;
+  border-color: rgba(175, 212, 255, 0.2) !important;
+  color: #eef5ff !important;
+}
+
 /* ===== Upgraded Architectural Footer (.foot-standard) ===== */
 .foot.foot-standard {
   background:
@@ -1859,6 +2003,150 @@ blockquote,
 #bpSlab .sheet-cta,
 .hb {
   border-radius: 0 !important;
+}
+
+/* ===== Complete Blue Blueprint Mode (body.light) — Zero Black Bits Anywhere ===== */
+body.light {
+  --bg: #081e3f;
+  --bg2: #0c2954;
+  --ink: #eef5ff;
+  --dim: #a9c4e8;
+  --line: rgba(175, 212, 255, 0.22);
+  background:
+    radial-gradient(ellipse at 94% 12%, rgba(255, 90, 54, 0.08), transparent 44%),
+    #081e3f !important;
+  color: #eef5ff !important;
+}
+
+/* Hero #bpSlab & floating chrome in Blue mode */
+body.light #bpSlab .bp-face,
+body.light #bpSlab .bp-head,
+body.light #bpSlab .bp-specs,
+body.light #bpSlab .bp-right-pane,
+body.light #bpSlab .tb,
+body.light #bpSlab .bp-margin-top {
+  background-color: #092247 !important;
+  border-color: rgba(175, 212, 255, 0.22) !important;
+}
+
+body.light #bpSlab .bp-visual {
+  background-color: #061834 !important;
+  border-color: rgba(175, 212, 255, 0.22) !important;
+}
+
+body.light #bpSlab .bp-metrics-box .stat-grid,
+body.light #bpSlab .bp-links a {
+  background: linear-gradient(160deg, #0d2c5a 0%, #071b38 100%) !important;
+  border-color: rgba(175, 212, 255, 0.24) !important;
+  color: #eef5ff !important;
+}
+
+body.light .top,
+body.light .soundtrack-player,
+body.light .soundtrack-player.is-minimized {
+  background: rgba(8, 30, 64, 0.84) !important;
+  border-color: rgba(175, 212, 255, 0.26) !important;
+  color: #eef5ff !important;
+}
+
+body.light .top .nav-links a.on,
+body.light .top .nav-links a:hover {
+  background: rgba(175, 212, 255, 0.14) !important;
+}
+
+/* Project cards in Blue mode */
+body.light .scene[data-model] .panel {
+  background:
+    linear-gradient(rgba(175, 212, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(175, 212, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(175deg, rgba(12, 41, 84, 0.95) 0%, rgba(7, 26, 56, 0.97) 100%) !important;
+  background-size: 24px 24px, 24px 24px, auto !important;
+  border-color: rgba(175, 212, 255, 0.24) !important;
+  border-top-color: rgba(210, 232, 255, 0.42) !important;
+}
+
+body.light .scene .panel .metric,
+body.light .scene[data-model] .parts .part-chip,
+body.light .scene[data-model] .explode-btn,
+body.light .scene[data-model] .card-links a {
+  background: rgba(8, 28, 58, 0.72) !important;
+  border-color: rgba(175, 212, 255, 0.26) !important;
+  color: #dcebff !important;
+}
+
+/* All chapters (#experience, #about, #interests, #joke, #also) in Blue mode */
+body.light .chapter,
+body.light #experience.chapter,
+body.light #about.chapter,
+body.light #interests.chapter,
+body.light #joke.chapter,
+body.light #also.chapter {
+  background-color: #081e3f !important;
+  background-image:
+    linear-gradient(rgba(175, 212, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(175, 212, 255, 0.045) 1px, transparent 1px) !important;
+  background-size: 48px 48px !important;
+  border-top-color: rgba(175, 212, 255, 0.2) !important;
+}
+
+body.light #experience .xp-filters,
+body.light #experience .timeline li,
+body.light #about .quip,
+body.light #about .kp div,
+body.light #about .stk-box,
+body.light #about .toolkit-more,
+body.light #interests .card,
+body.light #also .also-featured li a,
+body.light #also .also-more-grid li a,
+body.light #also .cert-item,
+body.light #also .toolkit-more {
+  background-color: #0a254d !important;
+  background-image:
+    linear-gradient(rgba(175, 212, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(175, 212, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(160deg, #0e2f60 0%, #081e3f 100%) !important;
+  background-size: 20px 20px, 20px 20px, auto !important;
+  border-color: rgba(175, 212, 255, 0.24) !important;
+  color: #eef5ff !important;
+}
+
+body.light #experience .timeline li::before {
+  background: #081e3f !important;
+  box-shadow: 0 0 0 4px #081e3f !important;
+}
+
+body.light #experience .xp-filters button.active,
+body.light #experience .xp-filters button[aria-selected="true"] {
+  background: #eef5ff !important;
+  color: #081e3f !important;
+}
+
+/* Modal (#md) & Footer in Blue mode */
+body.light #md {
+  background: #071b38 !important;
+}
+
+body.light #md .ma,
+body.light #md .mp-brief,
+body.light #md .mp-inspector,
+body.light #md .co li {
+  background: #0a254d !important;
+  border-color: rgba(175, 212, 255, 0.24) !important;
+  color: #eef5ff !important;
+}
+
+body.light .foot.foot-standard {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255, 90, 54, 0.08), transparent 44%),
+    #061834 !important;
+  border-top-color: rgba(175, 212, 255, 0.22) !important;
+}
+
+body.light .foot-quick-links a,
+body.light .foot-standard-contact nav a {
+  background: rgba(175, 212, 255, 0.06) !important;
+  border-color: rgba(175, 212, 255, 0.2) !important;
+  color: #eef5ff !important;
 }
 
 /* ===== Upgraded Architectural Footer (.foot-standard) ===== */
