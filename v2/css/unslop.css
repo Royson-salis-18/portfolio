@@ -925,26 +925,43 @@ body {
 }
 
 #top .panel-chassis {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  position: relative;
+  z-index: 2;
+  transform: translateZ(1px);
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
 }
 
 #top .panel-back {
   position: absolute;
   inset: 0;
-  padding: 32px;
+  z-index: 3;
+  padding: 28px 32px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   background:
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    #0a0b0e;
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    #08090c;
   background-size: 24px 24px, 24px 24px, auto;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  transform: rotateY(180deg);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  transform: rotateY(180deg) translateZ(1px);
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+}
+
+#top .panel-back-r {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: clamp(240px, 24vw, 340px);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: #ff5a36;
+  user-select: none;
 }
 
 body.light #top .panel-back {
