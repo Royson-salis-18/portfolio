@@ -510,6 +510,55 @@
     let slapState = 0; // 0: idle, 1: running to card, 2: slapping, 3: returning
     const FINALE_EMOTES = ['wave', 'cheer', 'dance', 'jump', 'wow'];
 
+    // Synthesized Web Audio SFX for portal teleport, card slap, jumps & emotes
+    let audioCtx = null;
+    const getCtx = () => {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    };
+
+    function sfx(type) {
+      const ctx = getCtx();
+      if (!ctx || ctx.state !== 'running') return;
+      const now = ctx.currentTime;
+
+      const tone = (freqA, freqB, dur, wave = 'sine', vol = 0.08, delay = 0) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = wave;
+        osc.frequency.setValueAtTime(freqA, now + delay);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(24, freqB), now + delay + dur);
+        gain.gain.setValueAtTime(0.0001, now + delay);
+        gain.gain.linearRampToValueAtTime(vol, now + delay + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + delay);
+        osc.stop(now + delay + dur + 0.02);
+      };
+
+      if (type === 'portalOut') {
+        tone(640, 140, 0.34, 'triangle', 0.09);
+        tone(960, 220, 0.28, 'sine', 0.05, 0.04);
+      } else if (type === 'portalIn') {
+        tone(280, 740, 0.28, 'sine', 0.085);
+        tone(560, 1120, 0.26, 'triangle', 0.055, 0.06);
+      } else if (type === 'slap') {
+        tone(240, 58, 0.14, 'triangle', 0.14);
+        tone(520, 160, 0.08, 'square', 0.045);
+      } else if (type === 'jump') {
+        tone(240, 560, 0.2, 'sine', 0.075);
+      } else if (type === 'sad') {
+        tone(420, 240, 0.24, 'sine', 0.06);
+      } else if (type === 'emote') {
+        tone(520, 760, 0.11, 'sine', 0.06);
+        tone(760, 940, 0.12, 'triangle', 0.05, 0.08);
+      }
+    }
+
     function slapHeroCard() {
       if (portalBusy || finale || lastSectionId !== 'top' || slapState !== 0) return;
       if (window.HeroCardPhysics?.isDragging?.()) return;
@@ -598,6 +647,7 @@
       teleT = 0;
       teleLockUntil = performance.now() + 2600;
       portalGroup.visible = true;
+      sfx('portalOut');
       play('jump');
     }
 
@@ -616,14 +666,17 @@
         if (finale) {
           // 60% chance to do emote on the spot with no walking, 40% chance to run to random location
           if (Math.random() < 0.6) {
+            sfx(nextEmote === 'sad' ? 'sad' : nextEmote === 'jump' ? 'jump' : 'emote');
             play(nextEmote);
             scheduleDockReturn();
           } else {
+            sfx('jump');
             runToRandomFinaleSpot(nextEmote);
           }
         } else if (lastSectionId === 'top') {
           slapHeroCard();
         } else {
+          sfx(nextEmote === 'sad' ? 'sad' : nextEmote === 'jump' ? 'jump' : 'emote');
           play(nextEmote);
         }
       }
@@ -785,6 +838,7 @@
               // Jump from background of #contact into background of #experience
               leapT = 0;
               cv.style.zIndex = '1';
+              sfx('jump');
               play('jump');
             } else if (telePhase === 0 && Math.hypot(targetX - posX, targetY - posY) < 40) {
               play(pendingArrivalEmote);
@@ -862,6 +916,7 @@
           play('slap');
           setTimeout(() => {
             if (!portalBusy && lastSectionId === 'top' && slapState === 2) {
+              sfx('slap');
               window.HeroCardPhysics?.slap?.(9.5 + Math.random() * 4.5, (Math.random() - 0.5) * 4.0);
             }
           }, 240);
@@ -941,6 +996,7 @@
           telePhase = 3;
           teleT = 0;
           hero.visible = true;
+          sfx('portalIn');
           play('wow');
         }
       } else if (telePhase === 3) {

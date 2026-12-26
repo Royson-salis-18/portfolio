@@ -2055,6 +2055,120 @@ body.light .foot-standard-contact nav a {
   font-size: 1.2rem !important;
 }
 
+/* ===== Upgraded Midnight Overhaul Audio Modal (.soundtrack-cover-dialog) ===== */
+.soundtrack-cover-dialog {
+  border-radius: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    #08090c !important;
+  background-size: 24px 24px, 24px 24px, auto !important;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 90, 54, 0.4) !important;
+}
+
+body.light .soundtrack-cover-dialog {
+  background:
+    linear-gradient(rgba(175, 212, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(175, 212, 255, 0.04) 1px, transparent 1px),
+    #071b38 !important;
+  background-size: 24px 24px, 24px 24px, auto !important;
+  border-color: rgba(175, 212, 255, 0.28) !important;
+}
+
+.cover-dialog-close {
+  border-radius: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  background: rgba(10, 11, 14, 0.9) !important;
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 11px !important;
+  letter-spacing: 0.08em !important;
+  padding: 8px 14px !important;
+}
+
+.cover-dialog-close:hover {
+  border-color: #ff5a36 !important;
+  color: #ff8b67 !important;
+}
+
+.cover-device {
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.25), 0 18px 42px rgba(0, 0, 0, 0.55) !important;
+}
+
+.cover-device-top-bar {
+  top: 18px !important;
+  left: 18px !important;
+  border-radius: 0 !important;
+  border: 1px solid rgba(255, 90, 54, 0.35) !important;
+}
+
+.cover-device-index {
+  top: 56px !important;
+  left: 18px !important;
+}
+
+.cover-device-date {
+  top: 18px !important;
+  right: 18px !important;
+  background: rgba(11, 13, 16, 0.88);
+  color: #ff8b67 !important;
+  padding: 4px 8px;
+  border: 1px solid rgba(255, 90, 54, 0.35);
+}
+
+.cover-device-fui-tag {
+  border-radius: 0 !important;
+  border: 1px solid rgba(255, 90, 54, 0.4) !important;
+}
+
+.cover-device-art-panel {
+  border-radius: 0 !important;
+  border: 1px solid rgba(255, 90, 54, 0.45) !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72) !important;
+}
+
+.cover-device-eq {
+  border-radius: 0 !important;
+  border: 1px solid rgba(255, 90, 54, 0.4) !important;
+}
+
+.cover-dialog-caption h2 {
+  font-family: "Space Grotesk", sans-serif !important;
+  letter-spacing: -0.03em !important;
+}
+
+.cover-dialog-caption h2 em {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+  color: #ff5a36 !important;
+  font-weight: 600 !important;
+}
+
+.cover-dialog-controls {
+  border-radius: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: rgba(255, 255, 255, 0.025) !important;
+}
+
+.cover-dialog-play {
+  border-radius: 0 !important;
+  border: 1px solid rgba(255, 90, 54, 0.65) !important;
+  background: rgba(255, 90, 54, 0.12) !important;
+  color: #ff8b67 !important;
+  transition: background 0.2s ease, transform 0.15s ease !important;
+}
+
+.cover-dialog-play[aria-pressed="true"],
+.cover-dialog-play:hover {
+  background: #ff5a36 !important;
+  color: #050506 !important;
+}
+
+.cover-dialog-progress i {
+  background: #ff5a36 !important;
+}
+
 /* ===== Blueprint Graphic Design System: Visible Structure + Responsive Pacing ===== */
 .chapter {
   background-image:
@@ -2899,4 +3013,118 @@ body.light .foot-standard-contact nav a {
   font-style: italic !important;
   font-weight: 600 !important;
   font-size: 1.2rem !important;
+}
+
+/* ===== Upgraded Midnight Overhaul Audio Modal (.soundtrack-cover-dialog) ===== */
+.soundtrack-cover-dialog {
+  border-radius: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    #08090c !important;
+  background-size: 24px 24px, 24px 24px, auto !important;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 90, 54, 0.4) !important;
+}
+
+body.light .soundtrack-cover-dialog {
+  background:
+    linear-gradient(rgba(175, 212, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(175, 212, 255, 0.04) 1px, transparent 1px),
+    #071b38 !important;
+  background-size: 24px 24px, 24px 24px, auto !important;
+  border-color: rgba(175, 212, 255, 0.28) !important;
+}
+
+.cover-dialog-close {
+  border-radius: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  background: rgba(10, 11, 14, 0.9) !important;
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 11px !important;
+  letter-spacing: 0.08em !important;
+  padding: 8px 14px !important;
+}
+
+.cover-dialog-close:hover {
+  border-color: #ff5a36 !important;
+  color: #ff8b67 !important;
+}
+
+.cover-device {
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.25), 0 18px 42px rgba(0, 0, 0, 0.55) !important;
+}
+
+.cover-device-top-bar {
+  top: 18px !important;
+  left: 18px !important;
+  border-radius: 0 !important;
+  border: 1px solid rgba(255, 90, 54, 0.35) !important;
+}
+
+.cover-device-index {
+  top: 56px !important;
+  left: 18px !important;
+}
+
+.cover-device-date {
+  top: 18px !important;
+  right: 18px !important;
+  background: rgba(11, 13, 16, 0.88);
+  color: #ff8b67 !important;
+  padding: 4px 8px;
+  border: 1px solid rgba(255, 90, 54, 0.35);
+}
+
+.cover-device-fui-tag {
+  border-radius: 0 !important;
+  border: 1px solid rgba(255, 90, 54, 0.4) !important;
+}
+
+.cover-device-art-panel {
+  border-radius: 0 !important;
+  border: 1px solid rgba(255, 90, 54, 0.45) !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72) !important;
+}
+
+.cover-device-eq {
+  border-radius: 0 !important;
+  border: 1px solid rgba(255, 90, 54, 0.4) !important;
+}
+
+.cover-dialog-caption h2 {
+  font-family: "Space Grotesk", sans-serif !important;
+  letter-spacing: -0.03em !important;
+}
+
+.cover-dialog-caption h2 em {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+  color: #ff5a36 !important;
+  font-weight: 600 !important;
+}
+
+.cover-dialog-controls {
+  border-radius: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: rgba(255, 255, 255, 0.025) !important;
+}
+
+.cover-dialog-play {
+  border-radius: 0 !important;
+  border: 1px solid rgba(255, 90, 54, 0.65) !important;
+  background: rgba(255, 90, 54, 0.12) !important;
+  color: #ff8b67 !important;
+  transition: background 0.2s ease, transform 0.15s ease !important;
+}
+
+.cover-dialog-play[aria-pressed="true"],
+.cover-dialog-play:hover {
+  background: #ff5a36 !important;
+  color: #050506 !important;
+}
+
+.cover-dialog-progress i {
+  background: #ff5a36 !important;
 }
