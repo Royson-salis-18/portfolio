@@ -374,6 +374,9 @@
     let activeSide = 'left';
     let curScale = 0.56, targetScale = 0.56;
     let posX = 24, posY = 120, targetX = 24, targetY = 120;
+    let velX = 0, velY = 0;
+    let isWalking = false;
+    let pendingArrivalEmote = 'idle';
     let walkYaw = 0;
     let lastSectionId = 'top';
     let leapT = -1;
@@ -491,12 +494,14 @@
             finale = true;
             activeSide = 'left';
             watchBias = 0.35;
+            pendingArrivalEmote = 'cheer';
             updateRoamTarget();
             play('cheer');
           } else if (id === 'top') {
             finale = false;
             activeSide = 'left';
             watchBias = 0.4;
+            pendingArrivalEmote = 'wave';
             updateRoamTarget();
             play('wave');
           } else if (sectionEmotes.has(id)) {
@@ -507,14 +512,15 @@
             } else {
               activeSide = id === 'contact' ? 'right' : 'left';
             }
+            pendingArrivalEmote = sectionEmotes.get(id);
             updateRoamTarget();
             if (isContactToExp && telePhase === 0) {
               // Jump from background of #contact into background of #experience
               leapT = 0;
               cv.style.zIndex = '1';
               play('jump');
-            } else if (telePhase === 0) {
-              play(sectionEmotes.get(id));
+            } else if (telePhase === 0 && Math.hypot(targetX - posX, targetY - posY) < 40) {
+              play(pendingArrivalEmote);
             }
           }
           if (id) lastSectionId = id;
@@ -552,13 +558,43 @@
       for (const n in pose) pose[n] = from[n] + (target[n] - from[n]) * k;
       const P = pose;
 
-      // Smoothly glide robot & scale on GPU (zero CSS width/height thrashing)
-      const easePos = 1 - Math.exp(-dt * 4.5);
-      const easeScale = 1 - Math.exp(-dt * 5.0);
+      // Natural velocity-capped walking physics (smooth acceleration & arrival)
       const dx = targetX - posX;
-      posX += dx * easePos;
-      posY += (targetY - posY) * easePos;
+      const dy = targetY - posY;
+      const dist = Math.hypot(dx, dy);
+      const easeScale = 1 - Math.exp(-dt * 4.5);
       curScale += (targetScale - curScale) * easeScale;
+
+      if (telePhase === 0) {
+        const maxSpeed = finale ? 260 : 220;
+        const stopRadius = 6;
+        if (dist > stopRadius) {
+          const desiredSpeed = Math.min(maxSpeed, dist * 3.2);
+          const desiredVx = (dx / dist) * desiredSpeed;
+          const desiredVy = (dy / dist) * desiredSpeed;
+          const accel = 1 - Math.exp(-dt * 7.5);
+          velX += (desiredVx - velX) * accel;
+          velY += (desiredVy - velY) * accel;
+          posX += velX * dt;
+          posY += velY * dt;
+        } else {
+          velX *= Math.exp(-dt * 12);
+          velY *= Math.exp(-dt * 12);
+          posX = targetX;
+          posY = targetY;
+        }
+
+        const speed = Math.hypot(velX, velY);
+        if (speed > 34 && leapT < 0) {
+          if (!isWalking) {
+            isWalking = true;
+            if (cur !== 'walk' && cur !== 'run') play('walk');
+          }
+        } else if (isWalking && speed <= 22) {
+          isWalking = false;
+          if (cur === 'walk' || cur === 'run') play(pendingArrivalEmote || 'idle');
+        }
+      }
 
       // Cross-section background jump (#contact <-> #experience)
       let leapOffsetY = 0;
@@ -585,6 +621,9 @@
         if (pOut >= 1) {
           posX = targetX;
           posY = targetY;
+          velX = 0;
+          velY = 0;
+          isWalking = false;
           curScale = targetScale;
           telePhase = 2;
           teleT = 0;
@@ -603,8 +642,8 @@
         }
       }
 
-      // Turn character smoothly toward walking direction while moving horizontally
-      const desiredYaw = Math.abs(dx) > 10 ? Math.max(-0.55, Math.min(0.55, dx * 0.015)) : 0;
+      // Turn character smoothly toward actual walking velocity
+      const desiredYaw = Math.abs(velX) > 18 ? Math.max(-0.55, Math.min(0.55, velX * 0.0028)) : 0;
       walkYaw += (desiredYaw - walkYaw) * (1 - Math.exp(-dt * 8));
 
       const finalScale = Math.max(0.02, curScale * teleScaleMul);
