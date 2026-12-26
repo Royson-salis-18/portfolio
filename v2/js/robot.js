@@ -584,26 +584,29 @@
     const rsbNext = bubbleEl.querySelector('#rsbNext');
     const rsbSkip = bubbleEl.querySelector('#rsbSkip');
     let bubbleTimer = 0;
+    let tourAdvanceTimer = 0;
     let heroBubbleTimer = 0;
     let tourStep = -1;
     let stepSoundClock = 0;
 
     const FUN_TOUR = [
-      { sel: '#top', tag: 'RS-BOT // TOUR 01', text: 'Welcome! Wanna see some Will Smith action? Click me! Or drag that giant card — it flips like a playing card!' },
-      { sel: '#rca', tag: 'RS-BOT // TOUR 02', text: 'Whoa, 3D blueprints! Grab any model to spin it, or hit Explode Parts if you like breaking things safely.' },
-      { sel: '#experience', tag: 'RS-BOT // TOUR 03', text: 'Did you see me jump behind the globe? Anyway, here’s where Royson’s real-world builds & grants live!' },
-      { sel: '#about', tag: 'RS-BOT // TOUR 04', text: 'Royson’s toolbox! Hardware, Docker, AI, CAD... basically everything except making me coffee.' },
-      { sel: 'footer.foot', tag: 'RS-BOT // TOUR 05', text: 'Home sweet 3D dock! I’ll take a nap here unless you poke me to dance. Have fun exploring!' }
+      { sel: '#top', bias: 0.45, pose: 'wave', ms: 6500, tag: 'RS-BOT // 01 · HERO CARD', text: 'Welcome! Look right there — that’s the 3D hero card. Drag it to flip it, or click me for some Will Smith action! 👋' },
+      { sel: '#top', bias: 0.55, pose: 'cheer', ms: 6000, tag: 'RS-BOT // 02 · QUICK LINKS', text: 'See those Quick Links in the top-right corner? Click any link in the navbar or footer and I’ll open a 3D portal!' },
+      { sel: '#rca', bias: 0.45, pose: 'wave', ms: 6500, tag: 'RS-BOT // 03 · 3D SYSTEMS', text: 'Over here are the 3D system blueprints. Grab any model to spin it, or click Explode Parts to inspect every piece!' },
+      { sel: '#experience', bias: 0.35, pose: 'cheer', ms: 6200, tag: 'RS-BOT // 04 · EXPERIENCE', text: 'This is the Experience & Grants wall — filter by role, research, or hardware builds anytime.' },
+      { sel: '#about', bias: 0.35, pose: 'wow', ms: 6000, tag: 'RS-BOT // 05 · TOOLKIT', text: 'And here’s Royson’s Toolkit — embedded MCUs, Docker, AI pipelines, and CAD all in one place.' },
+      { sel: 'footer.foot', bias: 0.4, pose: 'wave', ms: 6500, tag: 'RS-BOT // 06 · DOCK 01', text: 'Home sweet 3D dock! I’ll rest right here when we’re done — click me anytime for a dance. Enjoy exploring!' }
     ];
 
     function hideSpeech() {
       clearTimeout(bubbleTimer);
+      clearTimeout(tourAdvanceTimer);
       bubbleEl.hidden = true;
       tourStep = -1;
       rsbActions.hidden = true;
     }
 
-    function speak(text, { tag = 'RS-BOT', duration = 4400, isTour = false } = {}) {
+    function speak(text, { tag = 'RS-BOT', duration = 6200, isTour = false } = {}) {
       clearTimeout(bubbleTimer);
       rsbTag.textContent = tag;
       rsbText.textContent = text;
@@ -617,6 +620,7 @@
     }
 
     function advanceTour() {
+      clearTimeout(tourAdvanceTimer);
       tourStep += 1;
       if (tourStep >= FUN_TOUR.length) {
         hideSpeech();
@@ -624,9 +628,19 @@
       }
       const step = FUN_TOUR[tourStep];
       const targetEl = document.querySelector(step.sel);
+      const isSameSection = step.sel === '#top' && lastSectionId === 'top' && window.scrollY < window.innerHeight * 0.35;
       rsbNext.textContent = tourStep === FUN_TOUR.length - 1 ? 'FINISH ✓' : 'NEXT →';
+      watchBias = step.bias;
       speak(step.text, { tag: step.tag, isTour: true });
-      if (targetEl) triggerTeleport(targetEl);
+      if (targetEl && !isSameSection) {
+        triggerTeleport(targetEl);
+      } else {
+        play(step.pose || 'wave');
+      }
+      // Slowly advance after giving the viewer time to read, and auto-hide after the last stop
+      tourAdvanceTimer = setTimeout(() => {
+        if (tourStep >= 0) advanceTour();
+      }, step.ms + (targetEl && !isSameSection ? 1500 : 0));
     }
 
     function startRobotTour() {
@@ -662,17 +676,17 @@
       if (lastSectionId !== 'top' || finale) return;
       heroBubbleTimer = setTimeout(() => {
         if (lastSectionId === 'top' && !finale && !portalBusy && window.scrollY < window.innerHeight * 0.35 && tourStep < 0) {
-          speak('Psst... wanna see some Will Smith action? Click me! 👋💥', { tag: 'RS-BOT // HERO', duration: 4800 });
+          speak('Psst... wanna see some Will Smith action? Click me! 👋💥', { tag: 'RS-BOT // HERO', duration: 6800 });
         }
       }, 1400);
       if (!heroInitialSlapped) {
         heroSlapTimer = setTimeout(() => {
-          if (lastSectionId === 'top' && !finale && !portalBusy && window.scrollY < window.innerHeight * 0.35) {
+          if (lastSectionId === 'top' && !finale && !portalBusy && window.scrollY < window.innerHeight * 0.35 && tourStep < 0) {
             heroInitialSlapped = true;
             slapHeroCard();
           }
           scheduleHeroSlap();
-        }, 3200);
+        }, 5600);
         return;
       }
       // After initial slap, let viewers read; only 1-in-5 chance when card is facing backwards
@@ -930,6 +944,9 @@
               play(pendingArrivalEmote);
             }
           }
+          if (id && id !== lastSectionId && !portalBusy && tourStep < 0) {
+            hideSpeech();
+          }
           if (id) lastSectionId = id;
         });
       }, { threshold: 0.14 });
@@ -1004,7 +1021,7 @@
             if (!portalBusy && lastSectionId === 'top' && slapState === 2) {
               sfx('slap');
               window.HeroCardPhysics?.slap?.(9.5 + Math.random() * 4.5, (Math.random() - 0.5) * 4.0);
-              speak('Keep my portfolio’s name out ya— jk, front side looks better anyway! 😎', { tag: 'RS-BOT // SLAP', duration: 4200 });
+              speak('Keep my portfolio’s name out ya— jk, front side looks better anyway! 😎', { tag: 'RS-BOT // SLAP', duration: 5500 });
             }
           }, 240);
           setTimeout(() => {
