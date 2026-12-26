@@ -891,15 +891,12 @@ body {
 
 @media (min-width: 1024px) {
   #top {
-    display: grid !important;
-    grid-template-columns: minmax(480px, 540px) minmax(0, 1fr) !important;
+    display: flex !important;
     align-items: center !important;
-    justify-content: start !important;
-    gap: clamp(18px, 2.2vw, 36px) !important;
-    padding: 24px 92px 64px 20px !important;
-    max-width: none !important;
+    justify-content: center !important;
+    padding: 36px 92px 64px 24px !important;
     width: 100% !important;
-    margin: 0 !important;
+    margin: 0 auto !important;
     height: auto !important;
     min-height: 100vh !important;
   }
@@ -907,23 +904,8 @@ body {
   #top .panel {
     position: static !important;
     width: 100% !important;
-    max-width: 540px !important;
-    justify-self: start !important;
-    transform: none !important;
-  }
-
-  #top .panel h1 {
-    font-size: clamp(44px, 3.8vw, 60px) !important;
-    line-height: 1.02 !important;
-    white-space: nowrap !important;
-  }
-
-  #top .hero-rig {
-    position: static !important;
-    width: 100% !important;
-    max-width: 820px !important;
-    justify-self: center !important;
-    height: auto !important;
+    max-width: 560px !important;
+    margin: 0 auto !important;
     transform: none !important;
   }
 }
