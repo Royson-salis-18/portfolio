@@ -906,14 +906,16 @@ body {
     width: 100% !important;
     max-width: 560px !important;
     margin: 0 auto !important;
-    transform-origin: top center !important;
-    transform: perspective(1200px) rotate(-1.2deg) rotateX(var(--hx, 0deg)) rotateY(var(--hy, 0deg)) !important;
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    transform-style: preserve-3d !important;
+    transform-origin: center center !important;
+    transform: perspective(1400px) rotate(-1.2deg) rotateX(var(--hx, 0deg)) rotateY(var(--hy, 0deg)) !important;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) !important;
     will-change: transform;
+    cursor: grab;
   }
 
   #top .panel:hover {
-    transform: perspective(1200px) rotate(0deg) rotateX(var(--hx, 0deg)) rotateY(var(--hy, 0deg)) !important;
+    transform: perspective(1400px) rotate(0deg) rotateX(var(--hx, 0deg)) rotateY(var(--hy, 0deg)) !important;
   }
 
   #top .panel.is-dragging {
@@ -922,14 +924,63 @@ body {
   }
 }
 
-/* Corner Quick Links in #top */
+#top .panel-chassis {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+#top .panel-back {
+  position: absolute;
+  inset: 0;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    #0a0b0e;
+  background-size: 24px 24px, 24px 24px, auto;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+body.light #top .panel-back {
+  background-color: #081e3f;
+  border-color: rgba(175, 212, 255, 0.28);
+}
+
+#top .panel-back-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: #ff8b67;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+#top .panel-back-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Corner Quick Links in #top (Right Corner, clearing .top rail) */
 .hero-quick-corner {
   position: absolute;
   top: 20px;
-  left: 24px;
+  left: auto;
+  right: 92px;
   z-index: 20;
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 8px;
 }
 
