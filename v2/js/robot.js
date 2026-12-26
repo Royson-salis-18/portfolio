@@ -640,6 +640,8 @@
       const targetEl = href && href.length > 1 ? document.querySelector(href) : null;
       if (targetEl) {
         e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
         triggerTeleport(targetEl);
         return;
       }
@@ -654,7 +656,7 @@
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('wheel', preventScrollDuringPortal, { passive: false });
     window.addEventListener('touchmove', preventScrollDuringPortal, { passive: false });
-    document.addEventListener('click', onNavClick);
+    document.addEventListener('click', onNavClick, true);
 
     // Walk left-to-right across open bottom lanes without overlapping project cards
     let lastY = window.scrollY;
@@ -1049,7 +1051,7 @@
         window.removeEventListener('touchmove', preventScrollDuringPortal);
         window.removeEventListener('scroll', onScroll);
         window.removeEventListener('resize', updateRoamTarget);
-        document.removeEventListener('click', onNavClick);
+        document.removeEventListener('click', onNavClick, true);
         renderer.dispose();
       }
     };
