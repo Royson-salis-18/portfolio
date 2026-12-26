@@ -371,7 +371,12 @@
     let mx = 0, my = 0, time = 0, blinkAt = 1.8, blinkT = -1, raf = 0;
     let watchBias = 0.25;
     let finale = false;
+    let curScale = 0.56, targetScale = 0.56;
     let posX = 24, posY = 120, targetX = 24, targetY = 120;
+    let walkYaw = 0;
+    let lastSectionId = 'top';
+    let leapT = -1;
+    let telePhase = 0, teleT = 0;
     const EMOTES = ['wave', 'cheer', 'dance', 'jump', 'wow', 'sad', 'sleep'];
 
     function play(name) {
@@ -380,6 +385,12 @@
       cur = name;
       animT = 0;
       fade = 0;
+    }
+
+    function triggerTeleport() {
+      telePhase = 1;
+      teleT = 0;
+      play('jump');
     }
 
     const ray = new T.Raycaster();
@@ -399,28 +410,39 @@
       pointerX = e.clientX;
       pointerY = e.clientY;
     };
+    const onNavClick = (e) => {
+      const link = e.target.closest('.top .nav-links a, .hero-quick-corner a[href^="#"], #cmd-list button, .foot-standard-links a[href^="#"]');
+      if (link) triggerTeleport();
+    };
     window.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
+    document.addEventListener('click', onNavClick);
 
-    // Roam "here and there" across open viewport lanes as user scrolls
+    // Walk left-to-right across the site & scale smoothly without resizing WebGL buffer
     let lastY = window.scrollY;
     let scrollCool = 0;
     let scrollTimer = 0;
-    let activeSide = 'left';
     const updateRoamTarget = () => {
-      const w = cv.clientWidth || 200;
-      const h = cv.clientHeight || 260;
+      const w = cv.clientWidth || 360;
+      const h = cv.clientHeight || 500;
       if (finale) {
-        targetX = 16;
-        targetY = Math.max(24, window.innerHeight - h - 18);
+        targetScale = 1.0;
+        const s = targetScale;
+        targetX = 16 - (w * (1 - s)) * 0.5;
+        targetY = Math.max(24, window.innerHeight - h * (1 + s) * 0.5 - 16);
         return;
       }
+      targetScale = 0.56;
+      const s = targetScale;
       const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const p = Math.min(1, Math.max(0, window.scrollY / docH));
-      const rightLane = Math.max(24, window.innerWidth - w - 104);
-      const leftLane = 22;
-      targetX = activeSide === 'right' ? rightLane : leftLane;
-      targetY = 84 + p * Math.max(120, window.innerHeight - h - 120);
+      const leftLane = 20 - (w * (1 - s)) * 0.5;
+      const rightLane = Math.max(leftLane + 40, window.innerWidth - 96 - (w * (1 + s)) * 0.5);
+      // Walk smoothly from left to right as user scrolls down through the site
+      const sweep = Math.min(1, p * 1.15);
+      targetX = leftLane + sweep * (rightLane - leftLane);
+      targetY = Math.max(72, 84 + p * Math.max(100, window.innerHeight - h * s - 130) - (h * (1 - s)) * 0.5);
+      watchBias = sweep < 0.5 ? 0.35 : -0.35;
     };
 
     const onScroll = () => {
@@ -428,21 +450,25 @@
       const dy = Math.abs(window.scrollY - lastY);
       lastY = window.scrollY;
       const now = performance.now();
-      if (dy > 28 && now > scrollCool) {
+      if (dy > 32 && now > scrollCool && leapT < 0 && telePhase === 0) {
         play('run');
         scrollCool = now + 420;
-      } else if (dy > 6 && (cur === 'idle' || cur === 'wave') && now > scrollCool) {
+      } else if (dy > 5 && (cur === 'idle' || cur === 'wave') && now > scrollCool && leapT < 0 && telePhase === 0) {
         play('walk');
         scrollCool = now + 420;
       }
       clearTimeout(scrollTimer);
       scrollTimer = setTimeout(() => {
         if (cur === 'walk' || cur === 'run') play(finale ? 'cheer' : 'idle');
-      }, 260);
+      }, 280);
     };
     if (options.autoScrollReact !== false) {
       window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', updateRoamTarget, { passive: true });
       updateRoamTarget();
+      posX = targetX;
+      posY = targetY;
+      curScale = targetScale;
     }
 
     let io = null;
@@ -452,7 +478,7 @@
         ['nutri', 'wow'], ['pie', 'dance'], ['resume', 'cheer'], ['doc', 'wow'],
         ['fund', 'jump'], ['solo', 'dance'], ['rover', 'cheer'], ['saas', 'wow'],
         ['gesture', 'wave'], ['watch', 'jump'], ['contact', 'wave'],
-        ['experience', 'walk'], ['about', 'wow'], ['interests', 'cheer'],
+        ['experience', 'jump'], ['about', 'wow'], ['interests', 'cheer'],
         ['joke', 'dance'], ['also', 'cheer']
       ]);
       io = new IntersectionObserver((entries) => {
@@ -460,43 +486,38 @@
           if (!entry.isIntersecting) return;
           const el = entry.target;
           const id = el.id;
+          const isContactToExp = (lastSectionId === 'contact' && id === 'experience') || (lastSectionId === 'experience' && id === 'contact');
+
           if (id === 'also' || el.matches('footer')) {
             finale = true;
-            activeSide = 'left';
             watchBias = 0.35;
-            cv.classList.add('is-finale');
-            const alsoEl = document.getElementById('also');
-            if (alsoEl) {
-              const targetH = Math.min(Math.max(400, alsoEl.offsetHeight * 0.68), window.innerHeight * 0.72);
-              cv.style.height = Math.round(targetH) + 'px';
-            }
             updateRoamTarget();
             play('cheer');
           } else if (id === 'top') {
             finale = false;
-            activeSide = 'left';
             watchBias = 0.4;
-            cv.classList.remove('is-finale');
-            cv.style.height = '';
             updateRoamTarget();
             play('wave');
           } else if (sectionEmotes.has(id)) {
             finale = false;
-            cv.classList.remove('is-finale');
-            cv.style.height = '';
-            // Stand on the opposite side of the project card so he never blocks it
-            activeSide = el.classList.contains('left') ? 'right' : 'left';
-            watchBias = activeSide === 'left' ? 0.35 : -0.35;
             updateRoamTarget();
-            play(sectionEmotes.get(id));
+            if (isContactToExp && telePhase === 0) {
+              // Jump from background of #contact into background of #experience
+              leapT = 0;
+              cv.style.zIndex = '1';
+              play('jump');
+            } else if (telePhase === 0) {
+              play(sectionEmotes.get(id));
+            }
           }
+          if (id) lastSectionId = id;
         });
       }, { threshold: 0.25 });
       document.querySelectorAll('#top, .scene[data-model], #contact, .chapter, footer.foot').forEach((s) => io.observe(s));
     }
 
     function resize() {
-      const w = cv.clientWidth || 190, h = cv.clientHeight || 250;
+      const w = cv.clientWidth || 360, h = cv.clientHeight || 500;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
@@ -524,11 +545,63 @@
       for (const n in pose) pose[n] = from[n] + (target[n] - from[n]) * k;
       const P = pose;
 
-      // Smoothly glide robot across screen (roaming left/right & top/bottom)
+      // Smoothly glide robot & scale on GPU (zero CSS width/height thrashing)
       const easePos = 1 - Math.exp(-dt * 4.5);
-      posX += (targetX - posX) * easePos;
+      const easeScale = 1 - Math.exp(-dt * 5.0);
+      const dx = targetX - posX;
+      posX += dx * easePos;
       posY += (targetY - posY) * easePos;
-      cv.style.transform = `translate3d(${posX.toFixed(1)}px, ${posY.toFixed(1)}px, 0)`;
+      curScale += (targetScale - curScale) * easeScale;
+
+      // Cross-section background jump (#contact <-> #experience)
+      let leapOffsetY = 0;
+      if (leapT >= 0) {
+        leapT += dt;
+        const pLeap = leapT / 0.85;
+        if (pLeap >= 1) {
+          leapT = -1;
+          cv.style.zIndex = '32';
+        } else {
+          leapOffsetY = -sin(pLeap * PI) * 140;
+        }
+      }
+
+      // Teleport animation on nav bar / quick link clicks
+      let teleScaleMul = 1;
+      let teleSpin = 0;
+      if (telePhase === 1) {
+        teleT += dt;
+        const pOut = min(1, teleT / 0.22);
+        teleScaleMul = 1 - pOut * 0.92;
+        teleSpin = pOut * PI * 2.5;
+        cv.style.opacity = String(1 - pOut);
+        if (pOut >= 1) {
+          posX = targetX;
+          posY = targetY;
+          curScale = targetScale;
+          telePhase = 2;
+          teleT = 0;
+          play('wow');
+        }
+      } else if (telePhase === 2) {
+        teleT += dt;
+        const pIn = min(1, teleT / 0.30);
+        const overshoot = sin(pIn * PI) * 0.14;
+        teleScaleMul = 0.08 + pIn * 0.92 + overshoot;
+        teleSpin = (1 - pIn) * PI * 2.5;
+        cv.style.opacity = String(pIn);
+        if (pIn >= 1) {
+          telePhase = 0;
+          cv.style.opacity = '1';
+        }
+      }
+
+      // Turn character smoothly toward walking direction while moving horizontally
+      const desiredYaw = Math.abs(dx) > 10 ? Math.max(-0.55, Math.min(0.55, dx * 0.015)) : 0;
+      walkYaw += (desiredYaw - walkYaw) * (1 - Math.exp(-dt * 8));
+
+      const finalScale = Math.max(0.02, curScale * teleScaleMul);
+      cv.style.transform = `translate3d(${posX.toFixed(1)}px, ${(posY + leapOffsetY).toFixed(1)}px, 0) scale(${finalScale.toFixed(3)})`;
 
       // Sync hoodie tint with Black vs Blue Blueprint mode
       const isBlue = document.body.classList.contains('light');
@@ -543,6 +616,7 @@
       my = Math.max(-1, Math.min(1, (pointerY - headScreenY) / Math.max(220, window.innerHeight * 0.45)));
 
       hero.position.y = P.y;
+      hero.rotation.y = walkYaw + teleSpin;
       const wide = 1 / Math.sqrt(P.sq);
       hero.scale.set(wide, P.sq, wide);
       upper.rotation.set(P.lean, P.twist, P.sway);
@@ -579,7 +653,11 @@
 
     return {
       play,
-      setFinale(on) { cv.classList.toggle('is-finale', !!on); },
+      triggerTeleport,
+      setFinale(on) {
+        finale = !!on;
+        updateRoamTarget();
+      },
       destroy() {
         cancelAnimationFrame(raf);
         ro.disconnect();
@@ -587,6 +665,8 @@
         window.removeEventListener('pointerdown', onPointerDown);
         window.removeEventListener('pointermove', onPointerMove);
         window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', updateRoamTarget);
+        document.removeEventListener('click', onNavClick);
         renderer.dispose();
       }
     };
