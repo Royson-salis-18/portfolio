@@ -594,12 +594,12 @@
       { sel: '#top', bias: 0.45, pose: 'wave', ms: 0, action: 'willSmithAsk', tag: 'RS-BOT // 01 · WILL SMITH', text: 'Wanna see some Will Smith action? Hit Next! 👋💥' },
       { sel: '#top', bias: 0.45, pose: 'wave', ms: 16000, tag: 'RS-BOT // 02 · WELCOME', text: 'Welcome! That’s the interactive 3D hero card — drag it to spin or flip it like a playing card!' },
       { sel: '#top', bias: 0.55, pose: 'cheer', ms: 16000, tag: 'RS-BOT // 03 · NAV & LINKS', text: 'See the Nav Bar on the right rail and Quick Links in the corners? Click any link and I’ll open a 3D portal!' },
-      { sel: '#rca', bias: 0.45, pose: 'wave', ms: 16000, tag: 'RS-BOT // 04 · 3D SYSTEMS', text: 'Over here are the 3D system blueprints. Grab any model to spin it, or click Explode Parts to inspect every piece!' },
-      { sel: '#contact', bias: -0.35, pose: 'wow', ms: 16000, tag: 'RS-BOT // 05 · LOCATION GLOBE', text: 'Here’s Karkala on the 3D blueprint globe! Grab and spin the Earth, or click the pin to inspect coordinates.' },
-      { sel: '#experience', bias: 0.35, pose: 'cheer', ms: 16000, tag: 'RS-BOT // 06 · EXPERIENCE', text: 'Next up is the Experience & Grants wall — filter by role, research, or hardware builds anytime.' },
-      { sel: '#about', bias: 0.35, pose: 'wow', ms: 16000, tag: 'RS-BOT // 07 · TOOLKIT', text: 'And here’s Royson’s Toolkit — embedded MCUs, Docker, AI pipelines, and CAD all in one place.' },
-      { sel: '#also', bias: 0.35, pose: 'cheer', ms: 16000, tag: 'RS-BOT // 08 · EXPERIMENTS', text: 'Smaller builds, CV tools, and verified certs live here — expand the archive to browse all 19 repos!' },
-      { sel: 'footer.foot', bias: -0.55, pose: 'dance', ms: 15000, tag: 'RS-BOT // 09 · SOUNDTRACK', text: 'Psst — check out Midnight Overhaul in the bottom-right! Hit play for beats while you browse, or click the cover to open the full audio deck.' },
+      { sel: '#top', bias: -0.55, pose: 'dance', ms: 15000, tag: 'RS-BOT // 04 · SOUNDTRACK', text: 'Psst — check out Midnight Overhaul in the bottom-right! Hit play for beats while you browse, or click the cover to open the full audio deck.' },
+      { sel: '#rca', bias: 0.45, pose: 'wave', ms: 16000, tag: 'RS-BOT // 05 · 3D SYSTEMS', text: 'Over here are the 3D system blueprints. Grab any model to spin it, or click Explode Parts to inspect every piece!' },
+      { sel: '#contact', bias: -0.35, pose: 'wow', ms: 16000, tag: 'RS-BOT // 06 · LOCATION GLOBE', text: 'Here’s Karkala on the 3D blueprint globe! Grab and spin the Earth, or click the pin to inspect coordinates.' },
+      { sel: '#experience', bias: 0.35, pose: 'cheer', ms: 16000, tag: 'RS-BOT // 07 · EXPERIENCE', text: 'Next up is the Experience & Grants wall — filter by role, research, or hardware builds anytime.' },
+      { sel: '#about', bias: 0.35, pose: 'wow', ms: 16000, tag: 'RS-BOT // 08 · TOOLKIT', text: 'And here’s Royson’s Toolkit — embedded MCUs, Docker, AI pipelines, and CAD all in one place.' },
+      { sel: '#also', bias: 0.35, pose: 'cheer', ms: 16000, tag: 'RS-BOT // 09 · EXPERIMENTS', text: 'Smaller builds, CV tools, and verified certs live here — expand the archive to browse all 19 repos!' },
       { sel: 'footer.foot', bias: 0.4, pose: 'wave', ms: 10000, tag: 'RS-BOT // 10 · HOME', text: 'Home sweet home! Hope you enjoyed the tour — now please explore as you wish! Click me anytime if you want a dance.' }
     ];
 
