@@ -207,6 +207,19 @@
       vy = (targetRy - ry) * 0.14;
     };
 
+    window.HeroCardPhysics = {
+      slap(impulseVy = 8.5, impulseVx = -2.8) {
+        if (dragging) return;
+        vy += impulseVy;
+        vx += impulseVx;
+        cardTiltEl.classList.add('is-slapped');
+        setTimeout(() => cardTiltEl.classList.remove('is-slapped'), 360);
+      },
+      isDragging() {
+        return dragging;
+      }
+    };
+
     document.getElementById('flipHeroCard')?.addEventListener('click', () => setFlip(true));
     document.getElementById('flipHeroFront')?.addEventListener('click', () => setFlip(false));
     cardTiltEl.addEventListener('dblclick', (e) => {

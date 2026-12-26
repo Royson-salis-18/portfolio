@@ -405,7 +405,23 @@
       dance: { once: 4.0, mood: 'happy', f(t, p) { const w = t * 5.4, a = sin(w); p.sway = a * 0.14; p.twist = sin(w * 0.5) * 0.35; p.y = abs(cos(w)) * 0.18; p.lz = -0.5 - max(0, a) * 1.3; p.rz = 0.5 + max(0, -a) * 1.3; p.llx = -max(0, a) * 0.28; p.rlx = -max(0, -a) * 0.28; } },
       wow: { once: 2.2, f(t, p) { const k = span(t, 0, 0.14) * (1 - span(t, 1.6, 2.2)), hop = max(0, sin(PI * min(1, t / 0.34))); p.y = hop * 0.3; p.lean = -0.12 * k; p.hx = -0.14 * k; p.lz = -0.75 * k; p.rz = 0.75 * k; p.eye = 1 + 0.35 * k; } },
       sad: { once: 2.6, mood: 'sad', f(t, p) { const sigh = sin(t * 1.3); p.lean = 0.14 + sigh * 0.015; p.hx = 0.1; p.lz = 0.15; p.rz = -0.05; } },
-      sleep: { once: 3.2, mood: 'sleep', f(t, p) { const b = sin(t * 1.4); p.sq = 0.97 + b * 0.018; p.lean = 0.1 + b * 0.02; p.hx = 0.26; } }
+      sleep: { once: 3.2, mood: 'sleep', f(t, p) { const b = sin(t * 1.4); p.sq = 0.97 + b * 0.018; p.lean = 0.1 + b * 0.02; p.hx = 0.26; } },
+      slap: {
+        once: 0.78,
+        mood: 'happy',
+        f(t, p) {
+          const wind = span(t, 0, 0.18) * (1 - span(t, 0.18, 0.3));
+          const strike = span(t, 0.18, 0.32) * (1 - span(t, 0.42, 0.78));
+          p.lean = -0.08 * wind + 0.16 * strike;
+          p.twist = -0.35 * wind + 0.55 * strike;
+          p.sway = -0.08 * wind + 0.12 * strike;
+          p.rx = -0.6 * wind - 1.45 * strike;
+          p.rz = 0.85 * wind - 0.55 * strike;
+          p.ry = -0.4 * wind + 0.65 * strike;
+          p.hy = 0.35 - 0.2 * strike;
+          p.y = 0.24 * sin(PI * min(1, t / 0.55));
+        }
+      }
     };
 
     let cur = options.initialPose || 'wave', animT = 0, fade = 1, from = rest(), pose = rest();
@@ -414,7 +430,7 @@
     let watchBias = 0.25;
     let finale = false;
     let activeSide = 'left';
-    let curScale = 0.56, targetScale = 0.56;
+    let curScale = 0.86, targetScale = 0.86;
     let posX = 24, posY = 120, targetX = 24, targetY = 120;
     let velX = 0, velY = 0;
     // Soft floor contact shadow directly under the robot's feet
@@ -489,7 +505,43 @@
     let portalBusy = false;
     let pendingNavTargetEl = null;
     let finaleReturnTimer = 0;
+    let heroSlapTimer = 0;
     const FINALE_EMOTES = ['wave', 'cheer', 'dance', 'jump', 'wow'];
+
+    function slapHeroCard() {
+      if (portalBusy || finale || lastSectionId !== 'top') return;
+      if (window.HeroCardPhysics?.isDragging?.()) return;
+      const w = cv.clientWidth || 360;
+      const h = cv.clientHeight || 500;
+      const s = targetScale || 0.86;
+      const panel = document.querySelector('#top .panel');
+      const panelLeft = panel ? panel.getBoundingClientRect().left : window.innerWidth * 0.32;
+      const reachX = Math.max(20, Math.min(panelLeft - w * (0.5 + s * 0.28), window.innerWidth * 0.26));
+      targetX = reachX;
+      targetY = Math.max(24, window.innerHeight * 0.72 - h * 0.5);
+      play('slap');
+      setTimeout(() => {
+        if (!portalBusy && lastSectionId === 'top') {
+          window.HeroCardPhysics?.slap?.(8.5 + Math.random() * 4.5, (Math.random() - 0.5) * 4.0);
+        }
+      }, 240);
+      setTimeout(() => {
+        if (!portalBusy && lastSectionId === 'top') {
+          updateRoamTarget();
+        }
+      }, 760);
+    }
+
+    function scheduleHeroSlap() {
+      clearTimeout(heroSlapTimer);
+      if (lastSectionId !== 'top' || finale) return;
+      heroSlapTimer = setTimeout(() => {
+        if (lastSectionId === 'top' && !finale && !portalBusy && window.scrollY < window.innerHeight * 0.35) {
+          slapHeroCard();
+        }
+        scheduleHeroSlap();
+      }, 5200 + Math.random() * 2600);
+    }
 
     function runToRandomFinaleSpot(forcedEmote) {
       const w = cv.clientWidth || 360;
@@ -559,6 +611,8 @@
           } else {
             runToRandomFinaleSpot(nextEmote);
           }
+        } else if (lastSectionId === 'top') {
+          slapHeroCard();
         } else {
           play(nextEmote);
         }
@@ -613,6 +667,14 @@
         }
         targetX = 20 - (w * (1 - s)) * 0.5;
         targetY = Math.max(24, window.innerHeight - h * (1 + s) * 0.5 - 24);
+        return;
+      }
+      if (lastSectionId === 'top' && window.scrollY < window.innerHeight * 0.45) {
+        targetScale = 0.86;
+        const s = targetScale;
+        targetX = Math.max(12, 24 - (w * (1 - s)) * 0.5);
+        targetY = Math.max(24, window.innerHeight - h * (1 + s) * 0.5 - 22);
+        watchBias = 0.42;
         return;
       }
       targetScale = 0.56;
@@ -684,12 +746,14 @@
             clearTimeout(finaleReturnTimer);
             finale = false;
             activeSide = 'left';
-            watchBias = 0.4;
+            watchBias = 0.42;
             pendingArrivalEmote = 'wave';
             updateRoamTarget();
             play('wave');
+            scheduleHeroSlap();
           } else if (sectionEmotes.has(id)) {
             clearTimeout(finaleReturnTimer);
+            clearTimeout(heroSlapTimer);
             finale = false;
             // Stand on the opposite side of left/right project cards so he never overlaps them
             if (el.classList.contains('scene')) {
