@@ -1089,8 +1089,9 @@ body.light .hero-quick-corner a {
 
 @media (min-width: 960px) {
   #also .chapter-in,
-  .foot.foot-standard .foot-standard-main {
-    padding-left: min(360px, 27vw) !important;
+  .foot.foot-standard .foot-standard-main,
+  .foot.foot-standard .foot-standard-bottom {
+    padding-left: min(320px, 24vw) !important;
   }
 }
 
@@ -1765,15 +1766,15 @@ body.light .foot-standard-contact nav a {
     radial-gradient(ellipse at 12% 0%, rgba(255, 90, 54, 0.06), transparent 44%),
     #050506 !important;
   border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
-  padding: 56px clamp(20px, 4vw, 64px) 28px !important;
+  padding: 56px 96px 32px clamp(20px, 4vw, 64px) !important;
 }
 
 .foot-standard-main {
   max-width: 85rem;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr));
-  gap: clamp(24px, 3vw, 48px);
+  grid-template-columns: minmax(195px, 1.05fr) minmax(140px, 0.72fr) minmax(245px, 1.18fr) minmax(185px, 0.95fr);
+  gap: clamp(18px, 2.2vw, 32px);
   padding-bottom: 38px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -1814,17 +1815,19 @@ body.light .foot-standard-contact nav a {
 
 .foot-quick-links a,
 .foot-standard-contact nav a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 7px 10px;
-  border-radius: 6px;
+  min-width: 0;
+  padding: 8px 11px;
+  border-radius: 0;
   background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   color: #d6d9df;
   text-decoration: none;
-  font-size: 13px;
+  font-size: 12.5px;
+  white-space: nowrap;
   transition: border-color .2s ease, color .2s ease, background .2s ease;
 }
 
@@ -1836,11 +1839,15 @@ body.light .foot-standard-contact nav a {
 }
 
 .foot-standard-email {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 10px 14px;
-  border-radius: 6px;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 0;
+  font-size: 12.5px;
+  white-space: nowrap;
   background: #ff5a36;
   color: #050506 !important;
   font-family: "JetBrains Mono", monospace;
@@ -2502,15 +2509,15 @@ body.light .foot-standard-contact nav a {
     radial-gradient(ellipse at 12% 0%, rgba(255, 90, 54, 0.06), transparent 44%),
     #050506 !important;
   border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
-  padding: 56px clamp(20px, 4vw, 64px) 28px !important;
+  padding: 56px 96px 32px clamp(20px, 4vw, 64px) !important;
 }
 
 .foot-standard-main {
   max-width: 85rem;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr));
-  gap: clamp(24px, 3vw, 48px);
+  grid-template-columns: minmax(195px, 1.05fr) minmax(140px, 0.72fr) minmax(245px, 1.18fr) minmax(185px, 0.95fr);
+  gap: clamp(18px, 2.2vw, 32px);
   padding-bottom: 38px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -2551,17 +2558,19 @@ body.light .foot-standard-contact nav a {
 
 .foot-quick-links a,
 .foot-standard-contact nav a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 7px 10px;
-  border-radius: 6px;
+  min-width: 0;
+  padding: 8px 11px;
+  border-radius: 0;
   background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   color: #d6d9df;
   text-decoration: none;
-  font-size: 13px;
+  font-size: 12.5px;
+  white-space: nowrap;
   transition: border-color .2s ease, color .2s ease, background .2s ease;
 }
 
@@ -2573,11 +2582,15 @@ body.light .foot-standard-contact nav a {
 }
 
 .foot-standard-email {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 10px 14px;
-  border-radius: 6px;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 0;
+  font-size: 12.5px;
+  white-space: nowrap;
   background: #ff5a36;
   color: #050506 !important;
   font-family: "JetBrains Mono", monospace;

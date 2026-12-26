@@ -442,6 +442,44 @@
     let leapT = -1;
     let telePhase = 0, teleT = 0, teleLockUntil = 0;
     let finaleReturnTimer = 0;
+    let finaleRoamTimer = 0;
+    const FINALE_EMOTES = ['wave', 'cheer', 'dance', 'jump', 'wow'];
+
+    function runToRandomFinaleSpot(forcedEmote) {
+      const w = cv.clientWidth || 360;
+      const h = cv.clientHeight || 500;
+      const s = curScale || 1.0;
+      const minX = 16 - (w * (1 - s)) * 0.5;
+      const maxX = Math.max(minX + 60, window.innerWidth - 280 - w * (1 + s) * 0.5);
+      const minY = Math.max(80, window.innerHeight * 0.35 - h * 0.5);
+      const maxY = Math.max(minY + 40, window.innerHeight - h * (1 + s) * 0.5 - 16);
+      targetX = minX + Math.random() * (maxX - minX);
+      targetY = minY + Math.random() * (maxY - minY);
+      pendingArrivalEmote = forcedEmote || FINALE_EMOTES[Math.floor(Math.random() * FINALE_EMOTES.length)];
+      play('run');
+      clearTimeout(finaleReturnTimer);
+      finaleReturnTimer = setTimeout(() => {
+        if (finale) {
+          pendingArrivalEmote = FINALE_EMOTES[Math.floor(Math.random() * FINALE_EMOTES.length)];
+          updateRoamTarget();
+          play('run');
+        }
+      }, 2200 + Math.random() * 1400);
+    }
+
+    function scheduleFinaleRoam() {
+      clearTimeout(finaleRoamTimer);
+      if (!finale) return;
+      finaleRoamTimer = setTimeout(() => {
+        if (!finale) return;
+        if (Math.random() < 0.65) {
+          runToRandomFinaleSpot();
+        } else {
+          play(FINALE_EMOTES[Math.floor(Math.random() * FINALE_EMOTES.length)]);
+        }
+        scheduleFinaleRoam();
+      }, 3200 + Math.random() * 3400);
+    }
     const EMOTES = ['wave', 'cheer', 'dance', 'jump', 'wow', 'sad', 'sleep'];
 
     function play(name) {
@@ -471,24 +509,8 @@
         const pool = EMOTES.filter((em) => em !== cur);
         const nextEmote = pool[Math.floor(Math.random() * pool.length)];
         if (finale) {
-          const w = cv.clientWidth || 360;
-          const h = cv.clientHeight || 500;
-          const s = curScale || 1.0;
-          const minX = 16 - (w * (1 - s)) * 0.5;
-          const maxX = Math.max(minX + 60, window.innerWidth - 280 - w * (1 + s) * 0.5);
-          const minY = Math.max(80, window.innerHeight * 0.35 - h * 0.5);
-          const maxY = Math.max(minY + 40, window.innerHeight - h * (1 + s) * 0.5 - 16);
-          targetX = minX + Math.random() * (maxX - minX);
-          targetY = minY + Math.random() * (maxY - minY);
-          pendingArrivalEmote = nextEmote;
-          play(Math.random() > 0.35 ? 'run' : 'walk');
-          clearTimeout(finaleReturnTimer);
-          finaleReturnTimer = setTimeout(() => {
-            if (finale) {
-              pendingArrivalEmote = 'cheer';
-              updateRoamTarget();
-            }
-          }, 2400);
+          runToRandomFinaleSpot(nextEmote);
+          scheduleFinaleRoam();
         } else {
           play(nextEmote);
         }
@@ -575,15 +597,20 @@
           const isContactToExp = (lastSectionId === 'contact' && id === 'experience') || (lastSectionId === 'experience' && id === 'contact');
 
           if (id === 'also' || el.matches('footer')) {
+            const wasFinale = finale;
             clearTimeout(finaleReturnTimer);
             finale = true;
             activeSide = 'left';
             watchBias = 0.35;
             pendingArrivalEmote = 'cheer';
             updateRoamTarget();
-            play('cheer');
+            if (!wasFinale) {
+              play('cheer');
+              scheduleFinaleRoam();
+            }
           } else if (id === 'top') {
             clearTimeout(finaleReturnTimer);
+            clearTimeout(finaleRoamTimer);
             finale = false;
             activeSide = 'left';
             watchBias = 0.4;
@@ -592,6 +619,7 @@
             play('wave');
           } else if (sectionEmotes.has(id)) {
             clearTimeout(finaleReturnTimer);
+            clearTimeout(finaleRoamTimer);
             finale = false;
             // Stand on the opposite side of left/right project cards so he never overlaps them
             if (el.classList.contains('scene')) {
@@ -612,7 +640,7 @@
           }
           if (id) lastSectionId = id;
         });
-      }, { threshold: 0.25 });
+      }, { threshold: 0.14 });
       document.querySelectorAll('#top, .scene[data-model], #contact, .chapter, footer.foot').forEach((s) => io.observe(s));
     }
 
