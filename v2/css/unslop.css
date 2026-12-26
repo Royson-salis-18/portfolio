@@ -1088,10 +1088,35 @@ body.light .hero-quick-corner a {
 }
 
 @media (min-width: 960px) {
-  #also .chapter-in,
+  #also.chapter {
+    padding-left: clamp(220px, 18vw, 270px) !important;
+    padding-right: 96px !important;
+  }
+
+  #also .chapter-in {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  #also .also-split {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr) !important;
+    gap: clamp(24px, 3vw, 48px) !important;
+  }
+
+  .foot.foot-standard {
+    position: relative;
+    padding: 56px 96px 32px clamp(230px, 19vw, 280px) !important;
+  }
+
   .foot.foot-standard .foot-standard-main,
   .foot.foot-standard .foot-standard-bottom {
-    padding-left: min(320px, 24vw) !important;
+    max-width: none !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
   }
 }
 
@@ -1901,6 +1926,77 @@ body.light .foot-standard-contact nav a {
   color: #ff5a36;
 }
 
+/* ===== Robot Origin Docking Pad in Footer ===== */
+.foot-bot-dock {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .foot-bot-dock {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    width: clamp(180px, 15vw, 224px);
+    height: 112px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1px dashed rgba(255, 90, 54, 0.45);
+    background:
+      radial-gradient(rgba(255, 90, 54, 0.22) 1px, transparent 1px),
+      rgba(255, 255, 255, 0.015);
+    background-size: 12px 12px, auto;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .foot-bot-dock::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 12px;
+    height: 12px;
+    border-top: 2px solid #ff5a36;
+    border-left: 2px solid #ff5a36;
+  }
+
+  .foot-bot-dock::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 12px;
+    height: 12px;
+    border-bottom: 2px solid #ff5a36;
+    border-right: 2px solid #ff5a36;
+  }
+
+  .foot-bot-dock .foot-dock-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: #ff8b67;
+  }
+
+  .foot-bot-dock small {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    color: #8f96a0;
+  }
+
+  body.light .foot-bot-dock {
+    border-color: rgba(255, 110, 74, 0.55);
+    background:
+      radial-gradient(rgba(175, 212, 255, 0.2) 1px, transparent 1px),
+      rgba(8, 30, 63, 0.45);
+    background-size: 12px 12px, auto;
+  }
+}
+
 /* ===== Calligraphic Cursive-Italic Quotes ===== */
 #joke .chapter-in {
   max-width: 78rem !important;
@@ -2642,6 +2738,77 @@ body.light .foot-standard-contact nav a {
 
 .foot-standard-bottom a:hover {
   color: #ff5a36;
+}
+
+/* ===== Robot Origin Docking Pad in Footer ===== */
+.foot-bot-dock {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .foot-bot-dock {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    width: clamp(180px, 15vw, 224px);
+    height: 112px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1px dashed rgba(255, 90, 54, 0.45);
+    background:
+      radial-gradient(rgba(255, 90, 54, 0.22) 1px, transparent 1px),
+      rgba(255, 255, 255, 0.015);
+    background-size: 12px 12px, auto;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .foot-bot-dock::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 12px;
+    height: 12px;
+    border-top: 2px solid #ff5a36;
+    border-left: 2px solid #ff5a36;
+  }
+
+  .foot-bot-dock::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 12px;
+    height: 12px;
+    border-bottom: 2px solid #ff5a36;
+    border-right: 2px solid #ff5a36;
+  }
+
+  .foot-bot-dock .foot-dock-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: #ff8b67;
+  }
+
+  .foot-bot-dock small {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    color: #8f96a0;
+  }
+
+  body.light .foot-bot-dock {
+    border-color: rgba(255, 110, 74, 0.55);
+    background:
+      radial-gradient(rgba(175, 212, 255, 0.2) 1px, transparent 1px),
+      rgba(8, 30, 63, 0.45);
+    background-size: 12px 12px, auto;
+  }
 }
 
 /* ===== Calligraphic Cursive-Italic Quotes ===== */

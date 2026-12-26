@@ -536,10 +536,19 @@
       const w = cv.clientWidth || 360;
       const h = cv.clientHeight || 500;
       if (finale) {
-        targetScale = 1.0;
+        targetScale = 0.88;
         const s = targetScale;
-        targetX = 16 - (w * (1 - s)) * 0.5;
-        targetY = Math.max(24, window.innerHeight - h * (1 + s) * 0.5 - 16);
+        const dock = document.getElementById('footBotDock');
+        if (dock) {
+          const dr = dock.getBoundingClientRect();
+          if (dr.width > 0 && dr.top < window.innerHeight - 20 && dr.bottom > 40) {
+            targetX = dr.left + dr.width * 0.5 - w * 0.5;
+            targetY = Math.max(24, dr.bottom - 18 - h * (1 + s) * 0.5);
+            return;
+          }
+        }
+        targetX = 20 - (w * (1 - s)) * 0.5;
+        targetY = Math.max(24, window.innerHeight - h * (1 + s) * 0.5 - 24);
         return;
       }
       targetScale = 0.56;
