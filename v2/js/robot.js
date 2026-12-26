@@ -434,6 +434,51 @@
     floorShadow.position.set(0.05, 0.03, 0.12);
     scene.add(floorShadow);
 
+    // 3D Portal mesh for nav-bar teleportation
+    const portalGroup = new T.Group();
+    portalGroup.position.set(0, 3.6, -0.4);
+    portalGroup.scale.setScalar(0.001);
+    portalGroup.visible = false;
+    scene.add(portalGroup);
+
+    const portalVortexTex = tex(128, (g, s) => {
+      const cx = s / 2, cy = s / 2;
+      const grad = g.createRadialGradient(cx, cy, 4, cx, cy, s / 2);
+      grad.addColorStop(0, 'rgba(255, 139, 103, 0.95)');
+      grad.addColorStop(0.35, 'rgba(255, 90, 54, 0.72)');
+      grad.addColorStop(0.7, 'rgba(18, 38, 74, 0.88)');
+      grad.addColorStop(1, 'rgba(5, 6, 9, 0)');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, s, s);
+      g.strokeStyle = 'rgba(255, 220, 200, 0.55)';
+      g.lineWidth = 3;
+      for (let a = 0; a < 6; a++) {
+        g.beginPath();
+        for (let r = 8; r < s * 0.46; r += 3) {
+          const ang = a * (Math.PI / 3) + r * 0.085;
+          const px = cx + Math.cos(ang) * r;
+          const py = cy + Math.sin(ang) * r;
+          if (r === 8) g.moveTo(px, py);
+          else g.lineTo(px, py);
+        }
+        g.stroke();
+      }
+    }, 1, 1);
+
+    const portalDisc = new T.Mesh(
+      new T.CircleGeometry(2.75, 40),
+      new T.MeshBasicMaterial({ map: portalVortexTex, transparent: true, opacity: 0.92, side: T.DoubleSide, depthWrite: false })
+    );
+    const portalOuterRing = new T.Mesh(
+      new T.TorusGeometry(2.85, 0.14, 16, 48),
+      new T.MeshStandardMaterial({ color: 0xff5a36, emissive: 0xff5a36, emissiveIntensity: 1.4, roughness: 0.25, metalness: 0.6 })
+    );
+    const portalInnerRing = new T.Mesh(
+      new T.TorusGeometry(2.15, 0.06, 12, 40),
+      new T.MeshStandardMaterial({ color: 0xffb399, emissive: 0xff5a36, emissiveIntensity: 1.1, roughness: 0.3 })
+    );
+    portalGroup.add(portalDisc, portalOuterRing, portalInnerRing);
+
     let scrollSpeed = 0;
     let isWalking = false;
     let pendingArrivalEmote = 'idle';
@@ -441,6 +486,8 @@
     let lastSectionId = 'top';
     let leapT = -1;
     let telePhase = 0, teleT = 0, teleLockUntil = 0;
+    let portalBusy = false;
+    let pendingNavTargetEl = null;
     let finaleReturnTimer = 0;
     const FINALE_EMOTES = ['wave', 'cheer', 'dance', 'jump', 'wow'];
 
@@ -456,9 +503,13 @@
       targetY = minY + Math.random() * (maxY - minY);
       pendingArrivalEmote = forcedEmote || FINALE_EMOTES[Math.floor(Math.random() * FINALE_EMOTES.length)];
       play('run');
+      scheduleDockReturn();
+    }
+
+    function scheduleDockReturn() {
       clearTimeout(finaleReturnTimer);
       finaleReturnTimer = setTimeout(() => {
-        if (finale) {
+        if (finale && !portalBusy) {
           // Return to 3D dock and take rest when user stops clicking
           pendingArrivalEmote = 'sleep';
           updateRoamTarget();
@@ -466,6 +517,7 @@
         }
       }, 2800);
     }
+
     const EMOTES = ['wave', 'cheer', 'dance', 'jump', 'wow', 'sad', 'sleep'];
 
     function play(name) {
@@ -476,16 +528,21 @@
       fade = 0;
     }
 
-    function triggerTeleport() {
+    function triggerTeleport(targetEl) {
+      if (portalBusy) return;
+      portalBusy = true;
+      pendingNavTargetEl = targetEl || null;
       telePhase = 1;
       teleT = 0;
-      teleLockUntil = performance.now() + 950;
+      teleLockUntil = performance.now() + 2600;
+      portalGroup.visible = true;
       play('jump');
     }
 
     const ray = new T.Raycaster();
     const ndc = new T.Vector2();
     const onPointerDown = (e) => {
+      if (portalBusy) return;
       const r = cv.getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
       ndc.x = ((e.clientX - r.left) / r.width) * 2 - 1;
@@ -495,22 +552,44 @@
         const pool = EMOTES.filter((em) => em !== cur);
         const nextEmote = pool[Math.floor(Math.random() * pool.length)];
         if (finale) {
-          runToRandomFinaleSpot(nextEmote);
+          // 60% chance to do emote on the spot with no walking, 40% chance to run to random location
+          if (Math.random() < 0.6) {
+            play(nextEmote);
+            scheduleDockReturn();
+          } else {
+            runToRandomFinaleSpot(nextEmote);
+          }
         } else {
           play(nextEmote);
         }
       }
     };
     const onPointerMove = (e) => {
+      if (portalBusy) return;
       pointerX = e.clientX;
       pointerY = e.clientY;
     };
     const onNavClick = (e) => {
-      const link = e.target.closest('.top a[href^="#"], .hero-quick-corner a[href^="#"], #cmd-list button, .system-project-index a[href^="#"], .foot-standard-links a[href^="#"]');
-      if (link) triggerTeleport();
+      const link = e.target.closest('.top a[href^="#"], .hero-quick-corner a[href^="#"], .system-project-index a[href^="#"], .foot-standard-links a[href^="#"]');
+      if (!link) return;
+      const href = link.getAttribute('href');
+      const targetEl = href && href.length > 1 ? document.querySelector(href) : null;
+      if (targetEl) {
+        e.preventDefault();
+        triggerTeleport(targetEl);
+        return;
+      }
+      if (e.target.closest('#cmd-list button')) {
+        triggerTeleport(null);
+      }
+    };
+    const preventScrollDuringPortal = (e) => {
+      if (portalBusy) e.preventDefault();
     };
     window.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('wheel', preventScrollDuringPortal, { passive: false });
+    window.addEventListener('touchmove', preventScrollDuringPortal, { passive: false });
     document.addEventListener('click', onNavClick);
 
     // Walk left-to-right across open bottom lanes without overlapping project cards
@@ -718,16 +797,38 @@
         }
       }
 
-      // Beam-up / beam-down teleport animation on nav bar / quick link clicks
+      // 3D Portal teleport choreography (enter portal -> scroll to section -> emerge -> unlock)
       let teleScaleX = 1, teleScaleY = 1, teleSpin = 0;
       if (telePhase === 1) {
         teleT += dt;
-        const pOut = min(1, teleT / 0.18);
-        teleScaleX = Math.max(0.05, 1 - pOut * 0.92);
-        teleScaleY = 1 + pOut * 0.65;
-        teleSpin = pOut * PI * 3.0;
-        cv.style.opacity = String(1 - pOut);
+        const pOut = min(1, teleT / 0.42);
+        const portalOpen = min(1, pOut * 2.1);
+        portalGroup.visible = true;
+        portalGroup.scale.setScalar(0.01 + portalOpen * 1.15);
+        portalDisc.rotation.z += dt * 7.5;
+        portalInnerRing.rotation.z -= dt * 5.0;
+
+        const shrink = max(0, (pOut - 0.18) / 0.82);
+        teleScaleX = Math.max(0.04, 1 - shrink * 0.94);
+        teleScaleY = Math.max(0.04, 1 - shrink * 0.94);
+        teleSpin = shrink * PI * 3.5;
+        hero.visible = shrink < 0.96;
+
         if (pOut >= 1) {
+          hero.visible = false;
+          telePhase = 2;
+          teleT = 0;
+          if (pendingNavTargetEl) {
+            pendingNavTargetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      } else if (telePhase === 2) {
+        teleT += dt;
+        portalGroup.visible = true;
+        portalGroup.scale.setScalar(Math.max(0.01, 1.15 * (1 - min(1, teleT / 0.2))));
+        portalDisc.rotation.z += dt * 6.0;
+        hero.visible = false;
+        if (teleT >= 0.56) {
           updateRoamTarget();
           posX = targetX;
           posY = targetY;
@@ -735,37 +836,53 @@
           velY = 0;
           isWalking = false;
           curScale = targetScale;
-          telePhase = 2;
+          telePhase = 3;
           teleT = 0;
+          hero.visible = true;
           play('wow');
         }
-      } else if (telePhase === 2) {
+      } else if (telePhase === 3) {
         teleT += dt;
-        const pIn = min(1, teleT / 0.28);
-        const overshoot = sin(pIn * PI) * 0.16;
-        teleScaleX = 0.08 + pIn * 0.92 + overshoot;
-        teleScaleY = 1.55 - pIn * 0.55 + overshoot * 0.5;
-        teleSpin = (1 - pIn) * PI * 3.0;
-        cv.style.opacity = String(pIn);
+        const pIn = min(1, teleT / 0.48);
+        const portalPop = pIn < 0.72 ? min(1, pIn / 0.3) : max(0, 1 - (pIn - 0.72) / 0.28);
+        portalGroup.visible = portalPop > 0.02;
+        portalGroup.scale.setScalar(Math.max(0.01, portalPop * 1.18));
+        portalDisc.rotation.z += dt * 8.0;
+        portalInnerRing.rotation.z -= dt * 5.5;
+
+        const emerge = min(1, pIn / 0.75);
+        const overshoot = sin(emerge * PI) * 0.14;
+        teleScaleX = 0.06 + emerge * 0.94 + overshoot;
+        teleScaleY = 0.06 + emerge * 0.94 + overshoot;
+        teleSpin = (1 - emerge) * PI * 3.0;
+        hero.visible = true;
+
         if (pIn >= 1) {
           telePhase = 0;
+          portalBusy = false;
+          teleLockUntil = 0;
+          pendingNavTargetEl = null;
+          portalGroup.visible = false;
           cv.style.opacity = '1';
         }
+      } else {
+        portalGroup.visible = false;
+        hero.visible = true;
       }
 
       // Turn character smoothly toward actual running velocity
       const desiredYaw = Math.abs(velX) > 18 ? Math.max(-0.6, Math.min(0.6, velX * 0.0024)) : 0;
       walkYaw += (desiredYaw - walkYaw) * (1 - Math.exp(-dt * 8));
 
-      const sx = Math.max(0.02, curScale * teleScaleX);
-      const sy = Math.max(0.02, curScale * teleScaleY);
+      const sx = Math.max(0.02, curScale);
+      const sy = Math.max(0.02, curScale);
       cv.style.transform = `translate3d(${posX.toFixed(1)}px, ${(posY + leapOffsetY).toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
 
       // Update floor contact shadow size/opacity under feet
       const jumpHeight = Math.max(0, P.y + (-leapOffsetY) * 0.02);
       const shadowFactor = Math.max(0.4, 1 - jumpHeight * 0.13);
       floorShadow.scale.set(shadowFactor * 1.15, shadowFactor * 0.85, 1);
-      floorShadow.material.opacity = telePhase === 1 ? 0 : 0.48 * shadowFactor;
+      floorShadow.material.opacity = hero.visible ? 0.48 * shadowFactor : 0;
 
       // Sync hoodie tint with Black vs Blue Blueprint mode
       const isBlue = document.body.classList.contains('light');
@@ -782,7 +899,7 @@
       hero.position.y = P.y;
       hero.rotation.y = walkYaw + teleSpin;
       const wide = 1 / Math.sqrt(P.sq);
-      hero.scale.set(wide, P.sq, wide);
+      hero.scale.set(wide * teleScaleX, P.sq * teleScaleY, wide * teleScaleX);
       upper.rotation.set(P.lean, P.twist, P.sway);
       head.position.y = headY + sin(time * 1.8) * 0.02;
       head.rotation.set(P.hx + my * 0.28, P.hy + (mx * 0.65 + watchBias * 0.2 - P.hy), P.hz);
@@ -828,6 +945,8 @@
         io?.disconnect();
         window.removeEventListener('pointerdown', onPointerDown);
         window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('wheel', preventScrollDuringPortal);
+        window.removeEventListener('touchmove', preventScrollDuringPortal);
         window.removeEventListener('scroll', onScroll);
         window.removeEventListener('resize', updateRoamTarget);
         document.removeEventListener('click', onNavClick);
