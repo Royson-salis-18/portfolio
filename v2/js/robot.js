@@ -1,0 +1,525 @@
+/* robot.js — Modular 3D Hooded Robot Companion (Three.js r128+ compatible)
+   Usage: window.RobotCompanion.mount({ canvas: '#hoodie-bot-canvas', autoScrollReact: true })
+   Exposes: play(name), setFinale(bool), destroy() */
+(() => {
+  function mount(options = {}) {
+    const T = window.THREE;
+    const cv = typeof options.canvas === 'string'
+      ? document.querySelector(options.canvas)
+      : (options.canvas || document.getElementById('hoodie-bot-canvas'));
+
+    if (!T || !cv) return null;
+    if (options.hideOnMobile !== false && window.innerWidth <= 820) return null;
+
+    const renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    if (T.sRGBEncoding) renderer.outputEncoding = T.sRGBEncoding;
+    if (T.ACESFilmicToneMapping) {
+      renderer.toneMapping = T.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+    }
+
+    const scene = new T.Scene();
+    const camera = new T.PerspectiveCamera(22, 1, 1, 200);
+
+    // Three-point + hemisphere studio lighting
+    scene.add(new T.HemisphereLight(0xeef5ff, 0x454a54, 0.95));
+    const key = new T.DirectionalLight(0xfff1e8, 1.4);
+    key.position.set(-6, 16, 14);
+    scene.add(key);
+    const fill = new T.DirectionalLight(0x9ec5ff, 0.75);
+    fill.position.set(8, 6, 10);
+    scene.add(fill);
+    const rim = new T.DirectionalLight(0xff5a36, 1.15);
+    rim.position.set(9, 11, -9);
+    scene.add(rim);
+
+    function tex(size, draw, rx, ry) {
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      draw(c.getContext('2d'), size);
+      const t = new T.CanvasTexture(c);
+      t.wrapS = t.wrapT = T.RepeatWrapping;
+      t.repeat.set(rx, ry);
+      return t;
+    }
+
+    const knit = (diag) => (g, s) => {
+      const d = g.createImageData(s, s);
+      let r = 7;
+      for (let y = 0; y < s; y++) {
+        for (let x = 0; x < s; x++) {
+          r = (r * 16807) % 2147483647;
+          const n = r / 2147483647;
+          const rib = Math.sin(((diag ? x + y : x) / s) * Math.PI * 2 * 16);
+          const v = 196 + rib * 26 + (n - 0.5) * 62 + Math.sin((y / s) * Math.PI * 2 * 48) * 8;
+          const i = (y * s + x) * 4;
+          d.data[i] = d.data[i + 1] = d.data[i + 2] = v;
+          d.data[i + 3] = 255;
+        }
+      }
+      g.putImageData(d, 0, 0);
+    };
+
+    const ribT = tex(128, knit(false), 1.3, 1.3);
+    const diagT = tex(128, knit(true), 1.3, 1.3);
+    const cloth = (color, map, bump = 0.02) => new T.MeshStandardMaterial({
+      color, map, bumpMap: map, bumpScale: bump, roughness: 0.86, metalness: 0.06, side: T.DoubleSide
+    });
+
+    const hoodie = cloth(0x7c7f86, ribT);
+    const pants = cloth(0x181a20, diagT, 0.02);
+    const cuffM = cloth(0x64676e, diagT, 0.025);
+    const std = (color, roughness, metalness = 0, o = {}) => new T.MeshStandardMaterial({ color, roughness, metalness, ...o });
+    const visorM = new T.MeshStandardMaterial({ color: 0x090b0f, roughness: 0.22, metalness: 0.65 });
+    const metal = std(0x20232a, 0.28, 0.85);
+    const joint = std(0x464a54, 0.35, 0.9);
+    const cord = std(0xff5a36, 0.6);
+    const seam = std(0x4f5158, 0.85);
+    const peach = std(0xff5a36, 0.52, 0.05);
+    const white = std(0xe4dfd7, 0.45, 0.05);
+
+    const sp = (v, e) => Math.sign(v) * Math.pow(Math.abs(v), e);
+    function mesh(geo, mat, parent) {
+      const m = new T.Mesh(geo, mat);
+      parent.add(m);
+      return m;
+    }
+
+    function surface(nu, nv, f) {
+      const pos = [], uv = [], idx = [];
+      for (let j = 0; j <= nv; j++) {
+        for (let i = 0; i <= nu; i++) {
+          const r = f(i / nu, j / nv);
+          pos.push(r[0], r[1], r[2]);
+          uv.push(r[3] ?? i / nu, r[4] ?? j / nv);
+        }
+      }
+      for (let j = 0; j < nv; j++) {
+        for (let i = 0; i < nu; i++) {
+          const a = j * (nu + 1) + i, b = a + 1, c = a + nu + 1, d = c + 1;
+          idx.push(a, b, d, a, d, c);
+        }
+      }
+      const g = new T.BufferGeometry();
+      g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+      g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
+      g.setIndex(idx);
+      g.computeVertexNormals();
+      return g;
+    }
+
+    const curve = (pts) => new T.CatmullRomCurve3(pts.map((p) => new T.Vector3(...p)), false, 'centripetal');
+    const tube = (pts, r, mat, parent, closed = false) => {
+      const c = curve(pts);
+      c.closed = closed;
+      return mesh(new T.TubeGeometry(c, 48, r, 10, closed), mat, parent);
+    };
+
+    function softTube(pts, radius, mat, parent, nu = 48, nv = 48) {
+      const c = curve(pts), fr = c.computeFrenetFrames(nv, false), len = c.getLength();
+      return mesh(surface(nu, nv, (u, v) => {
+        const i = Math.round(v * nv), p = c.getPointAt(v), a = u * Math.PI * 2, r = radius(v, a);
+        const d = fr.normals[i].clone().multiplyScalar(Math.cos(a)).addScaledVector(fr.binormals[i], Math.sin(a));
+        p.addScaledVector(d, r);
+        return [p.x, p.y, p.z, u * 6, v * len];
+      }), mat, parent);
+    }
+
+    function profile(rows) {
+      return (t) => {
+        const n = rows.length - 1, s = Math.min(t * n, n - 1e-6), i = Math.floor(s), f = s - i;
+        const P = (k) => rows[Math.max(0, Math.min(n, k))];
+        return P(i).map((_, k) => {
+          const a = P(i - 1)[k], b = P(i)[k], c = P(i + 1)[k], d = P(i + 2)[k];
+          return 0.5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f * f + (3 * b - a - 3 * c + d) * f * f * f);
+        });
+      };
+    }
+    const gauss = (x, m, s) => Math.exp(-(((x - m) / s) ** 2));
+
+    const hero = new T.Group();
+    scene.add(hero);
+
+    // Head + Hood
+    const head = new T.Group();
+    head.position.set(0.1, 7.0, 0.5);
+    head.scale.setScalar(0.975);
+    head.rotation.set(0, 0.03, -0.08, 'YXZ');
+    hero.add(head);
+
+    const brow = (y, z, s, d = 0.6) => {
+      const f = Math.max(0, Math.min(1, (z + 0.5) / 1.5)), k = Math.pow(Math.max(0, s), 2) * f;
+      return [y - d * k, z + 0.38 * k];
+    };
+    const hoodP = profile([
+      [-0.3, 1.7, 1.5, -0.36], [0.45, 1.93, 1.68, -0.36], [1.0, 1.98, 1.73, -0.36], [1.22, 2.02, 1.78, -0.34],
+      [1.32, 2.11, 1.89, -0.29], [1.22, 2.2, 2.0, -0.22], [1.0, 2.22, 2.02, -0.18], [0.93, 2.26, 2.07, -0.15],
+      [0.35, 2.34, 2.14, -0.04], [-0.45, 2.3, 2.1, 0.02], [-1.2, 2.02, 1.86, 0.06], [-1.78, 1.45, 1.38, 0],
+      [-2.05, 0.75, 0.75, -0.1], [-2.12, 0.02, 0.02, -0.15]
+    ]);
+    mesh(surface(80, 56, (u, v) => {
+      const a = u * Math.PI * 2, [z, w, h, cy] = hoodP(v), c = Math.cos(a), s = Math.sin(a);
+      const x = w * sp(c, 2 / 2.75), y0 = cy + h * sp(s, 2 / (s > 0 ? 2.5 : 3.2));
+      const outer = Math.max(0, Math.min(1, (v - 0.3) / 0.3));
+      const y = y0 + outer * (0.2 * gauss(a, 1.62, 0.75) * gauss(z, 0.1, 1.1) + 0.15 * gauss(a, 2.3, 0.26) * gauss(z, -0.55, 0.75));
+      const [by, bz] = brow(y, z, s, 0.6 - 0.28 * outer);
+      return [x, by, bz, u * 13, v * 7];
+    }), hoodie, head);
+
+    const VA = 1.93, VB = 1.65, VC = 1.34, VY = -0.37, VZ = 0.02;
+    mesh(surface(64, 48, (u, v) => {
+      const a = u * Math.PI * 2, b = (v - 0.5) * Math.PI, cb = sp(Math.cos(b), 2 / 3.2);
+      return [VA * cb * sp(Math.cos(a), 2 / 3.8), VY + VB * sp(Math.sin(b), 2 / 3.8), VZ - VC * cb * sp(Math.sin(a), 2 / 3.8)];
+    }), visorM, head);
+
+    function front(x, y, lift = 0) {
+      const xn = Math.pow(Math.abs(x / VA), 3.8), yn = Math.pow(Math.abs((y - VY) / VB), 3.8);
+      const p = Math.pow(Math.max(0, 1 - yn), 3.8 / 3.2) - xn;
+      return VZ + VC * Math.pow(Math.max(0, p), 1 / 3.8) + lift;
+    }
+
+    const eyeM = new T.MeshBasicMaterial({ color: 0xffb3a8, side: T.DoubleSide });
+    const eyeEdge = new T.MeshBasicMaterial({ color: 0xff5a36, side: T.DoubleSide });
+    const eyes = [[-0.6, -0.14], [1.1, -0.32]].map(([ex, ey]) => {
+      const g = new T.Group();
+      g.position.y = ey;
+      head.add(g);
+      const patch = (w, h, lift, mat) => mesh(surface(32, 12, (u, v) => {
+        const a = u * Math.PI * 2, x = ex + v * w * sp(Math.cos(a), 0.45), y = v * h * sp(Math.sin(a), 0.45);
+        return [x, y, front(x, y + ey, lift)];
+      }), mat, g);
+      patch(0.21, 0.36, 0.02, eyeEdge);
+      patch(0.165, 0.315, 0.032, eyeM);
+      return g;
+    });
+
+    // Body + Hoodie + Pocket + Drawstrings
+    const body = new T.Group();
+    body.rotation.y = 0.34;
+    hero.add(body);
+    mesh(new T.CylinderGeometry(0.55, 0.62, 0.7, 24), metal, body).position.set(0, 5.15, 0);
+
+    const torsoP = profile([
+      [2.16, 1.34, 1.12], [2.45, 1.42, 1.2], [2.95, 1.37, 1.17], [3.65, 1.3, 1.1],
+      [4.35, 1.2, 1.0], [4.85, 1.02, 0.86], [5.15, 0.72, 0.66]
+    ]);
+    const torsoAt = (y) => {
+      let lo = 0, hi = 1;
+      for (let i = 0; i < 16; i++) {
+        const m = (lo + hi) / 2;
+        torsoP(m)[0] < y ? lo = m : hi = m;
+      }
+      return torsoP(lo);
+    };
+    const zF = (x, y, lift = 0) => {
+      const [, w, d] = torsoAt(y);
+      return d * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(x / w), 2.5)), 1 / 2.5) + lift;
+    };
+    mesh(surface(80, 48, (u, v) => {
+      const a = u * Math.PI * 2, [y, w, d] = torsoP(v), c = Math.cos(a), s = Math.sin(a);
+      return [w * sp(c, 0.8), y, d * sp(s, 0.8), u * 8, y];
+    }), hoodie, body);
+
+    const pocketP = profile([[2.27, -0.93, 1.06], [2.65, -0.9, 1.03], [3.0, -0.72, 0.88], [3.28, -0.57, 0.74]]);
+    const pk = (u, v, l) => {
+      const [y, a, b] = pocketP(v), x = a + (b - a) * u + 0.04;
+      const e = Math.min(1, Math.min(u, 1 - u, v + 0.05, 1 - v) * 9);
+      return [x, y, zF(x, y, 0.03 + l * Math.sqrt(Math.max(0, e)))];
+    };
+    mesh(surface(28, 18, (u, v) => { const p = pk(u, v, 0.13); return [...p, p[0], p[1]]; }), hoodie, body);
+    const edge = [];
+    for (let i = 0; i <= 6; i++) edge.push(pk(0, i / 6, 0.035));
+    for (let i = 1; i < 6; i++) edge.push(pk(i / 6, 1, 0.035));
+    for (let i = 6; i >= 0; i--) edge.push(pk(1, i / 6, 0.035));
+    tube(edge, 0.022, seam, body);
+
+    [
+      [[-0.17, 4.98], [-0.08, 4.5], [0.05, 3.85], [0.1, 3.42]],
+      [[0.34, 4.98], [0.48, 4.5], [0.6, 3.9], [0.66, 3.44]]
+    ].forEach((pts) => {
+      const q = pts.map(([x, y], i) => [x, y, zF(x, Math.min(y, 4.85), i ? 0.17 : 0.28)]);
+      tube(q, 0.038, cord, body);
+    });
+
+    // r128-safe limb helpers (CylinderGeometry instead of CapsuleGeometry)
+    const limb = (a, b, r, mat, parent) => {
+      const A = new T.Vector3(...a), B = new T.Vector3(...b), d = B.clone().sub(A);
+      const len = Math.max(0.01, d.length());
+      const m = mesh(new T.CylinderGeometry(r * 0.92, r, len, 10), mat, parent);
+      m.position.copy(A).addScaledVector(d, 0.5);
+      m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize());
+      return m;
+    };
+    const ball = (p, r, mat, parent) => mesh(new T.SphereGeometry(r, 10, 8), mat, parent).position.set(...p);
+
+    function hand(side) {
+      const h = new T.Group();
+      mesh(new T.CylinderGeometry(0.27, 0.24, 0.28, 20), metal, h).position.y = -0.1;
+      mesh(new T.BoxGeometry(0.44, 0.28, 0.24), metal, h).position.set(0, -0.38, 0);
+      for (let i = 0; i < 4; i++) {
+        const x = (i - 1.5) * 0.128;
+        ball([x, -0.54, 0.04], 0.06, joint, h);
+        limb([x, -0.54, 0.04], [x * 1.04, -0.78, 0.08], 0.055, metal, h);
+      }
+      const s = -side;
+      ball([s * 0.2, -0.3, 0.07], 0.08, joint, h);
+      limb([s * 0.2, -0.3, 0.07], [s * 0.36, -0.56, 0.16], 0.06, metal, h);
+      return h;
+    }
+
+    function arm(side) {
+      const g = new T.Group();
+      g.position.set(side * 0.96, 4.5, -0.05);
+      body.add(g);
+      const k = side < 0 ? 1 : 0.96;
+      const pts = [[-side * 0.12, 0.12, 0], [side * 0.42 * k, -0.45, 0.02], [side * 0.69 * k, -1.12, 0.08], [side * 0.76 * k, -1.93, 0.17]];
+      const rp = profile([[0.32], [0.38], [0.52], [0.74], [0.81], [0.46]]);
+      softTube(pts, (t) => rp(t)[0], hoodie, g, 48, 56);
+      const h = hand(side);
+      h.position.set(side * 0.73 * k, -2.08, 0.2);
+      h.scale.setScalar(1.1);
+      h.rotation.set(-0.2, side * 0.55, side * 0.12);
+      g.add(h);
+      return g;
+    }
+    const armL = arm(-1), armR = arm(1);
+
+    const legStart = body.children.length;
+    for (const [x, z] of [[-0.63, 0.1], [0.66, -0.05]]) {
+      softTube([[x * 0.82, 2.3, 0], [x * 0.95, 1.65, z * 0.5], [x, 0.72, z]], (t) => 0.6 + 0.08 * t, pants, body, 36, 28);
+      mesh(new T.CylinderGeometry(0.74, 0.72, 0.45, 24), cuffM, body).position.set(x, 0.92, z);
+    }
+
+    function shoe(x, z, yaw, y) {
+      const g = new T.Group();
+      g.position.set(x, y, z);
+      g.rotation.y = yaw;
+      hero.add(g);
+      mesh(new T.BoxGeometry(1.1, 0.34, 1.55), white, g).position.set(0, 0.17, 0.15);
+      mesh(new T.SphereGeometry(0.56, 20, 14), peach, g).position.set(0, 0.44, 0.08);
+      return g;
+    }
+    const shoeL = shoe(-0.68, 0.55, -0.24, 0), shoeR = shoe(0.86, 0.02, -0.16, 0.02);
+
+    const legMeshes = body.children.slice(legStart);
+    const upper = new T.Group(); upper.position.y = 2.2; hero.add(upper);
+    const lower = new T.Group(); lower.rotation.y = body.rotation.y; hero.add(lower);
+    hero.updateMatrixWorld(true);
+    const legs = [[-0.63, 0.1], [0.66, -0.05]].map(([x, z]) => {
+      const g = new T.Group();
+      g.position.set(x, 2.2, z);
+      lower.add(g);
+      return g;
+    });
+    hero.updateMatrixWorld(true);
+    legs.forEach((g, i) => {
+      const sh = i ? shoeR : shoeL;
+      [...legMeshes.slice(i * 2, i * 2 + 2), sh].forEach((m) => g.attach(m));
+      sh.rotation.y = (i ? 1 : -1) * 0.12;
+    });
+    upper.attach(body);
+    upper.attach(head);
+    const headY = head.position.y;
+
+    const arcEye = (ex, ey, pts) => {
+      const q = pts.map(([x, y]) => [ex + x, ey + y, front(ex + x, ey + y, 0.05)]);
+      const m = tube(q, 0.055, eyeM, head);
+      m.visible = false;
+      return m;
+    };
+    const E = [[-0.6, -0.14], [1.1, -0.32]];
+    const moods = {
+      happy: E.map(([x, y]) => arcEye(x, y, [[-0.27, -0.1], [-0.13, 0.11], [0, 0.17], [0.13, 0.11], [0.27, -0.1]])),
+      sleep: E.map(([x, y]) => arcEye(x, y, [[-0.27, 0.02], [-0.13, -0.07], [0, -0.1], [0.13, -0.07], [0.27, 0.02]])),
+      sad: E.map(([x, y], i) => arcEye(x, y, [[-0.25, i ? 0.08 : -0.12], [0, -0.02], [0.25, i ? -0.12 : 0.08]]))
+    };
+
+    const zTex = tex(128, (g) => {
+      g.font = '700 90px system-ui';
+      g.fillStyle = '#fff';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText('z', 64, 64);
+    }, 1, 1);
+    const zs = [0, 1, 2].map(() => {
+      const m = new T.Sprite(new T.SpriteMaterial({ map: zTex, transparent: true, depthWrite: false }));
+      m.visible = false;
+      scene.add(m);
+      return m;
+    });
+
+    const { sin, cos, abs, min, max, PI } = Math;
+    const ease = (k) => { k = max(0, min(1, k)); return k * k * (3 - 2 * k); };
+    const span = (t, a, b) => ease((t - a) / (b - a));
+    const rest = () => ({ y: 0, sq: 1, lean: 0, sway: 0, twist: 0, hx: 0, hy: 0.43, hz: -0.08, lz: 0, lx: 0, rz: 0, rx: 0, ry: 0, llx: 0, rlx: 0, eye: 1 });
+    const ANIMS = {
+      idle: { f(t, p) { const b = sin(t * 1.8); p.sq = 1 + b * 0.006; p.lz = -b * 0.02; p.rz = b * 0.02; p.hz += 0.05 * sin(t * 0.7); } },
+      walk: { f(t, p) { const w = t * 6.2, a = sin(w); p.llx = -a * 0.42; p.rlx = a * 0.42; p.lx = a * 0.45; p.rx = -a * 0.45; p.y = abs(cos(w)) * 0.1; p.sway = a * 0.045; p.twist = a * 0.07; p.lean = 0.05; p.hy = 0.3; } },
+      run: { f(t, p) { const w = t * 10.5, a = sin(w); p.llx = -a * 0.8; p.rlx = a * 0.8; p.lx = a * 1.05 - 0.15; p.rx = -a * 1.05 - 0.15; p.lz = -0.25; p.rz = 0.25; p.y = abs(cos(w)) * 0.32; p.lean = 0.22; p.hx = -0.12; p.twist = a * 0.1; p.hy = 0.3; } },
+      jump: { once: 1.7, f(t, p) { const crouch = span(t, 0, 0.25) * (1 - span(t, 0.25, 0.35)), air = max(0, min(1, (t - 0.3) / 0.75)), land = span(t, 1.02, 1.12) * (1 - span(t, 1.12, 1.45)); p.y = 3.6 * air * (1 - air); p.sq = 1 - 0.14 * crouch + 0.08 * sin(PI * air) - 0.16 * land; const up = span(t, 0.25, 0.5) * (1 - span(t, 0.85, 1.2)); p.lz = -1.5 * up; p.rz = 1.5 * up; p.llx = p.rlx = -0.25 * sin(PI * air); } },
+      wave: { once: 2.8, mood: 'happy', f(t, p) { const k = span(t, 0, 0.45) * (1 - span(t, 2.3, 2.8)); p.rz = k * (1.3 + sin(t * 11) * 0.3); p.rx = -0.1 * k; p.ry = -0.45 * k; p.hz += 0.14 * k; p.hy = 0.13 - 0.05 * k; p.sway = -0.05 * k; } },
+      cheer: { once: 3.0, mood: 'happy', f(t, p) { const w = t * 7, h = abs(sin(w)); p.y = h * 0.55; p.sq = 1 - 0.09 * (1 - span(h, 0, 0.45)) + 0.03 * h; p.lz = -1.9 - sin(t * 14) * 0.18; p.rz = 1.9 + sin(t * 14) * 0.18; p.hx = -0.14; p.llx = p.rlx = -h * 0.12; } },
+      dance: { once: 4.0, mood: 'happy', f(t, p) { const w = t * 5.4, a = sin(w); p.sway = a * 0.14; p.twist = sin(w * 0.5) * 0.35; p.y = abs(cos(w)) * 0.18; p.lz = -0.5 - max(0, a) * 1.3; p.rz = 0.5 + max(0, -a) * 1.3; p.llx = -max(0, a) * 0.28; p.rlx = -max(0, -a) * 0.28; } },
+      wow: { once: 2.2, f(t, p) { const k = span(t, 0, 0.14) * (1 - span(t, 1.6, 2.2)), hop = max(0, sin(PI * min(1, t / 0.34))); p.y = hop * 0.3; p.lean = -0.12 * k; p.hx = -0.14 * k; p.lz = -0.75 * k; p.rz = 0.75 * k; p.eye = 1 + 0.35 * k; } },
+      sad: { once: 2.6, mood: 'sad', f(t, p) { const sigh = sin(t * 1.3); p.lean = 0.14 + sigh * 0.015; p.hx = 0.1; p.lz = 0.15; p.rz = -0.05; } },
+      sleep: { once: 3.2, mood: 'sleep', f(t, p) { const b = sin(t * 1.4); p.sq = 0.97 + b * 0.018; p.lean = 0.1 + b * 0.02; p.hx = 0.26; } }
+    };
+
+    let cur = options.initialPose || 'wave', animT = 0, fade = 1, from = rest(), pose = rest();
+    let mx = 0, my = 0, time = 0, blinkAt = 1.8, blinkT = -1, raf = 0;
+    const EMOTES = ['wave', 'cheer', 'dance', 'jump', 'wow', 'sad', 'sleep'];
+
+    function play(name) {
+      if (!ANIMS[name]) return;
+      from = { ...pose };
+      cur = name;
+      animT = 0;
+      fade = 0;
+    }
+
+    const ray = new T.Raycaster();
+    const ndc = new T.Vector2();
+    const onPointerDown = (e) => {
+      const r = cv.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
+      ndc.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+      ndc.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+      ray.setFromCamera(ndc, camera);
+      if (ray.intersectObject(hero, true).length) {
+        play(EMOTES[Math.floor(Math.random() * EMOTES.length)]);
+      }
+    };
+    const onPointerMove = (e) => {
+      mx = (e.clientX / window.innerWidth) * 2 - 1;
+      my = (e.clientY / window.innerHeight) * 2 - 1;
+    };
+    window.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+
+    let lastY = window.scrollY;
+    let scrollCool = 0;
+    const onScroll = () => {
+      const dy = Math.abs(window.scrollY - lastY);
+      lastY = window.scrollY;
+      const now = performance.now();
+      if (dy > 26 && now > scrollCool) {
+        play('run');
+        scrollCool = now + 450;
+      } else if (dy > 6 && cur === 'idle' && now > scrollCool) {
+        play('walk');
+        scrollCool = now + 450;
+      }
+    };
+    if (options.autoScrollReact !== false) {
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    let io = null;
+    if (options.autoScrollReact !== false && 'IntersectionObserver' in window) {
+      const sectionEmotes = new Map([
+        ['top', 'wave'], ['rca', 'wow'], ['aris', 'cheer'], ['armor', 'jump'],
+        ['rover', 'dance'], ['experience', 'walk'], ['about', 'wow'], ['interests', 'cheer'], ['also', 'cheer']
+      ]);
+      io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.id;
+          if (id === 'also' || entry.target.matches('footer')) {
+            cv.classList.add('is-finale');
+            play('cheer');
+          } else if (id === 'top') {
+            cv.classList.remove('is-finale');
+          } else if (sectionEmotes.has(id)) {
+            cv.classList.remove('is-finale');
+            play(sectionEmotes.get(id));
+          }
+        });
+      }, { threshold: 0.25 });
+      document.querySelectorAll('#top, .scene[data-model], .chapter, footer.foot').forEach((s) => io.observe(s));
+    }
+
+    function resize() {
+      const w = cv.clientWidth || 190, h = cv.clientHeight || 250;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    const ro = new ResizeObserver(resize);
+    ro.observe(cv);
+    resize();
+
+    const clock = new T.Clock();
+    function loop() {
+      raf = requestAnimationFrame(loop);
+      const dt = min(clock.getDelta(), 0.05);
+      time += dt;
+      animT += dt;
+      fade = min(1, fade + dt / 0.35);
+
+      let A = ANIMS[cur];
+      if (A.once && animT >= A.once) {
+        play('idle');
+        A = ANIMS.idle;
+      }
+      const target = rest();
+      A.f(animT, target);
+      const k = ease(fade);
+      for (const n in pose) pose[n] = from[n] + (target[n] - from[n]) * k;
+      const P = pose;
+
+      hero.position.y = P.y;
+      const wide = 1 / Math.sqrt(P.sq);
+      hero.scale.set(wide, P.sq, wide);
+      upper.rotation.set(P.lean, P.twist, P.sway);
+      head.position.y = headY + sin(time * 1.8) * 0.02;
+      head.rotation.set(P.hx + my * 0.25, P.hy + (mx * 0.55 - P.hy), P.hz);
+      armL.rotation.set(P.lx, 0, P.lz);
+      armR.rotation.set(P.rx, P.ry, P.rz);
+      legs[0].rotation.x = P.llx;
+      legs[1].rotation.x = P.rlx;
+
+      if (time > blinkAt) { blinkT = 0; blinkAt = time + 2.5 + Math.random() * 3; }
+      let lid = 1;
+      if (blinkT >= 0) {
+        blinkT += dt;
+        lid = max(0.08, abs(blinkT - 0.09) / 0.09);
+        if (blinkT > 0.18) { blinkT = -1; lid = 1; }
+      }
+      const mood = A.mood;
+      eyes.forEach((e) => { e.visible = !mood; e.scale.y = lid * P.eye; });
+      for (const n in moods) moods[n].forEach((m) => { m.visible = n === mood; });
+      zs.forEach((z, i) => {
+        z.visible = cur === 'sleep' && fade > 0.85;
+        const c = (time * 0.35 + i / 3) % 1;
+        z.position.set(2.1 + c * 1.3 + sin(c * 9) * 0.15, 7.6 + c * 2.4, 1);
+        z.scale.setScalar(0.35 + c * 0.6);
+        z.material.opacity = sin(PI * c);
+      });
+
+      camera.position.set(0, 4.4, 28);
+      camera.lookAt(0, 4.5, 0);
+      renderer.render(scene, camera);
+    }
+    raf = requestAnimationFrame(loop);
+
+    return {
+      play,
+      setFinale(on) { cv.classList.toggle('is-finale', !!on); },
+      destroy() {
+        cancelAnimationFrame(raf);
+        ro.disconnect();
+        io?.disconnect();
+        window.removeEventListener('pointerdown', onPointerDown);
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('scroll', onScroll);
+        renderer.dispose();
+      }
+    };
+  }
+
+  window.RobotCompanion = { mount };
+  if (document.getElementById('hoodie-bot-canvas')) {
+    mount({ canvas: '#hoodie-bot-canvas', autoScrollReact: true });
+  }
+})();
