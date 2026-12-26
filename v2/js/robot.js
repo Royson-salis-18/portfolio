@@ -506,30 +506,24 @@
     let pendingNavTargetEl = null;
     let finaleReturnTimer = 0;
     let heroSlapTimer = 0;
+    let slapState = 0; // 0: idle, 1: running to card, 2: slapping, 3: returning
     const FINALE_EMOTES = ['wave', 'cheer', 'dance', 'jump', 'wow'];
 
     function slapHeroCard() {
-      if (portalBusy || finale || lastSectionId !== 'top') return;
+      if (portalBusy || finale || lastSectionId !== 'top' || slapState !== 0) return;
       if (window.HeroCardPhysics?.isDragging?.()) return;
+      const panel = document.querySelector('#top .panel');
+      if (!panel) return;
       const w = cv.clientWidth || 360;
       const h = cv.clientHeight || 500;
-      const s = targetScale || 0.86;
-      const panel = document.querySelector('#top .panel');
-      const panelLeft = panel ? panel.getBoundingClientRect().left : window.innerWidth * 0.32;
-      const reachX = Math.max(20, Math.min(panelLeft - w * (0.5 + s * 0.28), window.innerWidth * 0.26));
-      targetX = reachX;
-      targetY = Math.max(24, window.innerHeight * 0.72 - h * 0.5);
-      play('slap');
-      setTimeout(() => {
-        if (!portalBusy && lastSectionId === 'top') {
-          window.HeroCardPhysics?.slap?.(8.5 + Math.random() * 4.5, (Math.random() - 0.5) * 4.0);
-        }
-      }, 240);
-      setTimeout(() => {
-        if (!portalBusy && lastSectionId === 'top') {
-          updateRoamTarget();
-        }
-      }, 760);
+      const s = curScale || targetScale || 0.84;
+      const pr = panel.getBoundingClientRect();
+      // Position robot right beside the left edge of the hero card on any screen width
+      targetX = Math.max(12, pr.left - w * 0.5 - w * s * 0.14);
+      targetY = Math.max(24, Math.min(window.innerHeight - h * (1 + s) * 0.5 - 16, pr.top + pr.height * 0.56 - h * 0.5));
+      slapState = 1;
+      pendingArrivalEmote = 'slap';
+      play('run');
     }
 
     function scheduleHeroSlap() {
@@ -582,6 +576,7 @@
 
     function triggerTeleport(targetEl) {
       if (portalBusy) return;
+      slapState = 0;
       portalBusy = true;
       pendingNavTargetEl = targetEl || null;
       telePhase = 1;
@@ -624,7 +619,7 @@
       pointerY = e.clientY;
     };
     const onNavClick = (e) => {
-      const link = e.target.closest('.top a[href^="#"], .hero-quick-corner a[href^="#"], .system-project-index a[href^="#"], .foot-standard-links a[href^="#"]');
+      const link = e.target.closest('.top a[href^="#"], .hero-quick-corner a[href^="#"], .system-project-index a[href^="#"], .foot-quick-links a[href^="#"], .foot-standard a[href^="#"]');
       if (!link) return;
       const href = link.getAttribute('href');
       const targetEl = href && href.length > 1 ? document.querySelector(href) : null;
@@ -653,38 +648,42 @@
     const updateRoamTarget = () => {
       const w = cv.clientWidth || 360;
       const h = cv.clientHeight || 500;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const bigScale = Math.min(0.92, Math.max(0.56, vw / 1580));
+      const roamScale = Math.min(0.62, Math.max(0.44, vw / 2250));
+
       if (finale) {
-        targetScale = 0.88;
+        targetScale = bigScale;
         const s = targetScale;
         const dock = document.getElementById('footBotDock');
         if (dock) {
           const dr = dock.getBoundingClientRect();
-          if (dr.width > 0 && dr.top < window.innerHeight - 20 && dr.bottom > 40) {
+          if (dr.width > 0 && dr.top < vh - 20 && dr.bottom > 40) {
             targetX = dr.left + dr.width * 0.5 - w * 0.5;
             targetY = Math.max(24, dr.bottom - 18 - h * (1 + s) * 0.5);
             return;
           }
         }
-        targetX = 20 - (w * (1 - s)) * 0.5;
-        targetY = Math.max(24, window.innerHeight - h * (1 + s) * 0.5 - 24);
+        targetX = Math.max(12, 20 - (w * (1 - s)) * 0.5);
+        targetY = Math.max(24, vh - h * (1 + s) * 0.5 - 24);
         return;
       }
-      if (lastSectionId === 'top' && window.scrollY < window.innerHeight * 0.45) {
-        targetScale = 0.86;
+      if (lastSectionId === 'top' && window.scrollY < vh * 0.45) {
+        targetScale = bigScale;
         const s = targetScale;
         targetX = Math.max(12, 24 - (w * (1 - s)) * 0.5);
-        targetY = Math.max(24, window.innerHeight - h * (1 + s) * 0.5 - 22);
+        targetY = Math.max(24, vh - h * (1 + s) * 0.5 - 22);
         watchBias = 0.42;
         return;
       }
-      targetScale = 0.56;
+      targetScale = roamScale;
       const s = targetScale;
-      const leftLane = 20 - (w * (1 - s)) * 0.5;
-      // Sit in the open space to the right of left-aligned cards, clear of nav bar & audio player
-      const rightLane = Math.max(leftLane + 40, window.innerWidth * 0.64 - w * 0.5);
+      const leftLane = Math.max(10, 20 - (w * (1 - s)) * 0.5);
+      // Responsive open lane on right side, clearing nav rail (96px) and audio player
+      const rightLane = Math.max(leftLane + 40, Math.min(vw - 108 - w * (0.5 + s * 0.5), vw * 0.66 - w * 0.5));
       targetX = activeSide === 'right' ? rightLane : leftLane;
-      // Keep anchored in the bottom lane (including bottom-left in Hero/Home)
-      targetY = Math.max(24, window.innerHeight - h * (1 + s) * 0.5 - 18);
+      targetY = Math.max(24, vh - h * (1 + s) * 0.5 - 18);
       watchBias = activeSide === 'left' ? 0.35 : -0.35;
     };
 
@@ -732,6 +731,7 @@
           const isContactToExp = (lastSectionId === 'contact' && id === 'experience') || (lastSectionId === 'experience' && id === 'contact');
 
           if (id === 'also' || el.matches('footer')) {
+            slapState = 0;
             const wasFinale = finale;
             clearTimeout(finaleReturnTimer);
             finale = true;
@@ -752,6 +752,7 @@
             play('wave');
             scheduleHeroSlap();
           } else if (sectionEmotes.has(id)) {
+            slapState = 0;
             clearTimeout(finaleReturnTimer);
             clearTimeout(heroSlapTimer);
             finale = false;
@@ -836,10 +837,30 @@
         }
 
         const speed = Math.hypot(velX, velY);
-        if (speed > 260 && leapT < 0 && performance.now() > teleLockUntil) {
+        if (slapState === 1 && dist <= 12) {
+          slapState = 2;
+          velX = 0;
+          velY = 0;
+          isWalking = false;
+          play('slap');
+          setTimeout(() => {
+            if (!portalBusy && lastSectionId === 'top' && slapState === 2) {
+              window.HeroCardPhysics?.slap?.(9.5 + Math.random() * 4.5, (Math.random() - 0.5) * 4.0);
+            }
+          }, 240);
+          setTimeout(() => {
+            if (slapState === 2) {
+              slapState = 3;
+              pendingArrivalEmote = 'wave';
+              if (!portalBusy && lastSectionId === 'top') updateRoamTarget();
+            }
+          }, 820);
+        } else if (slapState === 3 && dist <= 10) {
+          slapState = 0;
+        } else if (slapState !== 2 && speed > 260 && leapT < 0 && performance.now() > teleLockUntil) {
           isWalking = true;
           if (cur !== 'run') play('run');
-        } else if (speed > 18 && leapT < 0 && performance.now() > teleLockUntil) {
+        } else if (slapState !== 2 && speed > 18 && leapT < 0 && performance.now() > teleLockUntil) {
           isWalking = true;
           if (cur !== 'walk') play('walk');
         } else if (isWalking && speed <= 18) {
