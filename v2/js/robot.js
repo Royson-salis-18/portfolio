@@ -9,7 +9,6 @@
       : (options.canvas || document.getElementById('hoodie-bot-canvas'));
 
     if (!T || !cv) return null;
-    if (options.hideOnMobile !== false && window.innerWidth <= 820) return null;
 
     const renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -511,7 +510,7 @@
     let slapState = 0; // 0: idle, 1: running to card, 2: slapping, 3: returning
     const FINALE_EMOTES = ['wave', 'cheer', 'dance', 'jump', 'wow'];
 
-    // Synthesized Web Audio SFX for portal teleport, card slap, jumps & emotes
+    // Synthesized Web Audio SFX for portal teleport, card slap, jumps, footsteps & emotes
     let audioCtx = null;
     const getCtx = () => {
       const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -520,20 +519,24 @@
       if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
       return audioCtx;
     };
+    const unlockAudio = () => { getCtx(); };
+    window.addEventListener('pointerdown', unlockAudio, { passive: true });
+    window.addEventListener('keydown', unlockAudio, { passive: true });
+    window.addEventListener('touchstart', unlockAudio, { passive: true });
 
     function sfx(type) {
       const ctx = getCtx();
       if (!ctx || ctx.state !== 'running') return;
       const now = ctx.currentTime;
 
-      const tone = (freqA, freqB, dur, wave = 'sine', vol = 0.08, delay = 0) => {
+      const tone = (freqA, freqB, dur, wave = 'sine', vol = 0.22, delay = 0) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = wave;
         osc.frequency.setValueAtTime(freqA, now + delay);
         osc.frequency.exponentialRampToValueAtTime(Math.max(24, freqB), now + delay + dur);
         gain.gain.setValueAtTime(0.0001, now + delay);
-        gain.gain.linearRampToValueAtTime(vol, now + delay + 0.015);
+        gain.gain.linearRampToValueAtTime(vol, now + delay + 0.012);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + dur);
         osc.connect(gain);
         gain.connect(ctx.destination);
@@ -542,24 +545,24 @@
       };
 
       if (type === 'portalOut') {
-        tone(640, 140, 0.34, 'triangle', 0.09);
-        tone(960, 220, 0.28, 'sine', 0.05, 0.04);
+        tone(680, 140, 0.36, 'triangle', 0.26);
+        tone(1020, 220, 0.3, 'sine', 0.16, 0.04);
       } else if (type === 'portalIn') {
-        tone(280, 740, 0.28, 'sine', 0.085);
-        tone(560, 1120, 0.26, 'triangle', 0.055, 0.06);
+        tone(300, 780, 0.3, 'sine', 0.24);
+        tone(600, 1180, 0.28, 'triangle', 0.16, 0.06);
       } else if (type === 'slap') {
-        tone(240, 58, 0.14, 'triangle', 0.14);
-        tone(520, 160, 0.08, 'square', 0.045);
+        tone(260, 56, 0.15, 'triangle', 0.36);
+        tone(560, 160, 0.09, 'square', 0.14);
       } else if (type === 'jump') {
-        tone(240, 560, 0.2, 'sine', 0.075);
+        tone(250, 580, 0.22, 'sine', 0.22);
       } else if (type === 'sad') {
-        tone(420, 240, 0.24, 'sine', 0.06);
+        tone(420, 230, 0.26, 'sine', 0.18);
       } else if (type === 'step') {
-        tone(125, 58, 0.065, 'triangle', 0.045);
-        tone(420, 180, 0.03, 'sine', 0.02);
+        tone(140, 58, 0.07, 'triangle', 0.13);
+        tone(440, 180, 0.035, 'sine', 0.06);
       } else if (type === 'emote') {
-        tone(520, 760, 0.11, 'sine', 0.06);
-        tone(760, 940, 0.12, 'triangle', 0.05, 0.08);
+        tone(520, 780, 0.12, 'sine', 0.18);
+        tone(780, 960, 0.13, 'triangle', 0.14, 0.08);
       }
     }
 
@@ -581,6 +584,7 @@
     const rsbNext = bubbleEl.querySelector('#rsbNext');
     const rsbSkip = bubbleEl.querySelector('#rsbSkip');
     let bubbleTimer = 0;
+    let heroBubbleTimer = 0;
     let tourStep = -1;
     let stepSoundClock = 0;
 
@@ -654,9 +658,10 @@
 
     function scheduleHeroSlap() {
       clearTimeout(heroSlapTimer);
+      clearTimeout(heroBubbleTimer);
       if (lastSectionId !== 'top' || finale) return;
-      heroSlapTimer = setTimeout(() => {
-        if (lastSectionId === 'top' && !finale && !portalBusy && window.scrollY < window.innerHeight * 0.35) {
+      heroBubbleTimer = setTimeout(() => {
+        if (lastSectionId === 'top' && !finale && !portalBusy && window.scrollY < window.innerHeight * 0.35 && tourStep < 0) {
           speak('Psst... wanna see some Will Smith action? Click me! 👋💥', { tag: 'RS-BOT // HERO', duration: 4800 });
         }
       }, 1400);
@@ -1130,11 +1135,14 @@
         stepSoundClock = 0.2;
       }
 
+      const rect = cv.getBoundingClientRect();
+
       // Keep speech bubble anchored neatly above robot's head inside viewport
       if (!bubbleEl.hidden) {
         const bw = bubbleEl.offsetWidth || 260;
         const bh = bubbleEl.offsetHeight || 90;
-        const bx = Math.max(14, Math.min(window.innerWidth - bw - 104, rect.left + rect.width * 0.35));
+        const rightClear = window.innerWidth > 820 ? 104 : 14;
+        const bx = Math.max(14, Math.min(window.innerWidth - bw - rightClear, rect.left + rect.width * 0.35));
         const by = Math.max(14, rect.top + rect.height * 0.08 - bh);
         bubbleEl.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0)`;
       }
@@ -1151,7 +1159,6 @@
       cuffM.color.setHex(isBlue ? 0x132746 : 0x1b1d24);
 
       // Compute cursor direction relative to robot's actual head position on screen
-      const rect = cv.getBoundingClientRect();
       const headScreenX = rect.left + rect.width * 0.5;
       const headScreenY = rect.top + rect.height * 0.28;
       mx = Math.max(-1, Math.min(1, (pointerX - headScreenX) / Math.max(260, window.innerWidth * 0.45)));
@@ -1208,6 +1215,9 @@
         io?.disconnect();
         bubbleEl.remove();
         window.removeEventListener('pointerdown', onPointerDown);
+        window.removeEventListener('pointerdown', unlockAudio);
+        window.removeEventListener('keydown', unlockAudio);
+        window.removeEventListener('touchstart', unlockAudio);
         window.removeEventListener('pointermove', onPointerMove);
         window.removeEventListener('wheel', preventScrollDuringPortal);
         window.removeEventListener('touchmove', preventScrollDuringPortal);
