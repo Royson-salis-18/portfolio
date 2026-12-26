@@ -506,6 +506,7 @@
     let pendingNavTargetEl = null;
     let finaleReturnTimer = 0;
     let heroSlapTimer = 0;
+    let heroInitialSlapped = false;
     let slapState = 0; // 0: idle, 1: running to card, 2: slapping, 3: returning
     const FINALE_EMOTES = ['wave', 'cheer', 'dance', 'jump', 'wow'];
 
@@ -529,12 +530,26 @@
     function scheduleHeroSlap() {
       clearTimeout(heroSlapTimer);
       if (lastSectionId !== 'top' || finale) return;
+      if (!heroInitialSlapped) {
+        heroSlapTimer = setTimeout(() => {
+          if (lastSectionId === 'top' && !finale && !portalBusy && window.scrollY < window.innerHeight * 0.35) {
+            heroInitialSlapped = true;
+            slapHeroCard();
+          }
+          scheduleHeroSlap();
+        }, 2600);
+        return;
+      }
+      // After initial slap, let viewers read; only 1-in-5 chance when card is facing backwards
       heroSlapTimer = setTimeout(() => {
         if (lastSectionId === 'top' && !finale && !portalBusy && window.scrollY < window.innerHeight * 0.35) {
-          slapHeroCard();
+          const isBack = document.querySelector('#top .panel')?.classList.contains('is-flipped');
+          if (isBack && Math.random() < 0.2) {
+            slapHeroCard();
+          }
         }
         scheduleHeroSlap();
-      }, 5200 + Math.random() * 2600);
+      }, 7500);
     }
 
     function runToRandomFinaleSpot(forcedEmote) {
