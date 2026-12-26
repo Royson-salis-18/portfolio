@@ -908,6 +908,7 @@ body {
     margin: 0 auto !important;
     background: transparent !important;
     border-color: transparent !important;
+    filter: none !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     transform-style: preserve-3d !important;
@@ -932,6 +933,7 @@ body {
   transform-style: preserve-3d !important;
   background: transparent !important;
   border-color: transparent !important;
+  filter: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
@@ -952,6 +954,8 @@ body.light #top .panel-chassis {
 }
 
 #top .panel.is-flipped .panel-chassis {
+  opacity: 0 !important;
+  visibility: hidden !important;
   pointer-events: none !important;
 }
 
@@ -1888,6 +1892,10 @@ body.light .foot-standard-contact nav a {
 }
 
 /* ===== Calligraphic Cursive-Italic Quotes ===== */
+#joke .chapter-in {
+  max-width: 78rem !important;
+}
+
 #interests .bigline,
 #joke .joke-text {
   font-family: "Cormorant Garamond", Georgia, serif !important;
@@ -1895,6 +1903,11 @@ body.light .foot-standard-contact nav a {
   font-weight: 500 !important;
   letter-spacing: 0.01em !important;
   line-height: 1.32 !important;
+}
+
+#joke .joke-text {
+  max-width: min(90vw, 64ch) !important;
+  width: 100% !important;
 }
 
 #joke .joke-sign {
@@ -2616,6 +2629,10 @@ body.light .foot-standard-contact nav a {
 }
 
 /* ===== Calligraphic Cursive-Italic Quotes ===== */
+#joke .chapter-in {
+  max-width: 78rem !important;
+}
+
 #interests .bigline,
 #joke .joke-text {
   font-family: "Cormorant Garamond", Georgia, serif !important;
@@ -2623,6 +2640,11 @@ body.light .foot-standard-contact nav a {
   font-weight: 500 !important;
   letter-spacing: 0.01em !important;
   line-height: 1.32 !important;
+}
+
+#joke .joke-text {
+  max-width: min(90vw, 64ch) !important;
+  width: 100% !important;
 }
 
 #joke .joke-sign {

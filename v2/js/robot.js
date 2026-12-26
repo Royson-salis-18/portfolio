@@ -417,12 +417,30 @@
     let curScale = 0.56, targetScale = 0.56;
     let posX = 24, posY = 120, targetX = 24, targetY = 120;
     let velX = 0, velY = 0;
+    // Soft floor contact shadow directly under the robot's feet
+    const shadowTex = tex(64, (g, s) => {
+      const grad = g.createRadialGradient(s / 2, s / 2, 2, s / 2, s / 2, s / 2);
+      grad.addColorStop(0, 'rgba(0, 0, 0, 0.72)');
+      grad.addColorStop(0.55, 'rgba(0, 0, 0, 0.32)');
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, s, s);
+    }, 1, 1);
+    const floorShadow = new T.Mesh(
+      new T.CircleGeometry(1.65, 28),
+      new T.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: 0.48, depthWrite: false })
+    );
+    floorShadow.rotation.x = -Math.PI / 2;
+    floorShadow.position.set(0.05, 0.03, 0.12);
+    scene.add(floorShadow);
+
+    let scrollSpeed = 0;
     let isWalking = false;
     let pendingArrivalEmote = 'idle';
     let walkYaw = 0;
     let lastSectionId = 'top';
     let leapT = -1;
-    let telePhase = 0, teleT = 0;
+    let telePhase = 0, teleT = 0, teleLockUntil = 0;
     const EMOTES = ['wave', 'cheer', 'dance', 'jump', 'wow', 'sad', 'sleep'];
 
     function play(name) {
@@ -436,6 +454,7 @@
     function triggerTeleport() {
       telePhase = 1;
       teleT = 0;
+      teleLockUntil = performance.now() + 950;
       play('jump');
     }
 
@@ -457,7 +476,7 @@
       pointerY = e.clientY;
     };
     const onNavClick = (e) => {
-      const link = e.target.closest('.top .nav-links a, .hero-quick-corner a[href^="#"], #cmd-list button, .foot-standard-links a[href^="#"]');
+      const link = e.target.closest('.top a[href^="#"], .hero-quick-corner a[href^="#"], #cmd-list button, .system-project-index a[href^="#"], .foot-standard-links a[href^="#"]');
       if (link) triggerTeleport();
     };
     window.addEventListener('pointerdown', onPointerDown);
@@ -466,7 +485,7 @@
 
     // Walk left-to-right across open bottom lanes without overlapping project cards
     let lastY = window.scrollY;
-    let scrollCool = 0;
+    let lastScrollT = performance.now();
     let scrollTimer = 0;
     const updateRoamTarget = () => {
       const w = cv.clientWidth || 360;
@@ -491,19 +510,19 @@
 
     const onScroll = () => {
       updateRoamTarget();
+      const now = performance.now();
+      const dtScroll = Math.max(0.016, (now - lastScrollT) / 1000);
       const dy = Math.abs(window.scrollY - lastY);
       lastY = window.scrollY;
-      const now = performance.now();
-      if (dy > 32 && now > scrollCool && leapT < 0 && telePhase === 0) {
+      lastScrollT = now;
+      scrollSpeed = Math.min(1800, Math.max(scrollSpeed * 0.7, dy / dtScroll));
+
+      if (now > teleLockUntil && leapT < 0 && telePhase === 0 && dy > 4 && cur !== 'run') {
         play('run');
-        scrollCool = now + 420;
-      } else if (dy > 5 && (cur === 'idle' || cur === 'wave') && now > scrollCool && leapT < 0 && telePhase === 0) {
-        play('walk');
-        scrollCool = now + 420;
       }
       clearTimeout(scrollTimer);
       scrollTimer = setTimeout(() => {
-        if (cur === 'walk' || cur === 'run') play(finale ? 'cheer' : 'idle');
+        if (!isWalking && (cur === 'walk' || cur === 'run')) play(finale ? 'cheer' : 'idle');
       }, 280);
     };
     if (options.autoScrollReact !== false) {
@@ -600,7 +619,8 @@
       for (const n in pose) pose[n] = from[n] + (target[n] - from[n]) * k;
       const P = pose;
 
-      // Natural velocity-capped walking physics (smooth acceleration & arrival)
+      // Scroll-speed-coupled running physics
+      scrollSpeed *= Math.exp(-dt * 4.5);
       const dx = targetX - posX;
       const dy = targetY - posY;
       const dist = Math.hypot(dx, dy);
@@ -608,13 +628,14 @@
       curScale += (targetScale - curScale) * easeScale;
 
       if (telePhase === 0) {
-        const maxSpeed = finale ? 260 : 220;
+        const baseSpeed = finale ? 300 : 250;
+        const maxSpeed = Math.min(720, baseSpeed + scrollSpeed * 0.42);
         const stopRadius = 6;
         if (dist > stopRadius) {
-          const desiredSpeed = Math.min(maxSpeed, dist * 3.2);
+          const desiredSpeed = Math.min(maxSpeed, dist * 3.8);
           const desiredVx = (dx / dist) * desiredSpeed;
           const desiredVy = (dy / dist) * desiredSpeed;
-          const accel = 1 - Math.exp(-dt * 7.5);
+          const accel = 1 - Math.exp(-dt * 8.5);
           velX += (desiredVx - velX) * accel;
           velY += (desiredVy - velY) * accel;
           posX += velX * dt;
@@ -627,12 +648,12 @@
         }
 
         const speed = Math.hypot(velX, velY);
-        if (speed > 34 && leapT < 0) {
+        if (speed > 30 && leapT < 0 && performance.now() > teleLockUntil) {
           if (!isWalking) {
             isWalking = true;
-            if (cur !== 'walk' && cur !== 'run') play('walk');
+            if (cur !== 'run') play('run');
           }
-        } else if (isWalking && speed <= 22) {
+        } else if (isWalking && speed <= 20) {
           isWalking = false;
           if (cur === 'walk' || cur === 'run') play(pendingArrivalEmote || 'idle');
         }
@@ -651,16 +672,17 @@
         }
       }
 
-      // Teleport animation on nav bar / quick link clicks
-      let teleScaleMul = 1;
-      let teleSpin = 0;
+      // Beam-up / beam-down teleport animation on nav bar / quick link clicks
+      let teleScaleX = 1, teleScaleY = 1, teleSpin = 0;
       if (telePhase === 1) {
         teleT += dt;
-        const pOut = min(1, teleT / 0.22);
-        teleScaleMul = 1 - pOut * 0.92;
-        teleSpin = pOut * PI * 2.5;
+        const pOut = min(1, teleT / 0.18);
+        teleScaleX = Math.max(0.05, 1 - pOut * 0.92);
+        teleScaleY = 1 + pOut * 0.65;
+        teleSpin = pOut * PI * 3.0;
         cv.style.opacity = String(1 - pOut);
         if (pOut >= 1) {
+          updateRoamTarget();
           posX = targetX;
           posY = targetY;
           velX = 0;
@@ -673,10 +695,11 @@
         }
       } else if (telePhase === 2) {
         teleT += dt;
-        const pIn = min(1, teleT / 0.30);
-        const overshoot = sin(pIn * PI) * 0.14;
-        teleScaleMul = 0.08 + pIn * 0.92 + overshoot;
-        teleSpin = (1 - pIn) * PI * 2.5;
+        const pIn = min(1, teleT / 0.28);
+        const overshoot = sin(pIn * PI) * 0.16;
+        teleScaleX = 0.08 + pIn * 0.92 + overshoot;
+        teleScaleY = 1.55 - pIn * 0.55 + overshoot * 0.5;
+        teleSpin = (1 - pIn) * PI * 3.0;
         cv.style.opacity = String(pIn);
         if (pIn >= 1) {
           telePhase = 0;
@@ -684,12 +707,19 @@
         }
       }
 
-      // Turn character smoothly toward actual walking velocity
-      const desiredYaw = Math.abs(velX) > 18 ? Math.max(-0.55, Math.min(0.55, velX * 0.0028)) : 0;
+      // Turn character smoothly toward actual running velocity
+      const desiredYaw = Math.abs(velX) > 18 ? Math.max(-0.6, Math.min(0.6, velX * 0.0024)) : 0;
       walkYaw += (desiredYaw - walkYaw) * (1 - Math.exp(-dt * 8));
 
-      const finalScale = Math.max(0.02, curScale * teleScaleMul);
-      cv.style.transform = `translate3d(${posX.toFixed(1)}px, ${(posY + leapOffsetY).toFixed(1)}px, 0) scale(${finalScale.toFixed(3)})`;
+      const sx = Math.max(0.02, curScale * teleScaleX);
+      const sy = Math.max(0.02, curScale * teleScaleY);
+      cv.style.transform = `translate3d(${posX.toFixed(1)}px, ${(posY + leapOffsetY).toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+
+      // Update floor contact shadow size/opacity under feet
+      const jumpHeight = Math.max(0, P.y + (-leapOffsetY) * 0.02);
+      const shadowFactor = Math.max(0.4, 1 - jumpHeight * 0.13);
+      floorShadow.scale.set(shadowFactor * 1.15, shadowFactor * 0.85, 1);
+      floorShadow.material.opacity = telePhase === 1 ? 0 : 0.48 * shadowFactor;
 
       // Sync hoodie tint with Black vs Blue Blueprint mode
       const isBlue = document.body.classList.contains('light');
