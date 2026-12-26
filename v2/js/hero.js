@@ -165,40 +165,56 @@
 
   const cardTiltEl = document.querySelector('#top .panel');
   if (cardTiltEl && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let dragging = false, flipped = false, px = 0, py = 0, rx = 0, ry = 0, vx = 0, vy = 0, raf = 0;
-    const targetY = () => (flipped ? 180 : 0);
+    let dragging = false, hovering = false, flipped = false;
+    let px = 0, py = 0, rx = 0, ry = 0, vx = 0, vy = 0, targetRy = 0, lastT = performance.now();
+
     const apply = () => {
       cardTiltEl.style.setProperty('--hx', rx.toFixed(2) + 'deg');
       cardTiltEl.style.setProperty('--hy', ry.toFixed(2) + 'deg');
-    };
-    const tick = () => {
-      if (dragging) { raf = 0; return; }
-      vx *= 0.92; vy *= 0.92;
-      rx = Math.max(-28, Math.min(28, rx + vx));
-      ry += vy;
-      const ty = targetY();
-      rx += (0 - rx) * 0.08;
-      ry += (ty - ry) * 0.08;
-      apply();
-      if (Math.abs(rx) > 0.04 || Math.abs(ry - ty) > 0.04 || Math.abs(vx) > 0.02 || Math.abs(vy) > 0.02) {
-        raf = requestAnimationFrame(tick);
-      } else {
-        rx = 0; ry = ty; apply(); raf = 0;
+      const mod = ((ry % 360) + 360) % 360;
+      const isBack = mod > 90 && mod < 270;
+      if (isBack !== flipped) {
+        flipped = isBack;
+        cardTiltEl.classList.toggle('is-flipped', flipped);
+        cardTiltEl.querySelector('.panel-back')?.setAttribute('aria-hidden', String(!flipped));
       }
     };
-    const setFlip = (next) => {
-      flipped = next;
-      cardTiltEl.classList.toggle('is-flipped', flipped);
-      cardTiltEl.querySelector('.panel-back')?.setAttribute('aria-hidden', String(!flipped));
-      ry = targetY(); rx = 0; vx = 0; vy = 0;
-      apply();
+
+    const tick = (now) => {
+      const dt = Math.min((now - lastT) / 1000, 0.05) || 0.016;
+      lastT = now;
+      if (!dragging) {
+        if (Math.abs(vx) > 0.02 || Math.abs(vy) > 0.02) {
+          vx *= Math.pow(0.92, dt * 60);
+          vy *= Math.pow(0.92, dt * 60);
+          rx = Math.max(-28, Math.min(28, rx + vx));
+          ry += vy;
+        } else if (!hovering) {
+          // Slow continuous idle auto-rotation when not interacting
+          ry += 7 * dt;
+          rx += (Math.sin(now * 0.0007) * 2.2 - rx) * (1 - Math.exp(-dt * 2));
+        } else {
+          ry += (targetRy - ry) * (1 - Math.exp(-dt * 8));
+        }
+        apply();
+      }
+      requestAnimationFrame(tick);
     };
+
+    const setFlip = (next) => {
+      const base = Math.round(ry / 360) * 360;
+      targetRy = next ? base + 180 : base;
+      vy = (targetRy - ry) * 0.14;
+    };
+
     document.getElementById('flipHeroCard')?.addEventListener('click', () => setFlip(true));
     document.getElementById('flipHeroFront')?.addEventListener('click', () => setFlip(false));
     cardTiltEl.addEventListener('dblclick', (e) => {
       if (e.target.closest('a, button')) return;
       setFlip(!flipped);
     });
+    cardTiltEl.addEventListener('pointerenter', () => { hovering = true; targetRy = flipped ? Math.round((ry - 180) / 360) * 360 + 180 : Math.round(ry / 360) * 360; });
+    cardTiltEl.addEventListener('pointerleave', () => { hovering = false; });
     cardTiltEl.addEventListener('pointerdown', (e) => {
       if (e.button !== 0 || e.target.closest('a, button')) return;
       dragging = true; px = e.clientX; py = e.clientY; vx = 0; vy = 0;
@@ -212,15 +228,14 @@
         vy = dx * 0.42; vx = -dy * 0.32;
         ry += vy;
         rx = Math.max(-28, Math.min(28, rx + vx));
-        const mod = ((ry % 360) + 360) % 360;
-        flipped = mod > 90 && mod < 270;
         apply();
       } else {
         const r = cardTiltEl.getBoundingClientRect();
         const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
         const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
-        ry = targetY() + nx * 6; rx = -ny * 4.5;
-        apply();
+        const base = flipped ? Math.round((ry - 180) / 360) * 360 + 180 : Math.round(ry / 360) * 360;
+        targetRy = base + nx * 6;
+        rx = -ny * 4.5;
       }
     });
     const endDrag = (e) => {
@@ -228,13 +243,10 @@
       dragging = false;
       cardTiltEl.classList.remove('is-dragging');
       if (cardTiltEl.hasPointerCapture(e.pointerId)) cardTiltEl.releasePointerCapture(e.pointerId);
-      if (!raf) raf = requestAnimationFrame(tick);
     };
     cardTiltEl.addEventListener('pointerup', endDrag);
     cardTiltEl.addEventListener('pointercancel', endDrag);
-    cardTiltEl.addEventListener('pointerleave', () => {
-      if (!dragging && !raf) raf = requestAnimationFrame(tick);
-    });
+    requestAnimationFrame(tick);
   }
 
   const rig = document.getElementById('heroRig');

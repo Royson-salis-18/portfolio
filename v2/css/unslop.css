@@ -909,7 +909,7 @@ body {
     transform-style: preserve-3d !important;
     transform-origin: center center !important;
     transform: perspective(1400px) rotate(-1.2deg) rotateX(var(--hx, 0deg)) rotateY(var(--hy, 0deg)) !important;
-    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    transition: none !important;
     will-change: transform;
     cursor: grab;
   }
