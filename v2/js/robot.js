@@ -296,8 +296,50 @@
       g.position.set(x, y, z);
       g.rotation.y = yaw;
       hero.add(g);
-      mesh(new T.BoxGeometry(1.1, 0.34, 1.55), white, g).position.set(0, 0.17, 0.15);
-      mesh(new T.SphereGeometry(0.56, 20, 14), peach, g).position.set(0, 0.44, 0.08);
+
+      // Stadium-shaped rounded chunky sneaker outsole/midsole
+      const soleShape = new T.Shape();
+      const sw = 0.44, sl = 0.56;
+      soleShape.absarc(0, sl * 0.55, sw * 0.96, 0, Math.PI, false);
+      soleShape.absarc(0, -sl * 0.55, sw * 0.86, Math.PI, Math.PI * 2, false);
+      soleShape.closePath();
+      const soleGeo = new T.ExtrudeGeometry(soleShape, {
+        depth: 0.2,
+        bevelEnabled: true,
+        bevelThickness: 0.07,
+        bevelSize: 0.07,
+        bevelSegments: 5,
+        curveSegments: 16
+      });
+      soleGeo.rotateX(Math.PI / 2);
+      const soleMesh = mesh(soleGeo, white, g);
+      soleMesh.position.set(0, 0.28, 0.14);
+
+      // Sculpted rounded sneaker upper (heel + midfoot)
+      const upperBody = mesh(new T.SphereGeometry(0.54, 24, 18), peach, g);
+      upperBody.scale.set(0.88, 0.68, 1.32);
+      upperBody.position.set(0, 0.44, 0.06);
+
+      // Rounded sneaker collar / heel counter
+      const collar = mesh(new T.CylinderGeometry(0.38, 0.42, 0.34, 22), peach, g);
+      collar.position.set(0, 0.58, -0.14);
+
+      // Rounded white toe cap at front
+      const toeCap = mesh(new T.SphereGeometry(0.45, 22, 16), white, g);
+      toeCap.scale.set(0.95, 0.62, 1.05);
+      toeCap.position.set(0, 0.4, 0.46);
+
+      // Crisp white tongue & lace bars
+      const tongue = mesh(new T.SphereGeometry(0.28, 16, 12), white, g);
+      tongue.scale.set(0.9, 0.6, 1.1);
+      tongue.position.set(0, 0.66, 0.14);
+      tongue.rotation.x = -0.35;
+      for (const lz of [0.22, 0.34]) {
+        const lace = mesh(new T.CylinderGeometry(0.032, 0.032, 0.34, 8), white, g);
+        lace.rotation.z = Math.PI / 2;
+        lace.position.set(0, 0.63 - (lz - 0.22) * 0.4, lz);
+      }
+
       return g;
     }
     const shoeL = shoe(-0.68, 0.55, -0.24, 0), shoeR = shoe(0.86, 0.02, -0.16, 0.02);

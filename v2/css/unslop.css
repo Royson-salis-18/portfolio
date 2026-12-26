@@ -1887,6 +1887,23 @@ body.light .foot-standard-contact nav a {
   color: #ff5a36;
 }
 
+/* ===== Calligraphic Cursive-Italic Quotes ===== */
+#interests .bigline,
+#joke .joke-text {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+  line-height: 1.32 !important;
+}
+
+#joke .joke-sign {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 600 !important;
+  font-size: 1.2rem !important;
+}
+
 /* ===== Blueprint Graphic Design System: Visible Structure + Responsive Pacing ===== */
 .chapter {
   background-image:
@@ -2596,4 +2613,21 @@ body.light .foot-standard-contact nav a {
 
 .foot-standard-bottom a:hover {
   color: #ff5a36;
+}
+
+/* ===== Calligraphic Cursive-Italic Quotes ===== */
+#interests .bigline,
+#joke .joke-text {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+  line-height: 1.32 !important;
+}
+
+#joke .joke-sign {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 600 !important;
+  font-size: 1.2rem !important;
 }
