@@ -1421,6 +1421,16 @@ body.light .top .ver-pill {
 body.light .top .ver-btn {
   background: rgba(255, 90, 54, 0.14) !important;
   border-color: rgba(255, 90, 54, 0.45) !important;
+  border-radius: 0 !important;
+}
+
+body.light .top .ver-btn::after {
+  color: #ffb099 !important;
+}
+
+body.light .top:hover .ver-btn,
+body.light .top:focus-within .ver-btn,
+body.light .top.is-expanded .ver-btn {
   color: #ffb099 !important;
 }
 
@@ -2086,6 +2096,16 @@ body.light .top .ver-pill {
 body.light .top .ver-btn {
   background: rgba(255, 90, 54, 0.14) !important;
   border-color: rgba(255, 90, 54, 0.45) !important;
+  border-radius: 0 !important;
+}
+
+body.light .top .ver-btn::after {
+  color: #ffb099 !important;
+}
+
+body.light .top:hover .ver-btn,
+body.light .top:focus-within .ver-btn,
+body.light .top.is-expanded .ver-btn {
   color: #ffb099 !important;
 }
 
