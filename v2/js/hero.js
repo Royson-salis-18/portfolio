@@ -163,6 +163,21 @@
     return { start, stop, destroy: () => { stop(); ro.disconnect(); }, explode: (v) => { exT = v; }, hl: (i) => { hl = i; }, resize: size, get ex() { return exT; }, parts };
   };
 
+  const cardTiltEl = document.querySelector('#top .panel');
+  if (cardTiltEl && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    cardTiltEl.addEventListener('pointermove', (e) => {
+      const r = cardTiltEl.getBoundingClientRect();
+      const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      cardTiltEl.style.setProperty('--hy', (nx * 4.5).toFixed(2) + 'deg');
+      cardTiltEl.style.setProperty('--hx', (-ny * 3.5).toFixed(2) + 'deg');
+    });
+    cardTiltEl.addEventListener('pointerleave', () => {
+      cardTiltEl.style.setProperty('--hy', '0deg');
+      cardTiltEl.style.setProperty('--hx', '0deg');
+    });
+  }
+
   const rig = document.getElementById('heroRig');
   const tilt = document.getElementById('heroTilt');
   const read = document.getElementById('heroRead');

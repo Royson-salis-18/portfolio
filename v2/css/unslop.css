@@ -902,11 +902,18 @@ body {
   }
 
   #top .panel {
-    position: static !important;
+    position: relative !important;
     width: 100% !important;
     max-width: 560px !important;
     margin: 0 auto !important;
-    transform: none !important;
+    transform-origin: top center !important;
+    transform: perspective(1200px) rotate(-1.2deg) rotateX(var(--hx, 0deg)) rotateY(var(--hy, 0deg)) !important;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    will-change: transform;
+  }
+
+  #top .panel:hover {
+    transform: perspective(1200px) rotate(0deg) rotateX(var(--hx, 0deg)) rotateY(var(--hy, 0deg)) !important;
   }
 }
 
