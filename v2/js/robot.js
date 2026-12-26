@@ -442,13 +442,12 @@
     let leapT = -1;
     let telePhase = 0, teleT = 0, teleLockUntil = 0;
     let finaleReturnTimer = 0;
-    let finaleRoamTimer = 0;
     const FINALE_EMOTES = ['wave', 'cheer', 'dance', 'jump', 'wow'];
 
     function runToRandomFinaleSpot(forcedEmote) {
       const w = cv.clientWidth || 360;
       const h = cv.clientHeight || 500;
-      const s = curScale || 1.0;
+      const s = curScale || 0.88;
       const minX = 16 - (w * (1 - s)) * 0.5;
       const maxX = Math.max(minX + 60, window.innerWidth - 280 - w * (1 + s) * 0.5);
       const minY = Math.max(80, window.innerHeight * 0.35 - h * 0.5);
@@ -460,25 +459,12 @@
       clearTimeout(finaleReturnTimer);
       finaleReturnTimer = setTimeout(() => {
         if (finale) {
-          pendingArrivalEmote = FINALE_EMOTES[Math.floor(Math.random() * FINALE_EMOTES.length)];
+          // Return to 3D dock and take rest when user stops clicking
+          pendingArrivalEmote = 'sleep';
           updateRoamTarget();
           play('run');
         }
-      }, 2200 + Math.random() * 1400);
-    }
-
-    function scheduleFinaleRoam() {
-      clearTimeout(finaleRoamTimer);
-      if (!finale) return;
-      finaleRoamTimer = setTimeout(() => {
-        if (!finale) return;
-        if (Math.random() < 0.65) {
-          runToRandomFinaleSpot();
-        } else {
-          play(FINALE_EMOTES[Math.floor(Math.random() * FINALE_EMOTES.length)]);
-        }
-        scheduleFinaleRoam();
-      }, 3200 + Math.random() * 3400);
+      }, 2800);
     }
     const EMOTES = ['wave', 'cheer', 'dance', 'jump', 'wow', 'sad', 'sleep'];
 
@@ -510,7 +496,6 @@
         const nextEmote = pool[Math.floor(Math.random() * pool.length)];
         if (finale) {
           runToRandomFinaleSpot(nextEmote);
-          scheduleFinaleRoam();
         } else {
           play(nextEmote);
         }
@@ -611,15 +596,13 @@
             finale = true;
             activeSide = 'left';
             watchBias = 0.35;
-            pendingArrivalEmote = 'cheer';
+            pendingArrivalEmote = 'sleep';
             updateRoamTarget();
             if (!wasFinale) {
-              play('cheer');
-              scheduleFinaleRoam();
+              play('run');
             }
           } else if (id === 'top') {
             clearTimeout(finaleReturnTimer);
-            clearTimeout(finaleRoamTimer);
             finale = false;
             activeSide = 'left';
             watchBias = 0.4;
@@ -628,7 +611,6 @@
             play('wave');
           } else if (sectionEmotes.has(id)) {
             clearTimeout(finaleReturnTimer);
-            clearTimeout(finaleRoamTimer);
             finale = false;
             // Stand on the opposite side of left/right project cards so he never overlaps them
             if (el.classList.contains('scene')) {
