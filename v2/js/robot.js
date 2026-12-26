@@ -433,18 +433,19 @@
     let curScale = 0.86, targetScale = 0.86;
     let posX = 24, posY = 120, targetX = 24, targetY = 120;
     let velX = 0, velY = 0;
-    // Soft floor contact shadow directly under the robot's feet
+    // Deep floor contact shadow directly under the robot's feet
     const shadowTex = tex(64, (g, s) => {
-      const grad = g.createRadialGradient(s / 2, s / 2, 2, s / 2, s / 2, s / 2);
-      grad.addColorStop(0, 'rgba(0, 0, 0, 0.72)');
-      grad.addColorStop(0.55, 'rgba(0, 0, 0, 0.32)');
+      const grad = g.createRadialGradient(s / 2, s / 2, 3, s / 2, s / 2, s / 2);
+      grad.addColorStop(0, 'rgba(0, 0, 0, 0.96)');
+      grad.addColorStop(0.5, 'rgba(0, 0, 0, 0.68)');
+      grad.addColorStop(0.8, 'rgba(0, 0, 0, 0.24)');
       grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
       g.fillStyle = grad;
       g.fillRect(0, 0, s, s);
     }, 1, 1);
     const floorShadow = new T.Mesh(
-      new T.CircleGeometry(1.65, 28),
-      new T.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: 0.48, depthWrite: false })
+      new T.CircleGeometry(1.9, 28),
+      new T.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: 0.88, depthWrite: false })
     );
     floorShadow.rotation.x = -Math.PI / 2;
     floorShadow.position.set(0.05, 0.03, 0.12);
@@ -553,11 +554,86 @@
         tone(240, 560, 0.2, 'sine', 0.075);
       } else if (type === 'sad') {
         tone(420, 240, 0.24, 'sine', 0.06);
+      } else if (type === 'step') {
+        tone(125, 58, 0.065, 'triangle', 0.045);
+        tone(420, 180, 0.03, 'sine', 0.02);
       } else if (type === 'emote') {
         tone(520, 760, 0.11, 'sine', 0.06);
         tone(760, 940, 0.12, 'triangle', 0.05, 0.08);
       }
     }
+
+    // Floating Robot Dialogue Bubble + Fun Tour Guide
+    const bubbleEl = document.createElement('div');
+    bubbleEl.className = 'robot-speech-bubble';
+    bubbleEl.hidden = true;
+    bubbleEl.innerHTML = `
+      <div class="robot-speech-head"><span id="rsbTag">RS-BOT</span><button type="button" class="robot-speech-close" aria-label="Close">×</button></div>
+      <div id="rsbText"></div>
+      <div class="robot-speech-actions" id="rsbActions" hidden>
+        <button type="button" class="robot-speech-btn" id="rsbSkip">SKIP</button>
+        <button type="button" class="robot-speech-btn" id="rsbNext">NEXT →</button>
+      </div>`;
+    document.body.appendChild(bubbleEl);
+    const rsbTag = bubbleEl.querySelector('#rsbTag');
+    const rsbText = bubbleEl.querySelector('#rsbText');
+    const rsbActions = bubbleEl.querySelector('#rsbActions');
+    const rsbNext = bubbleEl.querySelector('#rsbNext');
+    const rsbSkip = bubbleEl.querySelector('#rsbSkip');
+    let bubbleTimer = 0;
+    let tourStep = -1;
+    let stepSoundClock = 0;
+
+    const FUN_TOUR = [
+      { sel: '#top', tag: 'RS-BOT // TOUR 01', text: 'Welcome! Wanna see some Will Smith action? Click me! Or drag that giant card — it flips like a playing card!' },
+      { sel: '#rca', tag: 'RS-BOT // TOUR 02', text: 'Whoa, 3D blueprints! Grab any model to spin it, or hit Explode Parts if you like breaking things safely.' },
+      { sel: '#experience', tag: 'RS-BOT // TOUR 03', text: 'Did you see me jump behind the globe? Anyway, here’s where Royson’s real-world builds & grants live!' },
+      { sel: '#about', tag: 'RS-BOT // TOUR 04', text: 'Royson’s toolbox! Hardware, Docker, AI, CAD... basically everything except making me coffee.' },
+      { sel: 'footer.foot', tag: 'RS-BOT // TOUR 05', text: 'Home sweet 3D dock! I’ll take a nap here unless you poke me to dance. Have fun exploring!' }
+    ];
+
+    function hideSpeech() {
+      clearTimeout(bubbleTimer);
+      bubbleEl.hidden = true;
+      tourStep = -1;
+      rsbActions.hidden = true;
+    }
+
+    function speak(text, { tag = 'RS-BOT', duration = 4400, isTour = false } = {}) {
+      clearTimeout(bubbleTimer);
+      rsbTag.textContent = tag;
+      rsbText.textContent = text;
+      rsbActions.hidden = !isTour;
+      bubbleEl.hidden = false;
+      if (!isTour && duration > 0) {
+        bubbleTimer = setTimeout(() => {
+          if (tourStep < 0) bubbleEl.hidden = true;
+        }, duration);
+      }
+    }
+
+    function advanceTour() {
+      tourStep += 1;
+      if (tourStep >= FUN_TOUR.length) {
+        hideSpeech();
+        return;
+      }
+      const step = FUN_TOUR[tourStep];
+      const targetEl = document.querySelector(step.sel);
+      rsbNext.textContent = tourStep === FUN_TOUR.length - 1 ? 'FINISH ✓' : 'NEXT →';
+      speak(step.text, { tag: step.tag, isTour: true });
+      if (targetEl) triggerTeleport(targetEl);
+    }
+
+    function startRobotTour() {
+      tourStep = -1;
+      advanceTour();
+      return true;
+    }
+
+    bubbleEl.querySelector('.robot-speech-close')?.addEventListener('click', hideSpeech);
+    rsbSkip?.addEventListener('click', hideSpeech);
+    rsbNext?.addEventListener('click', advanceTour);
 
     function slapHeroCard() {
       if (portalBusy || finale || lastSectionId !== 'top' || slapState !== 0) return;
@@ -579,6 +655,11 @@
     function scheduleHeroSlap() {
       clearTimeout(heroSlapTimer);
       if (lastSectionId !== 'top' || finale) return;
+      heroSlapTimer = setTimeout(() => {
+        if (lastSectionId === 'top' && !finale && !portalBusy && window.scrollY < window.innerHeight * 0.35) {
+          speak('Psst... wanna see some Will Smith action? Click me! 👋💥', { tag: 'RS-BOT // HERO', duration: 4800 });
+        }
+      }, 1400);
       if (!heroInitialSlapped) {
         heroSlapTimer = setTimeout(() => {
           if (lastSectionId === 'top' && !finale && !portalBusy && window.scrollY < window.innerHeight * 0.35) {
@@ -586,7 +667,7 @@
             slapHeroCard();
           }
           scheduleHeroSlap();
-        }, 2600);
+        }, 3200);
         return;
       }
       // After initial slap, let viewers read; only 1-in-5 chance when card is facing backwards
@@ -918,6 +999,7 @@
             if (!portalBusy && lastSectionId === 'top' && slapState === 2) {
               sfx('slap');
               window.HeroCardPhysics?.slap?.(9.5 + Math.random() * 4.5, (Math.random() - 0.5) * 4.0);
+              speak('Keep my portfolio’s name out ya— jk, front side looks better anyway! 😎', { tag: 'RS-BOT // SLAP', duration: 4200 });
             }
           }, 240);
           setTimeout(() => {
@@ -1036,11 +1118,32 @@
       const sy = Math.max(0.02, curScale);
       cv.style.transform = `translate3d(${posX.toFixed(1)}px, ${(posY + leapOffsetY).toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
 
+      // Play crisp footstep sounds synced to walking/running stride
+      if (isWalking && hero.visible && leapT < 0 && telePhase === 0) {
+        stepSoundClock += dt;
+        const stride = cur === 'run' ? 0.27 : 0.46;
+        if (stepSoundClock >= stride) {
+          stepSoundClock = 0;
+          sfx('step');
+        }
+      } else {
+        stepSoundClock = 0.2;
+      }
+
+      // Keep speech bubble anchored neatly above robot's head inside viewport
+      if (!bubbleEl.hidden) {
+        const bw = bubbleEl.offsetWidth || 260;
+        const bh = bubbleEl.offsetHeight || 90;
+        const bx = Math.max(14, Math.min(window.innerWidth - bw - 104, rect.left + rect.width * 0.35));
+        const by = Math.max(14, rect.top + rect.height * 0.08 - bh);
+        bubbleEl.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0)`;
+      }
+
       // Update floor contact shadow size/opacity under feet
       const jumpHeight = Math.max(0, P.y + (-leapOffsetY) * 0.02);
       const shadowFactor = Math.max(0.4, 1 - jumpHeight * 0.13);
       floorShadow.scale.set(shadowFactor * 1.15, shadowFactor * 0.85, 1);
-      floorShadow.material.opacity = hero.visible ? 0.48 * shadowFactor : 0;
+      floorShadow.material.opacity = hero.visible ? 0.88 * shadowFactor : 0;
 
       // Sync hoodie tint with Black vs Blue Blueprint mode
       const isBlue = document.body.classList.contains('light');
@@ -1093,6 +1196,8 @@
     return {
       play,
       triggerTeleport,
+      speak,
+      startTour: startRobotTour,
       setFinale(on) {
         finale = !!on;
         updateRoamTarget();
@@ -1101,6 +1206,7 @@
         cancelAnimationFrame(raf);
         ro.disconnect();
         io?.disconnect();
+        bubbleEl.remove();
         window.removeEventListener('pointerdown', onPointerDown);
         window.removeEventListener('pointermove', onPointerMove);
         window.removeEventListener('wheel', preventScrollDuringPortal);
@@ -1115,6 +1221,10 @@
 
   window.RobotCompanion = { mount };
   if (document.getElementById('hoodie-bot-canvas')) {
-    mount({ canvas: '#hoodie-bot-canvas', autoScrollReact: true });
+    const bot = mount({ canvas: '#hoodie-bot-canvas', autoScrollReact: true });
+    if (bot) {
+      window.RobotCompanion.startTour = bot.startTour;
+      window.RobotCompanion.speak = bot.speak;
+    }
   }
 })();

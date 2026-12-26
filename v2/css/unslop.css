@@ -2169,6 +2169,99 @@ body.light .soundtrack-cover-dialog {
   background: #ff5a36 !important;
 }
 
+/* ===== Robot Companion Speech Bubble (#robotSpeechBubble) ===== */
+.robot-speech-bubble {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 45;
+  max-width: min(290px, 76vw);
+  padding: 12px 14px;
+  background: rgba(10, 11, 14, 0.96);
+  border: 1px solid rgba(255, 90, 54, 0.55);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 90, 54, 0.3);
+  color: #f4f4f2;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  pointer-events: auto;
+  transform: translate3d(-9999px, -9999px, 0);
+  transition: opacity 0.22s ease;
+}
+
+.robot-speech-bubble::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  background: rgba(10, 11, 14, 0.96);
+  border-right: 1px solid rgba(255, 90, 54, 0.55);
+  border-bottom: 1px solid rgba(255, 90, 54, 0.55);
+  transform: rotate(45deg);
+}
+
+.robot-speech-bubble[hidden] {
+  display: none !important;
+}
+
+.robot-speech-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #ff8b67;
+}
+
+.robot-speech-close {
+  background: transparent;
+  border: 0;
+  color: #9ea4ae;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  padding: 2px 4px;
+}
+
+.robot-speech-close:hover {
+  color: #ff5a36;
+}
+
+.robot-speech-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.robot-speech-btn {
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 90, 54, 0.55);
+  background: rgba(255, 90, 54, 0.14);
+  color: #ff8b67;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.robot-speech-btn:hover {
+  background: #ff5a36;
+  color: #050506;
+}
+
+body.light .robot-speech-bubble,
+body.light .robot-speech-bubble::after {
+  background: rgba(8, 28, 58, 0.96);
+  border-color: rgba(255, 110, 74, 0.65);
+}
+
 /* ===== Blueprint Graphic Design System: Visible Structure + Responsive Pacing ===== */
 .chapter {
   background-image:
@@ -3127,4 +3220,97 @@ body.light .soundtrack-cover-dialog {
 
 .cover-dialog-progress i {
   background: #ff5a36 !important;
+}
+
+/* ===== Robot Companion Speech Bubble (#robotSpeechBubble) ===== */
+.robot-speech-bubble {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 45;
+  max-width: min(290px, 76vw);
+  padding: 12px 14px;
+  background: rgba(10, 11, 14, 0.96);
+  border: 1px solid rgba(255, 90, 54, 0.55);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 90, 54, 0.3);
+  color: #f4f4f2;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  pointer-events: auto;
+  transform: translate3d(-9999px, -9999px, 0);
+  transition: opacity 0.22s ease;
+}
+
+.robot-speech-bubble::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  background: rgba(10, 11, 14, 0.96);
+  border-right: 1px solid rgba(255, 90, 54, 0.55);
+  border-bottom: 1px solid rgba(255, 90, 54, 0.55);
+  transform: rotate(45deg);
+}
+
+.robot-speech-bubble[hidden] {
+  display: none !important;
+}
+
+.robot-speech-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #ff8b67;
+}
+
+.robot-speech-close {
+  background: transparent;
+  border: 0;
+  color: #9ea4ae;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  padding: 2px 4px;
+}
+
+.robot-speech-close:hover {
+  color: #ff5a36;
+}
+
+.robot-speech-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.robot-speech-btn {
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 90, 54, 0.55);
+  background: rgba(255, 90, 54, 0.14);
+  color: #ff8b67;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.robot-speech-btn:hover {
+  background: #ff5a36;
+  color: #050506;
+}
+
+body.light .robot-speech-bubble,
+body.light .robot-speech-bubble::after {
+  background: rgba(8, 28, 58, 0.96);
+  border-color: rgba(255, 110, 74, 0.65);
 }

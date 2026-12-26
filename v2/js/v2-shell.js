@@ -419,6 +419,11 @@
     }
 
     function openTour() {
+      if (window.RobotCompanion?.startTour?.()) {
+        tourBox.hidden = true;
+        clearSpot();
+        return;
+      }
       tourIdx = 0;
       tourBox.hidden = false;
       renderTour();
