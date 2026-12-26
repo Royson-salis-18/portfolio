@@ -1088,6 +1088,7 @@ body.light .hero-quick-corner a {
 }
 
 @media (min-width: 960px) {
+  #also .chapter-in,
   .foot.foot-standard .foot-standard-main {
     padding-left: min(360px, 27vw) !important;
   }

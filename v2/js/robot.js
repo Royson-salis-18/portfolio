@@ -441,6 +441,7 @@
     let lastSectionId = 'top';
     let leapT = -1;
     let telePhase = 0, teleT = 0, teleLockUntil = 0;
+    let finaleReturnTimer = 0;
     const EMOTES = ['wave', 'cheer', 'dance', 'jump', 'wow', 'sad', 'sleep'];
 
     function play(name) {
@@ -481,6 +482,13 @@
           targetY = minY + Math.random() * (maxY - minY);
           pendingArrivalEmote = nextEmote;
           play(Math.random() > 0.35 ? 'run' : 'walk');
+          clearTimeout(finaleReturnTimer);
+          finaleReturnTimer = setTimeout(() => {
+            if (finale) {
+              pendingArrivalEmote = 'cheer';
+              updateRoamTarget();
+            }
+          }, 2400);
         } else {
           play(nextEmote);
         }
@@ -567,6 +575,7 @@
           const isContactToExp = (lastSectionId === 'contact' && id === 'experience') || (lastSectionId === 'experience' && id === 'contact');
 
           if (id === 'also' || el.matches('footer')) {
+            clearTimeout(finaleReturnTimer);
             finale = true;
             activeSide = 'left';
             watchBias = 0.35;
@@ -574,6 +583,7 @@
             updateRoamTarget();
             play('cheer');
           } else if (id === 'top') {
+            clearTimeout(finaleReturnTimer);
             finale = false;
             activeSide = 'left';
             watchBias = 0.4;
@@ -581,6 +591,7 @@
             updateRoamTarget();
             play('wave');
           } else if (sectionEmotes.has(id)) {
+            clearTimeout(finaleReturnTimer);
             finale = false;
             // Stand on the opposite side of left/right project cards so he never overlaps them
             if (el.classList.contains('scene')) {
