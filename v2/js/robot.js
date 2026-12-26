@@ -368,6 +368,8 @@
 
     let cur = options.initialPose || 'wave', animT = 0, fade = 1, from = rest(), pose = rest();
     let mx = 0, my = 0, time = 0, blinkAt = 1.8, blinkT = -1, raf = 0;
+    let watchBias = 0.25;
+    let finale = false;
     const EMOTES = ['wave', 'cheer', 'dance', 'jump', 'wow', 'sad', 'sleep'];
 
     function play(name) {
@@ -387,7 +389,8 @@
       ndc.y = -((e.clientY - r.top) / r.height) * 2 + 1;
       ray.setFromCamera(ndc, camera);
       if (ray.intersectObject(hero, true).length) {
-        play(EMOTES[Math.floor(Math.random() * EMOTES.length)]);
+        const pool = EMOTES.filter((em) => em !== cur);
+        play(pool[Math.floor(Math.random() * pool.length)]);
       }
     };
     const onPointerMove = (e) => {
@@ -397,46 +400,86 @@
     window.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
 
+    // Move robot along the side as user scrolls & trigger run/walk/jump movement
     let lastY = window.scrollY;
     let scrollCool = 0;
+    let scrollTimer = 0;
+    const updateScrollPosition = () => {
+      if (finale) {
+        cv.style.transform = '';
+        return;
+      }
+      const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const p = Math.min(1, Math.max(0, window.scrollY / docH));
+      const travelY = p * Math.max(120, window.innerHeight - 380);
+      const swayX = Math.sin(p * Math.PI * 5) * 14;
+      cv.style.transform = `translate3d(${swayX.toFixed(1)}px, ${travelY.toFixed(1)}px, 0)`;
+    };
+
     const onScroll = () => {
+      updateScrollPosition();
       const dy = Math.abs(window.scrollY - lastY);
       lastY = window.scrollY;
       const now = performance.now();
-      if (dy > 26 && now > scrollCool) {
+      if (dy > 28 && now > scrollCool) {
         play('run');
-        scrollCool = now + 450;
-      } else if (dy > 6 && cur === 'idle' && now > scrollCool) {
+        scrollCool = now + 420;
+      } else if (dy > 6 && (cur === 'idle' || cur === 'wave') && now > scrollCool) {
         play('walk');
-        scrollCool = now + 450;
+        scrollCool = now + 420;
       }
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        if (cur === 'walk' || cur === 'run') play(finale ? 'cheer' : 'idle');
+      }, 260);
     };
     if (options.autoScrollReact !== false) {
       window.addEventListener('scroll', onScroll, { passive: true });
+      updateScrollPosition();
     }
 
     let io = null;
     if (options.autoScrollReact !== false && 'IntersectionObserver' in window) {
       const sectionEmotes = new Map([
         ['top', 'wave'], ['rca', 'wow'], ['aris', 'cheer'], ['armor', 'jump'],
-        ['rover', 'dance'], ['experience', 'walk'], ['about', 'wow'], ['interests', 'cheer'], ['also', 'cheer']
+        ['nutri', 'wow'], ['pie', 'dance'], ['resume', 'cheer'], ['doc', 'wow'],
+        ['fund', 'jump'], ['solo', 'dance'], ['rover', 'cheer'], ['saas', 'wow'],
+        ['gesture', 'wave'], ['watch', 'jump'], ['contact', 'wave'],
+        ['experience', 'walk'], ['about', 'wow'], ['interests', 'cheer'],
+        ['joke', 'dance'], ['also', 'cheer']
       ]);
       io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          const id = entry.target.id;
-          if (id === 'also' || entry.target.matches('footer')) {
+          const el = entry.target;
+          const id = el.id;
+          watchBias = el.classList.contains('left') ? -0.35 : 0.45;
+          if (id === 'also' || el.matches('footer')) {
+            finale = true;
             cv.classList.add('is-finale');
+            const alsoEl = document.getElementById('also');
+            if (alsoEl) {
+              const targetH = Math.min(Math.max(460, alsoEl.offsetHeight * 0.72), window.innerHeight * 0.84);
+              cv.style.height = Math.round(targetH) + 'px';
+            }
+            cv.style.transform = '';
             play('cheer');
           } else if (id === 'top') {
+            finale = false;
             cv.classList.remove('is-finale');
+            cv.style.height = '';
+            updateScrollPosition();
+            play('wave');
           } else if (sectionEmotes.has(id)) {
+            finale = false;
             cv.classList.remove('is-finale');
+            cv.style.height = '';
+            updateScrollPosition();
             play(sectionEmotes.get(id));
           }
         });
       }, { threshold: 0.25 });
-      document.querySelectorAll('#top, .scene[data-model], .chapter, footer.foot').forEach((s) => io.observe(s));
+      document.querySelectorAll('#top, .scene[data-model], #contact, .chapter, footer.foot').forEach((s) => io.observe(s));
     }
 
     function resize() {
@@ -473,7 +516,7 @@
       hero.scale.set(wide, P.sq, wide);
       upper.rotation.set(P.lean, P.twist, P.sway);
       head.position.y = headY + sin(time * 1.8) * 0.02;
-      head.rotation.set(P.hx + my * 0.25, P.hy + (mx * 0.55 - P.hy), P.hz);
+      head.rotation.set(P.hx + my * 0.25, P.hy + (mx * 0.45 + watchBias * 0.35 - P.hy), P.hz);
       armL.rotation.set(P.lx, 0, P.lz);
       armR.rotation.set(P.rx, P.ry, P.rz);
       legs[0].rotation.x = P.llx;

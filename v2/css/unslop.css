@@ -1033,19 +1033,21 @@ body.light .hero-quick-corner a {
 #hoodie-bot-canvas {
   position: fixed;
   left: 14px;
-  bottom: 14px;
-  width: 190px;
-  height: 250px;
-  z-index: 28;
+  top: 96px;
+  width: 210px;
+  height: 270px;
+  z-index: 32;
   pointer-events: none;
-  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1), height 0.7s cubic-bezier(0.22, 1, 0.36, 1), left 0.7s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, width, height;
+  transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1), height 0.75s cubic-bezier(0.22, 1, 0.36, 1), left 0.75s cubic-bezier(0.22, 1, 0.36, 1), top 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 #hoodie-bot-canvas.is-finale {
-  width: min(380px, 32vw);
-  height: min(540px, 66vh);
-  left: 18px;
-  bottom: 12px;
+  width: min(440px, 34vw);
+  height: min(640px, 78vh);
+  left: 12px;
+  top: auto;
+  bottom: 16px;
 }
 
 @media (max-width: 820px) {
