@@ -20,7 +20,7 @@
     }
 
     const scene = new T.Scene();
-    const camera = new T.PerspectiveCamera(22, 1, 1, 200);
+    const camera = new T.PerspectiveCamera(25, 1, 1, 200);
 
     // Three-point + hemisphere studio lighting tuned for dark obsidian/blueprint palette
     scene.add(new T.HemisphereLight(0xd8e2f0, 0x16181d, 0.55));
@@ -371,6 +371,7 @@
     let mx = 0, my = 0, time = 0, blinkAt = 1.8, blinkT = -1, raf = 0;
     let watchBias = 0.25;
     let finale = false;
+    let activeSide = 'left';
     let curScale = 0.56, targetScale = 0.56;
     let posX = 24, posY = 120, targetX = 24, targetY = 120;
     let walkYaw = 0;
@@ -418,7 +419,7 @@
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     document.addEventListener('click', onNavClick);
 
-    // Walk left-to-right across the site & scale smoothly without resizing WebGL buffer
+    // Walk left-to-right across open bottom lanes without overlapping project cards
     let lastY = window.scrollY;
     let scrollCool = 0;
     let scrollTimer = 0;
@@ -434,15 +435,13 @@
       }
       targetScale = 0.56;
       const s = targetScale;
-      const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const p = Math.min(1, Math.max(0, window.scrollY / docH));
       const leftLane = 20 - (w * (1 - s)) * 0.5;
-      const rightLane = Math.max(leftLane + 40, window.innerWidth - 96 - (w * (1 + s)) * 0.5);
-      // Walk smoothly from left to right as user scrolls down through the site
-      const sweep = Math.min(1, p * 1.15);
-      targetX = leftLane + sweep * (rightLane - leftLane);
-      targetY = Math.max(72, 84 + p * Math.max(100, window.innerHeight - h * s - 130) - (h * (1 - s)) * 0.5);
-      watchBias = sweep < 0.5 ? 0.35 : -0.35;
+      // Sit in the open space to the right of left-aligned cards, clear of nav bar & audio player
+      const rightLane = Math.max(leftLane + 40, window.innerWidth * 0.64 - w * 0.5);
+      targetX = activeSide === 'right' ? rightLane : leftLane;
+      // Keep anchored in the bottom lane (including bottom-left in Hero/Home)
+      targetY = Math.max(24, window.innerHeight - h * (1 + s) * 0.5 - 18);
+      watchBias = activeSide === 'left' ? 0.35 : -0.35;
     };
 
     const onScroll = () => {
@@ -490,16 +489,24 @@
 
           if (id === 'also' || el.matches('footer')) {
             finale = true;
+            activeSide = 'left';
             watchBias = 0.35;
             updateRoamTarget();
             play('cheer');
           } else if (id === 'top') {
             finale = false;
+            activeSide = 'left';
             watchBias = 0.4;
             updateRoamTarget();
             play('wave');
           } else if (sectionEmotes.has(id)) {
             finale = false;
+            // Stand on the opposite side of left/right project cards so he never overlaps them
+            if (el.classList.contains('scene')) {
+              activeSide = el.classList.contains('left') ? 'right' : 'left';
+            } else {
+              activeSide = id === 'contact' ? 'right' : 'left';
+            }
             updateRoamTarget();
             if (isContactToExp && telePhase === 0) {
               // Jump from background of #contact into background of #experience
@@ -645,8 +652,8 @@
         z.material.opacity = sin(PI * c);
       });
 
-      camera.position.set(0, 4.4, 28);
-      camera.lookAt(0, 4.5, 0);
+      camera.position.set(0, 5.1, 31);
+      camera.lookAt(0, 5.1, 0);
       renderer.render(scene, camera);
     }
     raf = requestAnimationFrame(loop);
