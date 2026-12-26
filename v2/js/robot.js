@@ -619,41 +619,42 @@
       for (const n in pose) pose[n] = from[n] + (target[n] - from[n]) * k;
       const P = pose;
 
-      // Scroll-speed-coupled running physics
-      scrollSpeed *= Math.exp(-dt * 4.5);
+      // Scroll-speed-coupled walking/running physics with minimal delay
+      scrollSpeed *= Math.exp(-dt * 6.0);
       const dx = targetX - posX;
       const dy = targetY - posY;
       const dist = Math.hypot(dx, dy);
-      const easeScale = 1 - Math.exp(-dt * 4.5);
+      const easeScale = 1 - Math.exp(-dt * 7.5);
       curScale += (targetScale - curScale) * easeScale;
 
       if (telePhase === 0) {
-        const baseSpeed = finale ? 300 : 250;
-        const maxSpeed = Math.min(720, baseSpeed + scrollSpeed * 0.42);
-        const stopRadius = 6;
+        const baseSpeed = finale ? 320 : 240;
+        const maxSpeed = Math.min(960, baseSpeed + scrollSpeed * 0.65);
+        const stopRadius = 4;
         if (dist > stopRadius) {
-          const desiredSpeed = Math.min(maxSpeed, dist * 3.8);
+          const desiredSpeed = Math.min(maxSpeed, dist * 9.0);
           const desiredVx = (dx / dist) * desiredSpeed;
           const desiredVy = (dy / dist) * desiredSpeed;
-          const accel = 1 - Math.exp(-dt * 8.5);
+          const accel = 1 - Math.exp(-dt * 22);
           velX += (desiredVx - velX) * accel;
           velY += (desiredVy - velY) * accel;
           posX += velX * dt;
           posY += velY * dt;
         } else {
-          velX *= Math.exp(-dt * 12);
-          velY *= Math.exp(-dt * 12);
+          velX *= Math.exp(-dt * 24);
+          velY *= Math.exp(-dt * 24);
           posX = targetX;
           posY = targetY;
         }
 
         const speed = Math.hypot(velX, velY);
-        if (speed > 30 && leapT < 0 && performance.now() > teleLockUntil) {
-          if (!isWalking) {
-            isWalking = true;
-            if (cur !== 'run') play('run');
-          }
-        } else if (isWalking && speed <= 20) {
+        if (speed > 260 && leapT < 0 && performance.now() > teleLockUntil) {
+          isWalking = true;
+          if (cur !== 'run') play('run');
+        } else if (speed > 18 && leapT < 0 && performance.now() > teleLockUntil) {
+          isWalking = true;
+          if (cur !== 'walk') play('walk');
+        } else if (isWalking && speed <= 18) {
           isWalking = false;
           if (cur === 'walk' || cur === 'run') play(pendingArrivalEmote || 'idle');
         }
