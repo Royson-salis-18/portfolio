@@ -483,7 +483,7 @@
           sgt.hidden = true;
           window.RobotCompanion.speak(SECTION_GUIDES[id][1], {
             tag: 'RS-BOT // ' + SECTION_GUIDES[id][0],
-            duration: 6000
+            duration: 8500
           });
         } else {
           sgtK.textContent = SECTION_GUIDES[id][0];
