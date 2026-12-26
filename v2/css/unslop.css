@@ -915,6 +915,57 @@ body {
   #top .panel:hover {
     transform: perspective(1200px) rotate(0deg) rotateX(var(--hx, 0deg)) rotateY(var(--hy, 0deg)) !important;
   }
+
+  #top .panel.is-dragging {
+    cursor: grabbing !important;
+    transition: none !important;
+  }
+}
+
+/* Corner Quick Links in #top */
+.hero-quick-corner {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero-quick-corner a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 11px;
+  background: rgba(12, 14, 17, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e4e6ea;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  border-radius: 0 !important;
+  transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+
+.hero-quick-corner a:hover {
+  border-color: #ff5a36;
+  color: #ffffff;
+  background: rgba(255, 90, 54, 0.12);
+}
+
+body.light .hero-quick-corner a {
+  background: rgba(8, 30, 64, 0.86);
+  border-color: rgba(175, 212, 255, 0.26);
+  color: #eef5ff;
+}
+
+@media (max-width: 1023px) {
+  .hero-quick-corner {
+    position: static;
+    margin-bottom: 12px;
+  }
 }
 
 @media (max-width: 1023px) and (min-width: 821px) {

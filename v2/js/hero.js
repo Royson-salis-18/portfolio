@@ -165,16 +165,58 @@
 
   const cardTiltEl = document.querySelector('#top .panel');
   if (cardTiltEl && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    cardTiltEl.addEventListener('pointermove', (e) => {
-      const r = cardTiltEl.getBoundingClientRect();
-      const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-      const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
-      cardTiltEl.style.setProperty('--hy', (nx * 4.5).toFixed(2) + 'deg');
-      cardTiltEl.style.setProperty('--hx', (-ny * 3.5).toFixed(2) + 'deg');
+    let dragging = false, px = 0, py = 0, rx = 0, ry = 0, vx = 0, vy = 0, raf = 0;
+    const apply = () => {
+      cardTiltEl.style.setProperty('--hx', rx.toFixed(2) + 'deg');
+      cardTiltEl.style.setProperty('--hy', ry.toFixed(2) + 'deg');
+    };
+    const tick = () => {
+      if (dragging) { raf = 0; return; }
+      vx *= 0.9; vy *= 0.9;
+      rx = Math.max(-14, Math.min(14, rx + vx));
+      ry = Math.max(-18, Math.min(18, ry + vy));
+      rx += (0 - rx) * 0.06;
+      ry += (0 - ry) * 0.06;
+      apply();
+      if (Math.abs(rx) > 0.03 || Math.abs(ry) > 0.03 || Math.abs(vx) > 0.02 || Math.abs(vy) > 0.02) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        rx = 0; ry = 0; apply(); raf = 0;
+      }
+    };
+    cardTiltEl.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || e.target.closest('a, button')) return;
+      dragging = true; px = e.clientX; py = e.clientY; vx = 0; vy = 0;
+      cardTiltEl.classList.add('is-dragging');
+      cardTiltEl.setPointerCapture(e.pointerId);
     });
+    cardTiltEl.addEventListener('pointermove', (e) => {
+      if (dragging) {
+        const dx = e.clientX - px, dy = e.clientY - py;
+        px = e.clientX; py = e.clientY;
+        vy = dx * 0.22; vx = -dy * 0.22;
+        ry = Math.max(-18, Math.min(18, ry + vy));
+        rx = Math.max(-14, Math.min(14, rx + vx));
+        apply();
+      } else {
+        const r = cardTiltEl.getBoundingClientRect();
+        const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        ry = nx * 4.5; rx = -ny * 3.5;
+        apply();
+      }
+    });
+    const endDrag = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      cardTiltEl.classList.remove('is-dragging');
+      if (cardTiltEl.hasPointerCapture(e.pointerId)) cardTiltEl.releasePointerCapture(e.pointerId);
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    cardTiltEl.addEventListener('pointerup', endDrag);
+    cardTiltEl.addEventListener('pointercancel', endDrag);
     cardTiltEl.addEventListener('pointerleave', () => {
-      cardTiltEl.style.setProperty('--hy', '0deg');
-      cardTiltEl.style.setProperty('--hx', '0deg');
+      if (!dragging && !raf) raf = requestAnimationFrame(tick);
     });
   }
 

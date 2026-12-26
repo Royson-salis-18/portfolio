@@ -333,15 +333,15 @@
         onTry: () => document.body.classList.toggle('light')
       },
       {
-        title: '03 · Playable 3D Hero Cards',
-        body: 'Drag & drop any card to rearrange your desk, Shift+Drag to tilt it in 3D, or hover Sheet A-01 & B-02 to explode their CAD wireframes.',
-        target: '#heroRig',
+        title: '03 · Interactive 3D Hero Card',
+        body: 'Drag anywhere on the hero card to rotate it in 3D with inertia, or move your cursor over it to tilt.',
+        target: '#top .panel',
         tryLabel: null
       },
       {
-        title: '04 · Quick Contact & Jump (/)',
-        body: 'Use the Quick Contact pills, click the floating jump cards, or press / anytime for the Command Palette.',
-        target: '.hero-contact-card',
+        title: '04 · Quick Links & Jump (/)',
+        body: 'Use the corner quick links for instant navigation, or press / anytime to open the Command Palette.',
+        target: '.hero-quick-corner',
         tryLabel: null
       },
       {
