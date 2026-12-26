@@ -599,7 +599,8 @@
       { sel: '#experience', bias: 0.35, pose: 'cheer', ms: 16000, tag: 'RS-BOT // 06 · EXPERIENCE', text: 'Next up is the Experience & Grants wall — filter by role, research, or hardware builds anytime.' },
       { sel: '#about', bias: 0.35, pose: 'wow', ms: 16000, tag: 'RS-BOT // 07 · TOOLKIT', text: 'And here’s Royson’s Toolkit — embedded MCUs, Docker, AI pipelines, and CAD all in one place.' },
       { sel: '#also', bias: 0.35, pose: 'cheer', ms: 16000, tag: 'RS-BOT // 08 · EXPERIMENTS', text: 'Smaller builds, CV tools, and verified certs live here — expand the archive to browse all 19 repos!' },
-      { sel: 'footer.foot', bias: 0.4, pose: 'wave', ms: 10000, tag: 'RS-BOT // 09 · HOME', text: 'Home sweet home! Hope you enjoyed the tour — now please explore as you wish! Click me anytime if you want a dance.' }
+      { sel: 'footer.foot', bias: -0.55, pose: 'dance', ms: 15000, tag: 'RS-BOT // 09 · SOUNDTRACK', text: 'Psst — check out Midnight Overhaul in the bottom-right! Hit play for beats while you browse, or click the cover to open the full audio deck.' },
+      { sel: 'footer.foot', bias: 0.4, pose: 'wave', ms: 10000, tag: 'RS-BOT // 10 · HOME', text: 'Home sweet home! Hope you enjoyed the tour — now please explore as you wish! Click me anytime if you want a dance.' }
     ];
 
     function hideSpeech() {
