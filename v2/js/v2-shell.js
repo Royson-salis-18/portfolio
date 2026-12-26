@@ -473,17 +473,25 @@
     sgtClose?.addEventListener('click', hideSgt);
 
     const io = new IntersectionObserver((entries) => {
-      if (tourBox && !tourBox.hidden) return;
+      if ((tourBox && !tourBox.hidden) || window.RobotCompanion?.isTouring?.()) return;
       for (const e of entries) {
         if (!e.isIntersecting) continue;
         const id = e.target.id;
         if (!SECTION_GUIDES[id] || seen.has(id)) continue;
         seen.add(id);
-        sgtK.textContent = SECTION_GUIDES[id][0];
-        sgtP.textContent = SECTION_GUIDES[id][1];
-        sgt.hidden = false;
-        clearTimeout(hideTimer);
-        hideTimer = setTimeout(hideSgt, 6500);
+        if (window.RobotCompanion?.speak) {
+          sgt.hidden = true;
+          window.RobotCompanion.speak(SECTION_GUIDES[id][1], {
+            tag: 'RS-BOT // ' + SECTION_GUIDES[id][0],
+            duration: 6000
+          });
+        } else {
+          sgtK.textContent = SECTION_GUIDES[id][0];
+          sgtP.textContent = SECTION_GUIDES[id][1];
+          sgt.hidden = false;
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(hideSgt, 6500);
+        }
         break;
       }
     }, { threshold: 0.45 });

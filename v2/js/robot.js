@@ -590,12 +590,13 @@
     let stepSoundClock = 0;
 
     const FUN_TOUR = [
-      { sel: '#top', bias: 0.45, pose: 'wave', ms: 6500, tag: 'RS-BOT // 01 · HERO CARD', text: 'Welcome! Look right there — that’s the 3D hero card. Drag it to flip it, or click me for some Will Smith action! 👋' },
-      { sel: '#top', bias: 0.55, pose: 'cheer', ms: 6000, tag: 'RS-BOT // 02 · QUICK LINKS', text: 'See those Quick Links in the top-right corner? Click any link in the navbar or footer and I’ll open a 3D portal!' },
-      { sel: '#rca', bias: 0.45, pose: 'wave', ms: 6500, tag: 'RS-BOT // 03 · 3D SYSTEMS', text: 'Over here are the 3D system blueprints. Grab any model to spin it, or click Explode Parts to inspect every piece!' },
-      { sel: '#experience', bias: 0.35, pose: 'cheer', ms: 6200, tag: 'RS-BOT // 04 · EXPERIENCE', text: 'This is the Experience & Grants wall — filter by role, research, or hardware builds anytime.' },
-      { sel: '#about', bias: 0.35, pose: 'wow', ms: 6000, tag: 'RS-BOT // 05 · TOOLKIT', text: 'And here’s Royson’s Toolkit — embedded MCUs, Docker, AI pipelines, and CAD all in one place.' },
-      { sel: 'footer.foot', bias: 0.4, pose: 'wave', ms: 6500, tag: 'RS-BOT // 06 · DOCK 01', text: 'Home sweet 3D dock! I’ll rest right here when we’re done — click me anytime for a dance. Enjoy exploring!' }
+      { sel: '#top', bias: 0.45, pose: 'wave', ms: 6200, action: 'slap', tag: 'RS-BOT // 01 · WILL SMITH', text: 'Hold on — wanna see some Will Smith action? Watch this! 👋💥' },
+      { sel: '#top', bias: 0.45, pose: 'wave', ms: 6000, tag: 'RS-BOT // 02 · WELCOME', text: 'Welcome! That’s the interactive 3D hero card — drag it to spin or flip it like a playing card!' },
+      { sel: '#top', bias: 0.55, pose: 'cheer', ms: 6200, tag: 'RS-BOT // 03 · NAV & LINKS', text: 'See the Nav Bar on the right rail and Quick Links in the corners? Click any link and I’ll open a 3D portal!' },
+      { sel: '#rca', bias: 0.45, pose: 'wave', ms: 6500, tag: 'RS-BOT // 04 · 3D SYSTEMS', text: 'Over here are the 3D system blueprints. Grab any model to spin it, or click Explode Parts to inspect every piece!' },
+      { sel: '#experience', bias: 0.35, pose: 'cheer', ms: 6200, tag: 'RS-BOT // 05 · EXPERIENCE', text: 'This is the Experience & Grants wall — filter by role, research, or hardware builds anytime.' },
+      { sel: '#about', bias: 0.35, pose: 'wow', ms: 6000, tag: 'RS-BOT // 06 · TOOLKIT', text: 'And here’s Royson’s Toolkit — embedded MCUs, Docker, AI pipelines, and CAD all in one place.' },
+      { sel: 'footer.foot', bias: 0.4, pose: 'wave', ms: 6500, tag: 'RS-BOT // 07 · DOCK 01', text: 'Home sweet 3D dock! I’ll rest right here when we’re done — click me anytime for a dance. Enjoy exploring!' }
     ];
 
     function hideSpeech() {
@@ -607,6 +608,7 @@
     }
 
     function speak(text, { tag = 'RS-BOT', duration = 6200, isTour = false } = {}) {
+      if (!isTour && tourStep >= 0) return;
       clearTimeout(bubbleTimer);
       rsbTag.textContent = tag;
       rsbText.textContent = text;
@@ -636,6 +638,15 @@
         triggerTeleport(targetEl);
       } else {
         play(step.pose || 'wave');
+      }
+      if (step.action === 'slap') {
+        // Give viewers 3.2s to read the Will Smith line, then actually walk up & slap the card
+        setTimeout(() => {
+          if (tourStep === 0 && !portalBusy) {
+            heroInitialSlapped = true;
+            slapHeroCard();
+          }
+        }, 3200);
       }
       // Slowly advance after giving the viewer time to read, and auto-hide after the last stop
       tourAdvanceTimer = setTimeout(() => {
@@ -1221,6 +1232,7 @@
       play,
       triggerTeleport,
       speak,
+      isTouring: () => tourStep >= 0,
       startTour: startRobotTour,
       setFinale(on) {
         finale = !!on;
@@ -1252,6 +1264,7 @@
     if (bot) {
       window.RobotCompanion.startTour = bot.startTour;
       window.RobotCompanion.speak = bot.speak;
+      window.RobotCompanion.isTouring = bot.isTouring;
     }
   }
 })();
