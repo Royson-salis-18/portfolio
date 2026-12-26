@@ -8,39 +8,19 @@
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputEncoding = T.sRGBEncoding;
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.95;
+  renderer.toneMappingExposure = 1.15;
 
   const scene = new T.Scene();
-  const camera = new T.PerspectiveCamera(20, 1, 1, 200);
+  const camera = new T.PerspectiveCamera(24, 1, 1, 200);
 
-  (() => {
-    const e = new T.Scene();
-    const g = new T.SphereGeometry(50, 24, 24);
-    const col = [];
-    const p = g.attributes.position;
-    for (let i = 0; i < p.count; i++) {
-      const h = p.getY(i) / 50;
-      const c = new T.Color(h > 0 ? 0x8f9bab : 0x77787c).lerp(new T.Color(h > 0 ? 0xf2f5fa : 0xb8bbc0), h > 0 ? Math.pow(h, 1.5) : 1 + h);
-      col.push(c.r, c.g, c.b);
-    }
-    g.setAttribute('color', new T.Float32BufferAttribute(col, 3));
-    e.add(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide })));
-    const panel = (w, h, x, y, z, i) => {
-      const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(i, i, i), side: T.DoubleSide }));
-      m.position.set(x, y, z);
-      m.lookAt(0, 0, 0);
-      e.add(m);
-    };
-    panel(24, 13, -18, 30, 22, 1.7);
-    panel(6, 30, 36, 8, 6, 0.8);
-    scene.environment = new T.PMREMGenerator(renderer).fromScene(e, 0.04).texture;
-  })();
-
-  scene.add(new T.HemisphereLight(0xdde6f5, 0x6a625c, 0.4));
-  const key = new T.DirectionalLight(0xfff1e8, 1.0);
-  key.position.set(-8, 19, 10);
+  scene.add(new T.HemisphereLight(0xeef5ff, 0x3b4048, 0.85));
+  const key = new T.DirectionalLight(0xfff1e8, 1.35);
+  key.position.set(-6, 16, 14);
   scene.add(key);
-  const rim = new T.DirectionalLight(0xff8b67, 0.85);
+  const fill = new T.DirectionalLight(0x9ec5ff, 0.7);
+  fill.position.set(8, 6, 10);
+  scene.add(fill);
+  const rim = new T.DirectionalLight(0xff5a36, 1.1);
   rim.position.set(9, 11, -9);
   scene.add(rim);
 
@@ -73,14 +53,14 @@
 
   const ribT = tex(128, knit(false), 1.3, 1.3);
   const diagT = tex(128, knit(true), 1.3, 1.3);
-  const cloth = (color, map, bump = 0.02) => new T.MeshPhysicalMaterial({
-    color, map, bumpMap: map, bumpScale: bump, roughness: 0.92, sheen: 0.28, sheenRoughness: 0.7, sheenColor: new T.Color(0xaab0ba), envMapIntensity: 0.35, side: T.DoubleSide
+  const cloth = (color, map, bump = 0.02) => new T.MeshStandardMaterial({
+    color, map, bumpMap: map, bumpScale: bump, roughness: 0.88, metalness: 0.05, side: T.DoubleSide
   });
-  const hoodie = cloth(0x66676b, ribT);
-  const pants = cloth(0x111216, diagT, 0.02);
-  const cuffM = cloth(0x5a5b5f, diagT, 0.025);
+  const hoodie = cloth(0x7c7e84, ribT);
+  const pants = cloth(0x1a1c22, diagT, 0.02);
+  const cuffM = cloth(0x64666c, diagT, 0.025);
   const std = (color, roughness, metalness = 0, o = {}) => new T.MeshStandardMaterial({ color, roughness, metalness, ...o });
-  const visorM = new T.MeshPhysicalMaterial({ color: 0x07080a, roughness: 0.42, metalness: 0.2, clearcoat: 0.45, clearcoatRoughness: 0.3, envMapIntensity: 0.55 });
+  const visorM = new T.MeshStandardMaterial({ color: 0x0a0c10, roughness: 0.25, metalness: 0.65 });
   const metal = std(0x17191d, 0.28, 0.85);
   const joint = std(0x3b3e45, 0.35, 0.9);
   const cord = std(0xff5a36, 0.65);
@@ -466,8 +446,8 @@
     eyes.forEach((e) => { e.visible = !mood; e.scale.y = lid * P.eye; });
     for (const n in moods) moods[n].forEach((m) => { m.visible = n === mood; });
 
-    camera.position.set(0, 4.4, 34);
-    camera.lookAt(0, 4.6, 0);
+    camera.position.set(0, 4.4, 29);
+    camera.lookAt(0, 4.5, 0);
     renderer.render(scene, camera);
   }
   requestAnimationFrame(loop);
