@@ -166,7 +166,7 @@
   const cardTiltEl = document.querySelector('#top .panel');
   if (cardTiltEl && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let dragging = false, hovering = false, flipped = false;
-    let px = 0, py = 0, rx = 0, ry = 0, vx = 0, vy = 0, targetRy = 0, lastT = performance.now();
+    let px = 0, py = 0, rx = 0, ry = 0, vx = 0, vy = 0, targetRy = 0, snapFrontTarget = null, lastT = performance.now();
 
     const apply = () => {
       cardTiltEl.style.setProperty('--hx', rx.toFixed(2) + 'deg');
@@ -184,7 +184,18 @@
       const dt = Math.min((now - lastT) / 1000, 0.05) || 0.016;
       lastT = now;
       if (!dragging) {
-        if (Math.abs(vx) > 0.02 || Math.abs(vy) > 0.02) {
+        if (snapFrontTarget !== null) {
+          vx *= Math.pow(0.90, dt * 60);
+          rx = Math.max(-28, Math.min(28, rx + vx));
+          const diff = snapFrontTarget - ry;
+          ry += diff * (1 - Math.exp(-dt * 5.2));
+          if (Math.abs(diff) < 0.6 && Math.abs(vx) < 0.05) {
+            ry = snapFrontTarget;
+            snapFrontTarget = null;
+            vx = 0;
+            vy = 0;
+          }
+        } else if (Math.abs(vx) > 0.02 || Math.abs(vy) > 0.02) {
           vx *= Math.pow(0.92, dt * 60);
           vy *= Math.pow(0.92, dt * 60);
           rx = Math.max(-28, Math.min(28, rx + vx));
@@ -210,7 +221,12 @@
     window.HeroCardPhysics = {
       slap(impulseVy = 8.5, impulseVx = -2.8) {
         if (dragging) return;
-        vy += impulseVy;
+        const dir = impulseVy >= 0 ? 1 : -1;
+        // Spin at least one full turn forward (or back to front if flipped) and always land on the front side
+        const nextFront = dir > 0
+          ? (Math.floor(ry / 360) + 1) * 360
+          : (Math.ceil(ry / 360) - 1) * 360;
+        snapFrontTarget = nextFront;
         vx += impulseVx;
         cardTiltEl.classList.add('is-slapped');
         setTimeout(() => cardTiltEl.classList.remove('is-slapped'), 360);
@@ -230,6 +246,7 @@
     cardTiltEl.addEventListener('pointerleave', () => { hovering = false; });
     cardTiltEl.addEventListener('pointerdown', (e) => {
       if (e.button !== 0 || e.target.closest('a, button')) return;
+      snapFrontTarget = null;
       dragging = true; px = e.clientX; py = e.clientY; vx = 0; vy = 0;
       cardTiltEl.classList.add('is-dragging');
       cardTiltEl.setPointerCapture(e.pointerId);
