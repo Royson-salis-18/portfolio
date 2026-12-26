@@ -468,7 +468,22 @@
       ray.setFromCamera(ndc, camera);
       if (ray.intersectObject(hero, true).length) {
         const pool = EMOTES.filter((em) => em !== cur);
-        play(pool[Math.floor(Math.random() * pool.length)]);
+        const nextEmote = pool[Math.floor(Math.random() * pool.length)];
+        if (finale) {
+          const w = cv.clientWidth || 360;
+          const h = cv.clientHeight || 500;
+          const s = curScale || 1.0;
+          const minX = 16 - (w * (1 - s)) * 0.5;
+          const maxX = Math.max(minX + 60, window.innerWidth - 280 - w * (1 + s) * 0.5);
+          const minY = Math.max(80, window.innerHeight * 0.35 - h * 0.5);
+          const maxY = Math.max(minY + 40, window.innerHeight - h * (1 + s) * 0.5 - 16);
+          targetX = minX + Math.random() * (maxX - minX);
+          targetY = minY + Math.random() * (maxY - minY);
+          pendingArrivalEmote = nextEmote;
+          play(Math.random() > 0.35 ? 'run' : 'walk');
+        } else {
+          play(nextEmote);
+        }
       }
     };
     const onPointerMove = (e) => {

@@ -988,11 +988,12 @@ body.light #top .panel-chassis {
   flex: 1;
   display: grid;
   place-items: center;
-  font-family: "Syne", sans-serif;
-  font-weight: 800;
-  font-size: clamp(220px, 22vw, 320px);
-  line-height: 0.85;
-  letter-spacing: -0.04em;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(260px, 26vw, 370px);
+  line-height: 0.8;
+  letter-spacing: -0.02em;
   color: #ff5a36;
   user-select: none;
 }
