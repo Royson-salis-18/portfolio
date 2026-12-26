@@ -924,12 +924,9 @@ body {
   }
 }
 
-#top .panel-chassis {
-  position: relative;
-  z-index: 2;
-  transform: translateZ(1px);
-  backface-visibility: hidden !important;
-  -webkit-backface-visibility: hidden !important;
+#top .panel.is-flipped .panel-chassis {
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 #top .panel-back {
@@ -1032,22 +1029,25 @@ body.light .hero-quick-corner a {
 /* ===== 3D Hooded Robot Companion (#hoodie-bot-canvas) ===== */
 #hoodie-bot-canvas {
   position: fixed;
-  left: 14px;
-  top: 96px;
-  width: 210px;
-  height: 270px;
+  left: 0;
+  top: 0;
+  width: 200px;
+  height: 260px;
   z-index: 32;
   pointer-events: none;
   will-change: transform, width, height;
-  transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1), height 0.75s cubic-bezier(0.22, 1, 0.36, 1), left 0.75s cubic-bezier(0.22, 1, 0.36, 1), top 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1), height 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 #hoodie-bot-canvas.is-finale {
-  width: min(440px, 34vw);
-  height: min(640px, 78vh);
-  left: 12px;
-  top: auto;
-  bottom: 16px;
+  width: min(360px, 28vw);
+  height: min(520px, 68vh);
+}
+
+@media (min-width: 960px) {
+  .foot.foot-standard .foot-standard-main {
+    padding-left: min(360px, 27vw) !important;
+  }
 }
 
 @media (max-width: 820px) {

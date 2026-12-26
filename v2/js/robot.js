@@ -22,15 +22,15 @@
     const scene = new T.Scene();
     const camera = new T.PerspectiveCamera(22, 1, 1, 200);
 
-    // Three-point + hemisphere studio lighting
-    scene.add(new T.HemisphereLight(0xeef5ff, 0x454a54, 0.95));
-    const key = new T.DirectionalLight(0xfff1e8, 1.4);
+    // Three-point + hemisphere studio lighting tuned for dark obsidian/blueprint palette
+    scene.add(new T.HemisphereLight(0xd8e2f0, 0x16181d, 0.55));
+    const key = new T.DirectionalLight(0xfff1e8, 0.95);
     key.position.set(-6, 16, 14);
     scene.add(key);
-    const fill = new T.DirectionalLight(0x9ec5ff, 0.75);
+    const fill = new T.DirectionalLight(0x7aa4e0, 0.45);
     fill.position.set(8, 6, 10);
     scene.add(fill);
-    const rim = new T.DirectionalLight(0xff5a36, 1.15);
+    const rim = new T.DirectionalLight(0xff5a36, 1.35);
     rim.position.set(9, 11, -9);
     scene.add(rim);
 
@@ -63,21 +63,21 @@
 
     const ribT = tex(128, knit(false), 1.3, 1.3);
     const diagT = tex(128, knit(true), 1.3, 1.3);
-    const cloth = (color, map, bump = 0.02) => new T.MeshStandardMaterial({
-      color, map, bumpMap: map, bumpScale: bump, roughness: 0.86, metalness: 0.06, side: T.DoubleSide
+    const cloth = (color, map, bump = 0.025) => new T.MeshStandardMaterial({
+      color, map, bumpMap: map, bumpScale: bump, roughness: 0.9, metalness: 0.08, side: T.DoubleSide
     });
 
-    const hoodie = cloth(0x7c7f86, ribT);
-    const pants = cloth(0x181a20, diagT, 0.02);
-    const cuffM = cloth(0x64676e, diagT, 0.025);
+    const hoodie = cloth(0x272a32, ribT);
+    const pants = cloth(0x0c0d11, diagT, 0.02);
+    const cuffM = cloth(0x1b1d24, diagT, 0.025);
     const std = (color, roughness, metalness = 0, o = {}) => new T.MeshStandardMaterial({ color, roughness, metalness, ...o });
-    const visorM = new T.MeshStandardMaterial({ color: 0x090b0f, roughness: 0.22, metalness: 0.65 });
-    const metal = std(0x20232a, 0.28, 0.85);
-    const joint = std(0x464a54, 0.35, 0.9);
-    const cord = std(0xff5a36, 0.6);
-    const seam = std(0x4f5158, 0.85);
-    const peach = std(0xff5a36, 0.52, 0.05);
-    const white = std(0xe4dfd7, 0.45, 0.05);
+    const visorM = new T.MeshStandardMaterial({ color: 0x050608, roughness: 0.18, metalness: 0.75 });
+    const metal = std(0x16181e, 0.3, 0.85);
+    const joint = std(0x363a44, 0.35, 0.9);
+    const cord = std(0xff5a36, 0.55);
+    const seam = std(0x363942, 0.85);
+    const peach = std(0xff5a36, 0.5, 0.05);
+    const white = std(0x262932, 0.45, 0.1);
 
     const sp = (v, e) => Math.sign(v) * Math.pow(Math.abs(v), e);
     function mesh(geo, mat, parent) {
@@ -367,9 +367,11 @@
     };
 
     let cur = options.initialPose || 'wave', animT = 0, fade = 1, from = rest(), pose = rest();
+    let pointerX = window.innerWidth * 0.5, pointerY = window.innerHeight * 0.5;
     let mx = 0, my = 0, time = 0, blinkAt = 1.8, blinkT = -1, raf = 0;
     let watchBias = 0.25;
     let finale = false;
+    let posX = 24, posY = 120, targetX = 24, targetY = 120;
     const EMOTES = ['wave', 'cheer', 'dance', 'jump', 'wow', 'sad', 'sleep'];
 
     function play(name) {
@@ -394,30 +396,35 @@
       }
     };
     const onPointerMove = (e) => {
-      mx = (e.clientX / window.innerWidth) * 2 - 1;
-      my = (e.clientY / window.innerHeight) * 2 - 1;
+      pointerX = e.clientX;
+      pointerY = e.clientY;
     };
     window.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
 
-    // Move robot along the side as user scrolls & trigger run/walk/jump movement
+    // Roam "here and there" across open viewport lanes as user scrolls
     let lastY = window.scrollY;
     let scrollCool = 0;
     let scrollTimer = 0;
-    const updateScrollPosition = () => {
+    let activeSide = 'left';
+    const updateRoamTarget = () => {
+      const w = cv.clientWidth || 200;
+      const h = cv.clientHeight || 260;
       if (finale) {
-        cv.style.transform = '';
+        targetX = 16;
+        targetY = Math.max(24, window.innerHeight - h - 18);
         return;
       }
       const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const p = Math.min(1, Math.max(0, window.scrollY / docH));
-      const travelY = p * Math.max(120, window.innerHeight - 380);
-      const swayX = Math.sin(p * Math.PI * 5) * 14;
-      cv.style.transform = `translate3d(${swayX.toFixed(1)}px, ${travelY.toFixed(1)}px, 0)`;
+      const rightLane = Math.max(24, window.innerWidth - w - 104);
+      const leftLane = 22;
+      targetX = activeSide === 'right' ? rightLane : leftLane;
+      targetY = 84 + p * Math.max(120, window.innerHeight - h - 120);
     };
 
     const onScroll = () => {
-      updateScrollPosition();
+      updateRoamTarget();
       const dy = Math.abs(window.scrollY - lastY);
       lastY = window.scrollY;
       const now = performance.now();
@@ -435,7 +442,7 @@
     };
     if (options.autoScrollReact !== false) {
       window.addEventListener('scroll', onScroll, { passive: true });
-      updateScrollPosition();
+      updateRoamTarget();
     }
 
     let io = null;
@@ -453,28 +460,34 @@
           if (!entry.isIntersecting) return;
           const el = entry.target;
           const id = el.id;
-          watchBias = el.classList.contains('left') ? -0.35 : 0.45;
           if (id === 'also' || el.matches('footer')) {
             finale = true;
+            activeSide = 'left';
+            watchBias = 0.35;
             cv.classList.add('is-finale');
             const alsoEl = document.getElementById('also');
             if (alsoEl) {
-              const targetH = Math.min(Math.max(460, alsoEl.offsetHeight * 0.72), window.innerHeight * 0.84);
+              const targetH = Math.min(Math.max(400, alsoEl.offsetHeight * 0.68), window.innerHeight * 0.72);
               cv.style.height = Math.round(targetH) + 'px';
             }
-            cv.style.transform = '';
+            updateRoamTarget();
             play('cheer');
           } else if (id === 'top') {
             finale = false;
+            activeSide = 'left';
+            watchBias = 0.4;
             cv.classList.remove('is-finale');
             cv.style.height = '';
-            updateScrollPosition();
+            updateRoamTarget();
             play('wave');
           } else if (sectionEmotes.has(id)) {
             finale = false;
             cv.classList.remove('is-finale');
             cv.style.height = '';
-            updateScrollPosition();
+            // Stand on the opposite side of the project card so he never blocks it
+            activeSide = el.classList.contains('left') ? 'right' : 'left';
+            watchBias = activeSide === 'left' ? 0.35 : -0.35;
+            updateRoamTarget();
             play(sectionEmotes.get(id));
           }
         });
@@ -511,12 +524,30 @@
       for (const n in pose) pose[n] = from[n] + (target[n] - from[n]) * k;
       const P = pose;
 
+      // Smoothly glide robot across screen (roaming left/right & top/bottom)
+      const easePos = 1 - Math.exp(-dt * 4.5);
+      posX += (targetX - posX) * easePos;
+      posY += (targetY - posY) * easePos;
+      cv.style.transform = `translate3d(${posX.toFixed(1)}px, ${posY.toFixed(1)}px, 0)`;
+
+      // Sync hoodie tint with Black vs Blue Blueprint mode
+      const isBlue = document.body.classList.contains('light');
+      hoodie.color.setHex(isBlue ? 0x1a355c : 0x272a32);
+      cuffM.color.setHex(isBlue ? 0x132746 : 0x1b1d24);
+
+      // Compute cursor direction relative to robot's actual head position on screen
+      const rect = cv.getBoundingClientRect();
+      const headScreenX = rect.left + rect.width * 0.5;
+      const headScreenY = rect.top + rect.height * 0.28;
+      mx = Math.max(-1, Math.min(1, (pointerX - headScreenX) / Math.max(260, window.innerWidth * 0.45)));
+      my = Math.max(-1, Math.min(1, (pointerY - headScreenY) / Math.max(220, window.innerHeight * 0.45)));
+
       hero.position.y = P.y;
       const wide = 1 / Math.sqrt(P.sq);
       hero.scale.set(wide, P.sq, wide);
       upper.rotation.set(P.lean, P.twist, P.sway);
       head.position.y = headY + sin(time * 1.8) * 0.02;
-      head.rotation.set(P.hx + my * 0.25, P.hy + (mx * 0.45 + watchBias * 0.35 - P.hy), P.hz);
+      head.rotation.set(P.hx + my * 0.28, P.hy + (mx * 0.65 + watchBias * 0.2 - P.hy), P.hz);
       armL.rotation.set(P.lx, 0, P.lz);
       armR.rotation.set(P.rx, P.ry, P.rz);
       legs[0].rotation.x = P.llx;
