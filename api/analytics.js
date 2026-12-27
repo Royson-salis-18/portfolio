@@ -224,8 +224,10 @@ export default async function handler(req, res) {
       }
       AUTH_FAILS.delete(clientIp);
       const token = signCookie({ sub: 'owner', exp: Date.now() + 12 * 3600 * 1000 }, cookieSecret);
-      res.setHeader('Set-Cookie', `rs_admin=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Strict; Secure; Max-Age=43200`);
-      return res.status(200).json({ ok: true });
+      const isHttps = req.headers['x-forwarded-proto'] === 'https' || req.socket?.encrypted;
+      const secureFlag = isHttps ? '; Secure' : '';
+      res.setHeader('Set-Cookie', `rs_admin=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Strict${secureFlag}; Max-Age=43200`);
+      return res.status(200).json({ ok: true, token });
     }
 
     if (req.query?.action === 'logout') {
@@ -248,7 +250,7 @@ export default async function handler(req, res) {
     const cookies = parseCookies(req);
     const bearer = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
     const authedCookie = verifyCookie(cookies.rs_admin, cookieSecret);
-    const authedBearer = bearer && safeEqual(bearer, adminSecret);
+    const authedBearer = bearer && (verifyCookie(bearer, cookieSecret) || safeEqual(bearer, adminSecret));
     if (!authedCookie && !authedBearer) {
       return res.status(401).json({ ok: false, error: 'Unauthorized' });
     }

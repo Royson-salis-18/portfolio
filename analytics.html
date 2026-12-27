@@ -128,68 +128,98 @@
         </div>`).join('') : '<p style="color:var(--mut);font-size:12px;">No data yet.</p>';
     }
 
+    let memToken = '';
+
     async function loadStats() {
-      const res = await fetch('/api/analytics', { credentials: 'include' });
-      if (res.status === 401) {
-        authGate.hidden = false;
-        dashMain.hidden = true;
-        refreshBtn.hidden = true;
-        logoutBtn.hidden = true;
-        return;
+      try {
+        const headers = memToken ? { Authorization: `Bearer ${memToken}` } : {};
+        const res = await fetch('/api/analytics', { credentials: 'include', headers });
+        if (res.status === 401) {
+          authGate.hidden = false;
+          dashMain.hidden = true;
+          refreshBtn.hidden = true;
+          logoutBtn.hidden = true;
+          return;
+        }
+        const text = await res.text();
+        let data = {};
+        try { data = JSON.parse(text); } catch {
+          errBox.textContent = `Server returned non-JSON (${res.status}). Open https://royson.vercel.app/analytics.html or run "npx vercel dev".`;
+          return;
+        }
+        if (!data.ok) {
+          errBox.textContent = data.error || 'Error loading analytics';
+          return;
+        }
+        authGate.hidden = true;
+        dashMain.hidden = false;
+        refreshBtn.hidden = false;
+        logoutBtn.hidden = false;
+
+        document.getElementById('kViews').textContent = data.totals.views;
+        document.getElementById('kSessions').textContent = data.totals.uniqueSessions;
+        document.getElementById('kInter').textContent = data.totals.interactions;
+        document.getElementById('kStore').textContent = data.storage === 'kv' ? 'Upstash / KV' : 'Memory (set KV env)';
+
+        renderBars(document.getElementById('sectionBars'), data.sections, ['top', 'rca', 'aris', 'armor', 'nutri', 'contact', 'experience', 'about', 'interests', 'joke', 'also', 'footer']);
+        renderBars(document.getElementById('depthBars'), data.scrollBuckets, ['0-25%', '26-50%', '51-75%', '76-100%']);
+        renderBars(document.getElementById('deviceBars'), data.devices, ['desktop', 'tablet', 'mobile']);
+        renderBars(document.getElementById('eventBars'), data.events);
+        renderBars(document.getElementById('refBars'), data.referrers);
+
+        document.getElementById('recentBody').innerHTML = (data.recent || []).map((r) => `
+          <tr>
+            <td class="mono">${esc(new Date(r.ts).toLocaleTimeString())}</td>
+            <td class="mono">${esc(r.type)}</td>
+            <td class="mono">${esc(r.label || '—')}</td>
+            <td>${esc(r.device)}</td>
+            <td class="mono">${Number(r.depth) || 0}%</td>
+            <td class="mono">${esc(r.sid)}</td>
+          </tr>`).join('');
+      } catch (err) {
+        errBox.textContent = err.message || 'Network error loading analytics.';
       }
-      const data = await res.json();
-      if (!data.ok) {
-        errBox.textContent = data.error || 'Error loading analytics';
-        return;
-      }
-      authGate.hidden = true;
-      dashMain.hidden = false;
-      refreshBtn.hidden = false;
-      logoutBtn.hidden = false;
-
-      document.getElementById('kViews').textContent = data.totals.views;
-      document.getElementById('kSessions').textContent = data.totals.uniqueSessions;
-      document.getElementById('kInter').textContent = data.totals.interactions;
-      document.getElementById('kStore').textContent = data.storage === 'kv' ? 'Upstash / KV' : 'Memory (set KV env)';
-
-      renderBars(document.getElementById('sectionBars'), data.sections, ['top', 'rca', 'aris', 'armor', 'nutri', 'contact', 'experience', 'about', 'interests', 'joke', 'also', 'footer']);
-      renderBars(document.getElementById('depthBars'), data.scrollBuckets, ['0-25%', '26-50%', '51-75%', '76-100%']);
-      renderBars(document.getElementById('deviceBars'), data.devices, ['desktop', 'tablet', 'mobile']);
-      renderBars(document.getElementById('eventBars'), data.events);
-      renderBars(document.getElementById('refBars'), data.referrers);
-
-      document.getElementById('recentBody').innerHTML = (data.recent || []).map((r) => `
-        <tr>
-          <td class="mono">${esc(new Date(r.ts).toLocaleTimeString())}</td>
-          <td class="mono">${esc(r.type)}</td>
-          <td class="mono">${esc(r.label || '—')}</td>
-          <td>${esc(r.device)}</td>
-          <td class="mono">${Number(r.depth) || 0}%</td>
-          <td class="mono">${esc(r.sid)}</td>
-        </tr>`).join('');
     }
 
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       errBox.textContent = '';
-      const password = document.getElementById('passInput').value;
-      const res = await fetch('/api/analytics?action=login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({ password })
-      });
-      const data = await res.json();
-      if (!data.ok) {
-        errBox.textContent = data.error || 'Authentication failed';
-        return;
+      const btn = e.target.querySelector('button[type="submit"]');
+      const orig = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Verifying...';
+      try {
+        const password = document.getElementById('passInput').value;
+        const res = await fetch('/api/analytics?action=login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ password })
+        });
+        const text = await res.text();
+        let data = {};
+        try { data = JSON.parse(text); } catch {
+          errBox.textContent = `API unavailable here (HTTP ${res.status}). Use https://royson.vercel.app/analytics.html or "npx vercel dev".`;
+          return;
+        }
+        if (!data.ok) {
+          errBox.textContent = data.error || 'Authentication failed';
+          return;
+        }
+        if (data.token) memToken = data.token;
+        document.getElementById('passInput').value = '';
+        await loadStats();
+      } catch (err) {
+        errBox.textContent = err.message || 'Login request failed.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = orig;
       }
-      document.getElementById('passInput').value = '';
-      loadStats();
     });
 
     refreshBtn.addEventListener('click', loadStats);
     logoutBtn.addEventListener('click', async () => {
+      memToken = '';
       await fetch('/api/analytics?action=logout', { method: 'POST', credentials: 'include' });
       loadStats();
     });
