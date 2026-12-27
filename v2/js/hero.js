@@ -184,7 +184,9 @@
       const dt = Math.min((now - lastT) / 1000, 0.05) || 0.016;
       lastT = now;
       if (!dragging) {
-        if (snapFrontTarget !== null) {
+        if (window.__bpiActive) {
+          rx = 0; ry = 0; vx = 0; vy = 0;
+        } else if (snapFrontTarget !== null) {
           vx *= Math.pow(0.90, dt * 60);
           rx = Math.max(-28, Math.min(28, rx + vx));
           const diff = snapFrontTarget - ry;
