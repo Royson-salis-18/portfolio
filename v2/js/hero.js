@@ -14,7 +14,7 @@
     let hl = -1, drag = false, moved = 0, lx = 0, ly = 0, run = false, raf = 0, last = 0, t = 0, cx = 0, cy = 0, U = 1;
 
     const size = () => {
-      dpr = Math.min(o.dpr || 2, devicePixelRatio || 1);
+      dpr = Math.min(o.dpr || 3, devicePixelRatio || 1);
       const b = cv.getBoundingClientRect();
       W = b.width || 300; H = b.height || 200;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
