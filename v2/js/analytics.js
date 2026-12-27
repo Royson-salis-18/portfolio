@@ -96,4 +96,26 @@
     if (document.visibilityState === 'hidden') sendFinalDepth();
   });
   window.addEventListener('pagehide', sendFinalDepth);
+
+  // Hidden owner entry: triple-click the footer RS monogram OR press Alt+Shift+A
+  let rsClicks = 0;
+  let rsTimer = 0;
+  const footBadge = document.querySelector('.foot-initials');
+  if (footBadge) {
+    footBadge.addEventListener('click', () => {
+      rsClicks += 1;
+      clearTimeout(rsTimer);
+      rsTimer = setTimeout(() => { rsClicks = 0; }, 900);
+      if (rsClicks >= 3) {
+        rsClicks = 0;
+        location.href = '/analytics.html';
+      }
+    });
+  }
+  window.addEventListener('keydown', (e) => {
+    if (e.altKey && e.shiftKey && e.code === 'KeyA') {
+      e.preventDefault();
+      location.href = '/analytics.html';
+    }
+  });
 })();

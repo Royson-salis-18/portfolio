@@ -3,106 +3,319 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>RS // Private Portfolio Analytics</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>RS // Telemetry &amp; Analytics Command</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,600&display=swap">
   <style>
-    :root { --bg: #050506; --panel: #0b0c10; --line: rgba(255,255,255,0.12); --acc: #ff5a36; --txt: #f4f4f2; --mut: #9ea4ae; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--txt); font-family: "Space Grotesk", system-ui, sans-serif; min-height: 100vh; }
-    .grid-bg {
-      background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 28px 28px;
+    :root {
+      --bg: #050506;
+      --panel: rgba(12, 13, 18, 0.92);
+      --panel-2: rgba(18, 20, 27, 0.88);
+      --line: rgba(255, 255, 255, 0.1);
+      --acc: #ff5a36;
+      --acc-soft: rgba(255, 90, 54, 0.14);
+      --txt: #f4f4f2;
+      --mut: #8e95a2;
+      --ok: #34d399;
     }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 36px 24px 64px; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 28px; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 14% 0%, rgba(255, 90, 54, 0.11), transparent 45%),
+        radial-gradient(ellipse at 86% 10%, rgba(56, 189, 248, 0.06), transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        var(--bg);
+      background-size: auto, auto, 28px 28px, 28px 28px, auto;
+      color: var(--txt);
+      font-family: "Space Grotesk", system-ui, sans-serif;
+    }
     .mono { font-family: "JetBrains Mono", monospace; }
-    .kicker { font-size: 11px; letter-spacing: 0.1em; color: var(--acc); text-transform: uppercase; }
-    h1 { margin: 4px 0 0; font-size: clamp(22px, 3vw, 32px); letter-spacing: -0.02em; }
-    .btn { padding: 9px 15px; border: 1px solid var(--acc); background: rgba(255,90,54,0.12); color: #ff8b67; font-family: "JetBrains Mono", monospace; font-size: 11px; cursor: pointer; text-decoration: none; }
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 28px 24px 64px; }
+
+    /* Top Command Nav */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 18px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      background: var(--acc);
+      color: #050506;
+      font-weight: 700;
+      font-size: 16px;
+      font-family: "JetBrains Mono", monospace;
+    }
+    .kicker { font-size: 10.5px; letter-spacing: 0.1em; color: #ff8b67; text-transform: uppercase; }
+    h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -0.02em; }
+    h1 em { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; color: var(--acc); font-size: 24px; }
+    .nav-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: rgba(52, 211, 153, 0.08);
+      color: var(--ok);
+      font-size: 11px;
+    }
+    .status-dot { width: 7px; height: 7px; background: var(--ok); border-radius: 50%; box-shadow: 0 0 8px var(--ok); }
+    .btn {
+      padding: 9px 14px;
+      border: 1px solid rgba(255, 90, 54, 0.55);
+      background: var(--acc-soft);
+      color: #ff8b67;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
     .btn:hover { background: var(--acc); color: #050506; }
-    .gate { max-width: 420px; margin: 10vh auto; padding: 28px; background: var(--panel); border: 1px solid var(--line); }
-    .gate input { width: 100%; padding: 11px 12px; margin: 14px 0; background: #050506; border: 1px solid var(--line); color: var(--txt); font-family: "JetBrains Mono", monospace; font-size: 13px; }
-    .err { color: #ff7a5c; font-size: 12px; min-height: 18px; margin-top: 8px; }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 24px; }
-    .card { background: var(--panel); border: 1px solid var(--line); padding: 18px 20px; }
-    .card b { display: block; font-size: 32px; margin-top: 8px; color: var(--txt); }
-    .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 24px; }
-    .bar-row { display: grid; grid-template-columns: 140px 1fr 48px; align-items: center; gap: 10px; margin: 10px 0; font-size: 12.5px; }
-    .bar-track { height: 10px; background: rgba(255,255,255,0.06); border: 1px solid var(--line); }
-    .bar-fill { height: 100%; background: var(--acc); }
+    .btn.ghost { border-color: var(--line); background: rgba(255, 255, 255, 0.03); color: var(--txt); }
+    .btn.ghost:hover { border-color: var(--acc); color: #ff8b67; background: rgba(255, 90, 54, 0.08); }
+
+    /* Auth Gate */
+    .gate {
+      max-width: 440px;
+      margin: 10vh auto;
+      padding: 30px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), inset 0 2px 0 var(--acc);
+    }
+    .gate input {
+      width: 100%;
+      padding: 12px 14px;
+      margin: 16px 0 12px;
+      background: #050506;
+      border: 1px solid var(--line);
+      color: var(--txt);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+    }
+    .gate input:focus { outline: none; border-color: var(--acc); }
+    .err { color: #ff7a5c; font-size: 12px; min-height: 18px; margin-top: 10px; }
+
+    /* KPI Row */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 18px 20px;
+      position: relative;
+    }
+    .kpi-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .kpi-val { font-size: 34px; font-weight: 700; margin-top: 8px; letter-spacing: -0.03em; }
+    .kpi-sub { font-size: 11px; color: var(--mut); margin-top: 6px; }
+    .spark { width: 110px; height: 38px; opacity: 0.9; }
+
+    /* Schematic Journey Flow (NEXORA / Energia style) */
+    .flow-card { margin-bottom: 18px; overflow-x: auto; }
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(175px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+      position: relative;
+    }
+    .flow-col {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .flow-col-head {
+      font-size: 10px;
+      color: var(--mut);
+      letter-spacing: 0.08em;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .flow-node {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.025);
+      border-left: 2px solid var(--acc);
+      font-size: 12px;
+    }
+    .flow-node b { color: #ff8b67; font-family: "JetBrains Mono", monospace; }
+
+    /* Gauges & Breakdown Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.2fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 14px;
+    }
+    .donut-svg { width: 132px; height: 132px; flex-shrink: 0; }
+    .legend { flex: 1; display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
+    .legend-row { display: flex; justify-content: space-between; align-items: center; }
+    .bar-row { display: grid; grid-template-columns: 130px 1fr 44px; align-items: center; gap: 10px; margin: 9px 0; font-size: 12px; }
+    .bar-track { height: 8px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #ff5a36, #ff8b67); }
+
+    /* Activity Stream & Filters */
+    .stream-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fchip {
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--mut);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      cursor: pointer;
+    }
+    .fchip.on { border-color: var(--acc); background: var(--acc-soft); color: #ff8b67; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
-    th { color: var(--mut); font-family: "JetBrains Mono", monospace; font-size: 11px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+    th { color: var(--mut); font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: 0.06em; }
+    .ev-badge { padding: 2px 7px; border: 1px solid rgba(255, 90, 54, 0.45); background: rgba(255, 90, 54, 0.1); color: #ff8b67; font-size: 10.5px; }
     [hidden] { display: none !important; }
+
+    @media (max-width: 1040px) {
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .kpis { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
-<body class="grid-bg">
+<body>
   <div class="wrap">
-    <div class="topbar">
-      <div>
-        <div class="kicker mono">RS // OWNER-ONLY TELEMETRY</div>
-        <h1>Portfolio Analytics</h1>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">RS</div>
+        <div>
+          <div class="kicker mono">PRIVATE COMMAND // TELEMETRY &amp; SECURITY</div>
+          <h1>Portfolio <em>Analytics</em></h1>
+        </div>
       </div>
-      <div style="display:flex;gap:10px;">
-        <a class="btn" href="/">← Portfolio</a>
-        <button class="btn" id="refreshBtn" hidden>Refresh</button>
-        <button class="btn" id="logoutBtn" hidden>Lock</button>
+      <div class="nav-pills">
+        <span class="status-pill mono" id="storeBadge" hidden><span class="status-dot"></span><span id="storeText">ONLINE</span></span>
+        <a class="btn ghost" href="/">← Portfolio</a>
+        <button class="btn ghost" id="refreshBtn" hidden>Refresh</button>
+        <button class="btn" id="logoutBtn" hidden>Lock Session</button>
       </div>
-    </div>
+    </header>
 
     <section class="gate" id="authGate">
-      <div class="kicker mono">SECURITY GATE // HMAC HTTPONLY SESSION</div>
-      <h2 style="margin:8px 0 6px;font-size:20px;">Owner Passphrase Required</h2>
-      <p style="margin:0;color:var(--mut);font-size:13px;line-height:1.5;">Verified server-side via <code>ANALYTICS_ADMIN_PASSWORD</code>. Brute-force attempts are rate-limited.</p>
+      <div class="kicker mono">ZERO-TRUST GATE // HMAC-SHA256 + HTTPONLY</div>
+      <h2 style="margin:10px 0 6px;font-size:22px;">Owner Passphrase Required</h2>
+      <p style="margin:0;color:var(--mut);font-size:13px;line-height:1.55;">Protected by server-side timing-safe verification, rate limiting, and CSP headers.</p>
       <form id="loginForm">
         <input type="password" id="passInput" placeholder="Enter admin passphrase" autocomplete="current-password" required>
-        <button class="btn" type="submit" style="width:100%;">Unlock Dashboard →</button>
+        <button class="btn" type="submit" style="width:100%;">Unlock Command Center →</button>
         <div class="err mono" id="errBox"></div>
       </form>
     </section>
 
     <main id="dashMain" hidden>
-      <div class="kpis">
-        <div class="card"><span class="kicker mono">Total Page Views</span><b id="kViews">0</b></div>
-        <div class="card"><span class="kicker mono">Unique Sessions</span><b id="kSessions">0</b></div>
-        <div class="card"><span class="kicker mono">Interactions</span><b id="kInter">0</b></div>
-        <div class="card"><span class="kicker mono">Storage Backend</span><b id="kStore" style="font-size:18px;margin-top:14px;">—</b></div>
-      </div>
+      <!-- KPI Row -->
+      <section class="kpis">
+        <div class="card">
+          <div class="kpi-top"><span class="kicker mono">Page Views</span><svg class="spark" viewBox="0 0 110 38"><polyline fill="none" stroke="#ff5a36" stroke-width="2" points="2,32 20,28 38,30 56,18 74,21 92,10 108,6"/></svg></div>
+          <div class="kpi-val" id="kViews">0</div>
+          <div class="kpi-sub mono">Total landing impressions</div>
+        </div>
+        <div class="card">
+          <div class="kpi-top"><span class="kicker mono">Unique Visitors</span><svg class="spark" viewBox="0 0 110 38"><polyline fill="none" stroke="#38bdf8" stroke-width="2" points="2,30 22,25 42,26 60,16 80,14 96,9 108,8"/></svg></div>
+          <div class="kpi-val" id="kSessions">0</div>
+          <div class="kpi-sub mono">HyperLogLog distinct sessions</div>
+        </div>
+        <div class="card">
+          <div class="kpi-top"><span class="kicker mono">Interactions</span><svg class="spark" viewBox="0 0 110 38"><polyline fill="none" stroke="#34d399" stroke-width="2" points="2,34 24,29 44,20 64,22 84,12 108,5"/></svg></div>
+          <div class="kpi-val" id="kInter">0</div>
+          <div class="kpi-sub mono">Clicks, 3D explodes, bot &amp; audio</div>
+        </div>
+        <div class="card">
+          <div class="kpi-top"><span class="kicker mono">Deep Read Rate</span><svg class="spark" viewBox="0 0 110 38"><polyline fill="none" stroke="#ff8b67" stroke-width="2" points="2,28 24,24 48,22 72,15 92,12 108,7"/></svg></div>
+          <div class="kpi-val" id="kDeepRate">0%</div>
+          <div class="kpi-sub mono">Visitors reaching Experience+</div>
+        </div>
+      </section>
 
-      <div class="cols">
-        <div class="card">
-          <div class="kicker mono">Scroll Funnel · Viewed Till Where</div>
-          <div id="sectionBars"></div>
-        </div>
-        <div class="card">
-          <div class="kicker mono">Scroll Depth Buckets</div>
-          <div id="depthBars"></div>
-          <div class="kicker mono" style="margin-top:18px;">Devices</div>
-          <div id="deviceBars"></div>
-        </div>
-      </div>
+      <!-- Multi-Stage Visitor Journey Flow -->
+      <section class="card flow-card">
+        <div class="kicker mono">SCHEMATIC JOURNEY FLOW // VIEWED TILL WHERE</div>
+        <div class="flow-grid" id="journeyFlow"></div>
+      </section>
 
-      <div class="cols">
+      <!-- Gauges & Top Interactions -->
+      <section class="grid-3">
         <div class="card">
-          <div class="kicker mono">Top Interactions (Projects, Card, Bot, Audio)</div>
-          <div id="eventBars"></div>
+          <div class="kicker mono">Scroll Completion Gauge</div>
+          <div class="donut-wrap">
+            <svg class="donut-svg" viewBox="0 0 120 120" id="depthDonut"></svg>
+            <div class="legend" id="depthLegend"></div>
+          </div>
         </div>
         <div class="card">
-          <div class="kicker mono">Referrers</div>
-          <div id="refBars"></div>
+          <div class="kicker mono">Device Breakdown</div>
+          <div class="donut-wrap">
+            <svg class="donut-svg" viewBox="0 0 120 120" id="deviceDonut"></svg>
+            <div class="legend" id="deviceLegend"></div>
+          </div>
         </div>
-      </div>
+        <div class="card">
+          <div class="kicker mono">Top Interactions &amp; Referrers</div>
+          <div id="eventBars" style="margin-top:10px;"></div>
+          <div class="kicker mono" style="margin-top:16px;">Traffic Sources</div>
+          <div id="refBars" style="margin-top:8px;"></div>
+        </div>
+      </section>
 
-      <div class="card">
-        <div class="kicker mono" style="margin-bottom:10px;">Recent Activity Feed</div>
-        <table>
-          <thead><tr><th>Time</th><th>Type</th><th>Target</th><th>Device</th><th>Depth</th><th>Session</th></tr></thead>
-          <tbody id="recentBody"></tbody>
-        </table>
-      </div>
+      <!-- Activity Stream -->
+      <section class="card">
+        <div class="stream-head">
+          <span class="kicker mono">LIVE TELEMETRY STREAM</span>
+          <div class="filter-row" id="streamFilters">
+            <button class="fchip on" data-filter="all">ALL</button>
+            <button class="fchip" data-filter="pageview">PAGEVIEWS</button>
+            <button class="fchip" data-filter="section_view">SECTIONS</button>
+            <button class="fchip" data-filter="interaction">INTERACTIONS</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>TIME</th><th>EVENT</th><th>TARGET</th><th>DEVICE</th><th>SCROLL</th><th>SESSION</th></tr></thead>
+            <tbody id="recentBody"></tbody>
+          </table>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -112,23 +325,73 @@
     const errBox = document.getElementById('errBox');
     const refreshBtn = document.getElementById('refreshBtn');
     const logoutBtn = document.getElementById('logoutBtn');
+    const storeBadge = document.getElementById('storeBadge');
+    const storeText = document.getElementById('storeText');
+    let memToken = '';
+    let lastRecent = [];
+    let activeFilter = 'all';
 
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-    function renderBars(el, obj, orderedKeys) {
-      const entries = orderedKeys
-        ? orderedKeys.map((k) => [k, obj[k] || 0])
-        : Object.entries(obj || {}).sort((a, b) => b[1] - a[1]).slice(0, 12);
+    function renderBars(el, obj) {
+      const entries = Object.entries(obj || {}).sort((a, b) => b[1] - a[1]).slice(0, 6);
       const max = Math.max(1, ...entries.map(([, v]) => v));
       el.innerHTML = entries.length ? entries.map(([k, v]) => `
         <div class="bar-row">
           <span class="mono" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(k)}</span>
           <div class="bar-track"><div class="bar-fill" style="width:${Math.round((v / max) * 100)}%"></div></div>
           <span class="mono" style="text-align:right;color:#ff8b67;">${Number(v) || 0}</span>
-        </div>`).join('') : '<p style="color:var(--mut);font-size:12px;">No data yet.</p>';
+        </div>`).join('') : '<p style="color:var(--mut);font-size:12px;">No events recorded yet.</p>';
     }
 
-    let memToken = '';
+    function renderDonut(svgEl, legendEl, items, centerLabel) {
+      const total = Math.max(1, items.reduce((acc, x) => acc + x.val, 0));
+      const r = 44, circ = 2 * Math.PI * r;
+      let offset = 0;
+      const rings = items.map((item) => {
+        const dash = (item.val / total) * circ;
+        const el = `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${item.color}" stroke-width="11" stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-offset).toFixed(1)}" transform="rotate(-90 60 60)" />`;
+        offset += dash;
+        return el;
+      }).join('');
+      const realTotal = items.reduce((acc, x) => acc + x.val, 0);
+      svgEl.innerHTML = `<circle cx="60" cy="60" r="${r}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="11" />${rings}<text x="60" y="57" text-anchor="middle" fill="#f4f4f2" font-family="Space Grotesk" font-size="18" font-weight="700">${realTotal}</text><text x="60" y="72" text-anchor="middle" fill="#8e95a2" font-family="JetBrains Mono" font-size="8.5">${esc(centerLabel)}</text>`;
+      legendEl.innerHTML = items.map((x) => `<div class="legend-row"><span class="mono" style="color:${x.color};">■ ${esc(x.label)}</span><b class="mono">${x.val}</b></div>`).join('');
+    }
+
+    function renderFlow(data) {
+      const sec = data.sections || {};
+      const ev = data.events || {};
+      const cols = [
+        { head: '01 · ENTRY', nodes: [['Page Views', data.totals.views || 0], ['Hero (#top)', sec.top || 0], ['Hero Flips', ev['card_flip:hero'] || 0]] },
+        { head: '02 · 3D SYSTEMS', nodes: [['RCA Mapper', sec.rca || 0], ['ARIS Telemetry', sec.aris || 0], ['ARMOR / Nutri', (sec.armor || 0) + (sec.nutri || 0)]] },
+        { head: '03 · GLOBE & EXP', nodes: [['Karkala Globe', sec.contact || 0], ['Experience', sec.experience || 0], ['Toolkit', sec.about || 0]] },
+        { head: '04 · BOTTOM & END', nodes: [['Off-Script', sec.joke || 0], ['Experiments', sec.also || 0], ['Footer Dock', sec.footer || 0]] },
+        { head: '05 · ENGAGEMENT', nodes: [['Bot Clicks', ev['robot_click:bot'] || 0], ['Tour Starts', ev['tour_start:robot'] || 0], ['Audio Plays', ev['audio_play:midnight-overhaul'] || 0]] }
+      ];
+      document.getElementById('journeyFlow').innerHTML = cols.map((c) => `
+        <div class="flow-col">
+          <div class="flow-col-head mono">${esc(c.head)}</div>
+          ${c.nodes.map(([lbl, cnt]) => `<div class="flow-node"><span>${esc(lbl)}</span><b>${Number(cnt) || 0}</b></div>`).join('')}
+        </div>`).join('');
+    }
+
+    function renderStream() {
+      const rows = lastRecent.filter((r) => {
+        if (activeFilter === 'all') return true;
+        if (activeFilter === 'interaction') return r.type !== 'pageview' && r.type !== 'section_view' && r.type !== 'scroll_depth';
+        return r.type === activeFilter;
+      });
+      document.getElementById('recentBody').innerHTML = rows.map((r) => `
+        <tr>
+          <td class="mono">${esc(new Date(r.ts).toLocaleTimeString())}</td>
+          <td class="mono"><span class="ev-badge">${esc(r.type)}</span></td>
+          <td class="mono">${esc(r.label || '—')}</td>
+          <td>${esc(r.device)}</td>
+          <td class="mono">${Number(r.depth) || 0}%</td>
+          <td class="mono">${esc(r.sid)}</td>
+        </tr>`).join('') || '<tr><td colspan="6" style="color:var(--mut);">No matching events yet.</td></tr>';
+    }
 
     async function loadStats() {
       try {
@@ -139,6 +402,7 @@
           dashMain.hidden = true;
           refreshBtn.hidden = true;
           logoutBtn.hidden = true;
+          storeBadge.hidden = true;
           return;
         }
         const text = await res.text();
@@ -155,31 +419,52 @@
         dashMain.hidden = false;
         refreshBtn.hidden = false;
         logoutBtn.hidden = false;
+        storeBadge.hidden = false;
+        storeText.textContent = data.storage === 'kv' ? 'UPSTASH KV LIVE' : 'MEMORY STORE';
 
-        document.getElementById('kViews').textContent = data.totals.views;
-        document.getElementById('kSessions').textContent = data.totals.uniqueSessions;
-        document.getElementById('kInter').textContent = data.totals.interactions;
-        document.getElementById('kStore').textContent = data.storage === 'kv' ? 'Upstash / KV' : 'Memory (set KV env)';
+        const views = Math.max(1, data.totals.views || 0);
+        const deepCount = (data.sections?.experience || 0) + (data.sections?.footer || 0);
+        const deepPct = data.totals.views ? Math.min(100, Math.round(((data.sections?.experience || 0) / views) * 100)) : 0;
 
-        renderBars(document.getElementById('sectionBars'), data.sections, ['top', 'rca', 'aris', 'armor', 'nutri', 'contact', 'experience', 'about', 'interests', 'joke', 'also', 'footer']);
-        renderBars(document.getElementById('depthBars'), data.scrollBuckets, ['0-25%', '26-50%', '51-75%', '76-100%']);
-        renderBars(document.getElementById('deviceBars'), data.devices, ['desktop', 'tablet', 'mobile']);
+        document.getElementById('kViews').textContent = data.totals.views || 0;
+        document.getElementById('kSessions').textContent = data.totals.uniqueSessions || 0;
+        document.getElementById('kInter').textContent = data.totals.interactions || 0;
+        document.getElementById('kDeepRate').textContent = `${deepPct}%`;
+
+        renderFlow(data);
+
+        const sb = data.scrollBuckets || {};
+        renderDonut(document.getElementById('depthDonut'), document.getElementById('depthLegend'), [
+          { label: '0–25%', val: sb['0-25%'] || 0, color: '#64748b' },
+          { label: '26–50%', val: sb['26-50%'] || 0, color: '#38bdf8' },
+          { label: '51–75%', val: sb['51-75%'] || 0, color: '#ff8b67' },
+          { label: '76–100%', val: sb['76-100%'] || 0, color: '#ff5a36' }
+        ], 'DEPTH');
+
+        const dv = data.devices || {};
+        renderDonut(document.getElementById('deviceDonut'), document.getElementById('deviceLegend'), [
+          { label: 'Desktop', val: dv.desktop || 0, color: '#ff5a36' },
+          { label: 'Mobile', val: dv.mobile || 0, color: '#34d399' },
+          { label: 'Tablet', val: dv.tablet || 0, color: '#38bdf8' }
+        ], 'DEVICES');
+
         renderBars(document.getElementById('eventBars'), data.events);
         renderBars(document.getElementById('refBars'), data.referrers);
-
-        document.getElementById('recentBody').innerHTML = (data.recent || []).map((r) => `
-          <tr>
-            <td class="mono">${esc(new Date(r.ts).toLocaleTimeString())}</td>
-            <td class="mono">${esc(r.type)}</td>
-            <td class="mono">${esc(r.label || '—')}</td>
-            <td>${esc(r.device)}</td>
-            <td class="mono">${Number(r.depth) || 0}%</td>
-            <td class="mono">${esc(r.sid)}</td>
-          </tr>`).join('');
+        lastRecent = data.recent || [];
+        renderStream();
       } catch (err) {
         errBox.textContent = err.message || 'Network error loading analytics.';
       }
     }
+
+    document.getElementById('streamFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.fchip');
+      if (!btn) return;
+      document.querySelectorAll('.fchip').forEach((b) => b.classList.remove('on'));
+      btn.classList.add('on');
+      activeFilter = btn.dataset.filter;
+      renderStream();
+    });
 
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -199,7 +484,7 @@
         const text = await res.text();
         let data = {};
         try { data = JSON.parse(text); } catch {
-          errBox.textContent = `API unavailable here (HTTP ${res.status}). Use https://royson.vercel.app/analytics.html or "npx vercel dev".`;
+          errBox.textContent = `Server returned non-JSON (${res.status}). Open https://royson.vercel.app/analytics.html or run "npx vercel dev".`;
           return;
         }
         if (!data.ok) {

@@ -11,11 +11,23 @@ const MEMORY_STORE = globalThis.__RS_ANALYTICS_MEM__ || (globalThis.__RS_ANALYTI
 });
 
 const AUTH_FAILS = globalThis.__RS_AUTH_FAILS__ || (globalThis.__RS_AUTH_FAILS__ = new Map());
+const INGEST_LIMIT = globalThis.__RS_INGEST_LIMIT__ || (globalThis.__RS_INGEST_LIMIT__ = new Map());
 const ALLOWED_EVENTS = new Set([
   'pageview', 'section_view', 'scroll_depth', 'project_open', 'project_explode',
   'card_flip', 'theme_toggle', 'robot_click', 'tour_start', 'audio_play',
   'nav_click', 'contact_click', 'legacy_open'
 ]);
+
+function checkIngestRate(ip) {
+  const now = Date.now();
+  const rec = INGEST_LIMIT.get(ip);
+  if (!rec || now > rec.resetAt) {
+    INGEST_LIMIT.set(ip, { count: 1, resetAt: now + 60_000 });
+    return true;
+  }
+  rec.count += 1;
+  return rec.count <= 90;
+}
 
 function safeEqual(a, b) {
   if (typeof a !== 'string' || typeof b !== 'string') return false;
@@ -204,8 +216,13 @@ export default async function handler(req, res) {
     const clientIp = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim();
 
     if (req.method === 'POST') {
+      const rawLen = Number(req.headers['content-length'] || 0);
+      if (rawLen > 8192) {
+        return res.status(413).json({ ok: false, error: 'Payload too large' });
+      }
       let body = req.body;
       if (typeof body === 'string') {
+        if (body.length > 8192) return res.status(413).json({ ok: false, error: 'Payload too large' });
         try { body = JSON.parse(body); } catch { body = {}; }
       }
       body = body || {};
@@ -236,6 +253,16 @@ export default async function handler(req, res) {
       if (req.query?.action === 'logout') {
         res.setHeader('Set-Cookie', 'rs_admin=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0');
         return res.status(200).json({ ok: true });
+      }
+
+      // Same-site origin check + rate limiting for public telemetry ingestion
+      const origin = String(req.headers.origin || '');
+      const host = String(req.headers.host || '');
+      if (origin && host && !origin.includes(host.split(':')[0])) {
+        return res.status(403).json({ ok: false, error: 'Forbidden origin' });
+      }
+      if (!checkIngestRate(clientIp)) {
+        return res.status(429).json({ ok: false, error: 'Rate limit exceeded' });
       }
 
       // Public anonymous telemetry ingestion
