@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>RS // Private Portfolio Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <style>
+    :root { --bg: #050506; --panel: #0b0c10; --line: rgba(255,255,255,0.12); --acc: #ff5a36; --txt: #f4f4f2; --mut: #9ea4ae; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--txt); font-family: "Space Grotesk", system-ui, sans-serif; min-height: 100vh; }
+    .grid-bg {
+      background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 36px 24px 64px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 28px; }
+    .mono { font-family: "JetBrains Mono", monospace; }
+    .kicker { font-size: 11px; letter-spacing: 0.1em; color: var(--acc); text-transform: uppercase; }
+    h1 { margin: 4px 0 0; font-size: clamp(22px, 3vw, 32px); letter-spacing: -0.02em; }
+    .btn { padding: 9px 15px; border: 1px solid var(--acc); background: rgba(255,90,54,0.12); color: #ff8b67; font-family: "JetBrains Mono", monospace; font-size: 11px; cursor: pointer; text-decoration: none; }
+    .btn:hover { background: var(--acc); color: #050506; }
+    .gate { max-width: 420px; margin: 10vh auto; padding: 28px; background: var(--panel); border: 1px solid var(--line); }
+    .gate input { width: 100%; padding: 11px 12px; margin: 14px 0; background: #050506; border: 1px solid var(--line); color: var(--txt); font-family: "JetBrains Mono", monospace; font-size: 13px; }
+    .err { color: #ff7a5c; font-size: 12px; min-height: 18px; margin-top: 8px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .card { background: var(--panel); border: 1px solid var(--line); padding: 18px 20px; }
+    .card b { display: block; font-size: 32px; margin-top: 8px; color: var(--txt); }
+    .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .bar-row { display: grid; grid-template-columns: 140px 1fr 48px; align-items: center; gap: 10px; margin: 10px 0; font-size: 12.5px; }
+    .bar-track { height: 10px; background: rgba(255,255,255,0.06); border: 1px solid var(--line); }
+    .bar-fill { height: 100%; background: var(--acc); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+    th { color: var(--mut); font-family: "JetBrains Mono", monospace; font-size: 11px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="grid-bg">
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <div class="kicker mono">RS // OWNER-ONLY TELEMETRY</div>
+        <h1>Portfolio Analytics</h1>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <a class="btn" href="/">← Portfolio</a>
+        <button class="btn" id="refreshBtn" hidden>Refresh</button>
+        <button class="btn" id="logoutBtn" hidden>Lock</button>
+      </div>
+    </div>
+
+    <section class="gate" id="authGate">
+      <div class="kicker mono">SECURITY GATE // HMAC HTTPONLY SESSION</div>
+      <h2 style="margin:8px 0 6px;font-size:20px;">Owner Passphrase Required</h2>
+      <p style="margin:0;color:var(--mut);font-size:13px;line-height:1.5;">Verified server-side via <code>ANALYTICS_ADMIN_PASSWORD</code>. Brute-force attempts are rate-limited.</p>
+      <form id="loginForm">
+        <input type="password" id="passInput" placeholder="Enter admin passphrase" autocomplete="current-password" required>
+        <button class="btn" type="submit" style="width:100%;">Unlock Dashboard →</button>
+        <div class="err mono" id="errBox"></div>
+      </form>
+    </section>
+
+    <main id="dashMain" hidden>
+      <div class="kpis">
+        <div class="card"><span class="kicker mono">Total Page Views</span><b id="kViews">0</b></div>
+        <div class="card"><span class="kicker mono">Unique Sessions</span><b id="kSessions">0</b></div>
+        <div class="card"><span class="kicker mono">Interactions</span><b id="kInter">0</b></div>
+        <div class="card"><span class="kicker mono">Storage Backend</span><b id="kStore" style="font-size:18px;margin-top:14px;">—</b></div>
+      </div>
+
+      <div class="cols">
+        <div class="card">
+          <div class="kicker mono">Scroll Funnel · Viewed Till Where</div>
+          <div id="sectionBars"></div>
+        </div>
+        <div class="card">
+          <div class="kicker mono">Scroll Depth Buckets</div>
+          <div id="depthBars"></div>
+          <div class="kicker mono" style="margin-top:18px;">Devices</div>
+          <div id="deviceBars"></div>
+        </div>
+      </div>
+
+      <div class="cols">
+        <div class="card">
+          <div class="kicker mono">Top Interactions (Projects, Card, Bot, Audio)</div>
+          <div id="eventBars"></div>
+        </div>
+        <div class="card">
+          <div class="kicker mono">Referrers</div>
+          <div id="refBars"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="kicker mono" style="margin-bottom:10px;">Recent Activity Feed</div>
+        <table>
+          <thead><tr><th>Time</th><th>Type</th><th>Target</th><th>Device</th><th>Depth</th><th>Session</th></tr></thead>
+          <tbody id="recentBody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const authGate = document.getElementById('authGate');
+    const dashMain = document.getElementById('dashMain');
+    const errBox = document.getElementById('errBox');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function renderBars(el, obj, orderedKeys) {
+      const entries = orderedKeys
+        ? orderedKeys.map((k) => [k, obj[k] || 0])
+        : Object.entries(obj || {}).sort((a, b) => b[1] - a[1]).slice(0, 12);
+      const max = Math.max(1, ...entries.map(([, v]) => v));
+      el.innerHTML = entries.length ? entries.map(([k, v]) => `
+        <div class="bar-row">
+          <span class="mono" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(k)}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.round((v / max) * 100)}%"></div></div>
+          <span class="mono" style="text-align:right;color:#ff8b67;">${Number(v) || 0}</span>
+        </div>`).join('') : '<p style="color:var(--mut);font-size:12px;">No data yet.</p>';
+    }
+
+    async function loadStats() {
+      const res = await fetch('/api/analytics', { credentials: 'include' });
+      if (res.status === 401) {
+        authGate.hidden = false;
+        dashMain.hidden = true;
+        refreshBtn.hidden = true;
+        logoutBtn.hidden = true;
+        return;
+      }
+      const data = await res.json();
+      if (!data.ok) {
+        errBox.textContent = data.error || 'Error loading analytics';
+        return;
+      }
+      authGate.hidden = true;
+      dashMain.hidden = false;
+      refreshBtn.hidden = false;
+      logoutBtn.hidden = false;
+
+      document.getElementById('kViews').textContent = data.totals.views;
+      document.getElementById('kSessions').textContent = data.totals.uniqueSessions;
+      document.getElementById('kInter').textContent = data.totals.interactions;
+      document.getElementById('kStore').textContent = data.storage === 'kv' ? 'Upstash / KV' : 'Memory (set KV env)';
+
+      renderBars(document.getElementById('sectionBars'), data.sections, ['top', 'rca', 'aris', 'armor', 'nutri', 'contact', 'experience', 'about', 'interests', 'joke', 'also', 'footer']);
+      renderBars(document.getElementById('depthBars'), data.scrollBuckets, ['0-25%', '26-50%', '51-75%', '76-100%']);
+      renderBars(document.getElementById('deviceBars'), data.devices, ['desktop', 'tablet', 'mobile']);
+      renderBars(document.getElementById('eventBars'), data.events);
+      renderBars(document.getElementById('refBars'), data.referrers);
+
+      document.getElementById('recentBody').innerHTML = (data.recent || []).map((r) => `
+        <tr>
+          <td class="mono">${esc(new Date(r.ts).toLocaleTimeString())}</td>
+          <td class="mono">${esc(r.type)}</td>
+          <td class="mono">${esc(r.label || '—')}</td>
+          <td>${esc(r.device)}</td>
+          <td class="mono">${Number(r.depth) || 0}%</td>
+          <td class="mono">${esc(r.sid)}</td>
+        </tr>`).join('');
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errBox.textContent = '';
+      const password = document.getElementById('passInput').value;
+      const res = await fetch('/api/analytics?action=login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ password })
+      });
+      const data = await res.json();
+      if (!data.ok) {
+        errBox.textContent = data.error || 'Authentication failed';
+        return;
+      }
+      document.getElementById('passInput').value = '';
+      loadStats();
+    });
+
+    refreshBtn.addEventListener('click', loadStats);
+    logoutBtn.addEventListener('click', async () => {
+      await fetch('/api/analytics?action=logout', { method: 'POST', credentials: 'include' });
+      loadStats();
+    });
+
+    loadStats();
+  </script>
+</body>
+</html>
