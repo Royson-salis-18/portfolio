@@ -24,9 +24,11 @@ function safeEqual(a, b) {
   return crypto.timingSafeEqual(ha, hb);
 }
 
+const stripQuotes = (v) => String(v || '').trim().replace(/^["']|["']$/g, '').trim();
+
 function getSecrets() {
-  const adminSecret = process.env.ANALYTICS_ADMIN_PASSWORD || process.env.ANALYTICS_ADMIN_TOKEN || '';
-  const cookieSecret = process.env.ANALYTICS_COOKIE_SECRET || crypto.createHash('sha256').update(adminSecret || 'dev-ephemeral').digest('hex');
+  const adminSecret = stripQuotes(process.env.ANALYTICS_ADMIN_PASSWORD || process.env.ANALYTICS_ADMIN_TOKEN || '');
+  const cookieSecret = stripQuotes(process.env.ANALYTICS_COOKIE_SECRET || '') || crypto.createHash('sha256').update(adminSecret || 'dev-ephemeral').digest('hex');
   return { adminSecret, cookieSecret };
 }
 
@@ -63,8 +65,8 @@ function parseCookies(req) {
 }
 
 function getKvConfig() {
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || '';
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || '';
+  const url = stripQuotes(process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || '');
+  const token = stripQuotes(process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || '');
   return url && token ? { url: url.replace(/\/$/, ''), token } : null;
 }
 
@@ -197,66 +199,70 @@ export default async function handler(req, res) {
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   res.setHeader('X-Content-Type-Options', 'nosniff');
 
-  const { adminSecret, cookieSecret } = getSecrets();
-  const clientIp = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim();
+  try {
+    const { adminSecret, cookieSecret } = getSecrets();
+    const clientIp = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim();
 
-  if (req.method === 'POST') {
-    let body = req.body;
-    if (typeof body === 'string') {
-      try { body = JSON.parse(body); } catch { body = {}; }
-    }
-    body = body || {};
+    if (req.method === 'POST') {
+      let body = req.body;
+      if (typeof body === 'string') {
+        try { body = JSON.parse(body); } catch { body = {}; }
+      }
+      body = body || {};
 
-    // Admin login endpoint
-    if (req.query?.action === 'login') {
-      if (!adminSecret) {
-        return res.status(503).json({ ok: false, error: 'ANALYTICS_ADMIN_PASSWORD env var is not configured on the server.' });
+      // Admin login endpoint
+      if (req.query?.action === 'login') {
+        if (!adminSecret) {
+          return res.status(503).json({ ok: false, error: 'ANALYTICS_ADMIN_PASSWORD env var is not configured on the server.' });
+        }
+        const failRec = AUTH_FAILS.get(clientIp);
+        if (failRec && failRec.count >= 5 && Date.now() < failRec.until) {
+          return res.status(429).json({ ok: false, error: 'Too many failed attempts. Wait 5 minutes.' });
+        }
+        const pass = String(body.password || '');
+        if (!safeEqual(pass, adminSecret)) {
+          const nextCount = (failRec?.count || 0) + 1;
+          AUTH_FAILS.set(clientIp, { count: nextCount, until: Date.now() + 5 * 60 * 1000 });
+          return res.status(401).json({ ok: false, error: 'Invalid passphrase.' });
+        }
+        AUTH_FAILS.delete(clientIp);
+        const token = signCookie({ sub: 'owner', exp: Date.now() + 12 * 3600 * 1000 }, cookieSecret);
+        const isHttps = req.headers['x-forwarded-proto'] === 'https' || req.socket?.encrypted;
+        const secureFlag = isHttps ? '; Secure' : '';
+        res.setHeader('Set-Cookie', `rs_admin=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Strict${secureFlag}; Max-Age=43200`);
+        return res.status(200).json({ ok: true, token });
       }
-      const failRec = AUTH_FAILS.get(clientIp);
-      if (failRec && failRec.count >= 5 && Date.now() < failRec.until) {
-        return res.status(429).json({ ok: false, error: 'Too many failed attempts. Wait 5 minutes.' });
-      }
-      const pass = String(body.password || '');
-      if (!safeEqual(pass, adminSecret)) {
-        const nextCount = (failRec?.count || 0) + 1;
-        AUTH_FAILS.set(clientIp, { count: nextCount, until: Date.now() + 5 * 60 * 1000 });
-        return res.status(401).json({ ok: false, error: 'Invalid passphrase.' });
-      }
-      AUTH_FAILS.delete(clientIp);
-      const token = signCookie({ sub: 'owner', exp: Date.now() + 12 * 3600 * 1000 }, cookieSecret);
-      const isHttps = req.headers['x-forwarded-proto'] === 'https' || req.socket?.encrypted;
-      const secureFlag = isHttps ? '; Secure' : '';
-      res.setHeader('Set-Cookie', `rs_admin=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Strict${secureFlag}; Max-Age=43200`);
-      return res.status(200).json({ ok: true, token });
-    }
 
-    if (req.query?.action === 'logout') {
-      res.setHeader('Set-Cookie', 'rs_admin=; Path=/; HttpOnly; SameSite=Strict; Secure; Max-Age=0');
+      if (req.query?.action === 'logout') {
+        res.setHeader('Set-Cookie', 'rs_admin=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0');
+        return res.status(200).json({ ok: true });
+      }
+
+      // Public anonymous telemetry ingestion
+      const batch = Array.isArray(body.events) ? body.events.slice(0, 12) : (body.type ? [body] : []);
+      for (const ev of batch) {
+        if (ev && typeof ev === 'object') await recordEvent(ev);
+      }
       return res.status(200).json({ ok: true });
     }
 
-    // Public anonymous telemetry ingestion
-    const batch = Array.isArray(body.events) ? body.events.slice(0, 12) : (body.type ? [body] : []);
-    for (const ev of batch) {
-      if (ev && typeof ev === 'object') await recordEvent(ev);
+    if (req.method === 'GET') {
+      if (!adminSecret) {
+        return res.status(503).json({ ok: false, error: 'Server missing ANALYTICS_ADMIN_PASSWORD.' });
+      }
+      const cookies = parseCookies(req);
+      const bearer = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+      const authedCookie = verifyCookie(cookies.rs_admin, cookieSecret);
+      const authedBearer = bearer && (verifyCookie(bearer, cookieSecret) || safeEqual(bearer, adminSecret));
+      if (!authedCookie && !authedBearer) {
+        return res.status(401).json({ ok: false, error: 'Unauthorized' });
+      }
+      const stats = await readStats();
+      return res.status(200).json({ ok: true, ...stats });
     }
-    return res.status(200).json({ ok: true });
-  }
 
-  if (req.method === 'GET') {
-    if (!adminSecret) {
-      return res.status(503).json({ ok: false, error: 'Server missing ANALYTICS_ADMIN_PASSWORD.' });
-    }
-    const cookies = parseCookies(req);
-    const bearer = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
-    const authedCookie = verifyCookie(cookies.rs_admin, cookieSecret);
-    const authedBearer = bearer && (verifyCookie(bearer, cookieSecret) || safeEqual(bearer, adminSecret));
-    if (!authedCookie && !authedBearer) {
-      return res.status(401).json({ ok: false, error: 'Unauthorized' });
-    }
-    const stats = await readStats();
-    return res.status(200).json({ ok: true, ...stats });
+    return res.status(405).json({ ok: false, error: 'Method not allowed' });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err?.message || 'Internal server error' });
   }
-
-  return res.status(405).json({ ok: false, error: 'Method not allowed' });
 }
