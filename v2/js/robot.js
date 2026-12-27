@@ -10,8 +10,8 @@
 
     if (!T || !cv) return null;
 
-    const renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     if (T.sRGBEncoding) renderer.outputEncoding = T.sRGBEncoding;
     if (T.ACESFilmicToneMapping) {
       renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -983,7 +983,18 @@
     resize();
 
     const clock = new T.Clock();
+    function onVisibilityChange() {
+      if (!document.hidden) {
+        clock.getDelta();
+        if (!raf) raf = requestAnimationFrame(loop);
+      } else if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibilityChange);
     function loop() {
+      if (document.hidden) { raf = 0; return; }
       raf = requestAnimationFrame(loop);
       const dt = min(clock.getDelta(), 0.05);
       time += dt;
@@ -1264,6 +1275,7 @@
         window.removeEventListener('touchmove', preventScrollDuringPortal);
         window.removeEventListener('scroll', onScroll);
         window.removeEventListener('resize', updateRoamTarget);
+        document.removeEventListener('visibilitychange', onVisibilityChange);
         document.removeEventListener('click', onNavClick, true);
         renderer.dispose();
       }

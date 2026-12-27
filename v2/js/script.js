@@ -794,9 +794,9 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
   /* ---------- main renderer ---------- */
   const canvas = document.getElementById('stage');
   let renderer;
-  try { renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: false }); }
+  try { renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' }); }
   catch (e) { body.classList.add('no-gl', 'ready'); return; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
   renderer.setClearColor(0x111414, 1);
   const world = new T.Scene();
   const cam = new T.PerspectiveCamera(36, 1, 0.1, 1800);
@@ -1332,7 +1332,9 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
   let lastNow = 0;
   const tmpV = new T.Vector3();
 
+  let stageRaf = 0;
   function frame(now) {
+    if (document.hidden) { stageRaf = 0; return; }
     const time = now * 0.001;
     const max = document.documentElement.scrollHeight - innerHeight;
     let s = computeS();
@@ -1550,9 +1552,15 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
     dots.forEach((d, j) => d.classList.toggle('on', j === active));
 
     renderer.render(world, cam);
-    requestAnimationFrame(frame);
+    stageRaf = requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  stageRaf = requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !stageRaf) {
+      lastNow = performance.now();
+      stageRaf = requestAnimationFrame(frame);
+    }
+  });
 
   /* ---------- nav: highlight the section in view ---------- */
   const navLinks = [...document.querySelectorAll('.nav-links a')];
