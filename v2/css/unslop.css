@@ -1573,6 +1573,16 @@ summary:focus-visible {
     display: none !important;
   }
 
+  .mobile-brand {
+    display: grid !important;
+    place-items: center !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 !important;
+    flex: none !important;
+  }
+
   .mobile-pc-notice {
     margin: 18px 0 0;
     padding: 12px 14px;
@@ -2751,6 +2761,16 @@ summary:focus-visible {
 
   .mobile-nav > span {
     display: none !important;
+  }
+
+  .mobile-brand {
+    display: grid !important;
+    place-items: center !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 !important;
+    flex: none !important;
   }
 
   .mobile-pc-notice {
