@@ -8,7 +8,7 @@
       ? document.querySelector(options.canvas)
       : (options.canvas || document.getElementById('hoodie-bot-canvas'));
 
-    if (!T || !cv) return null;
+    if (!T || !cv || window.innerWidth <= 820) return null;
 
     const renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));

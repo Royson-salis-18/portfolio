@@ -317,7 +317,7 @@
   const htpNext = document.getElementById('htpNext');
   const htpClose = document.getElementById('htpClose');
 
-  if (tourBtn && tourBox) {
+  if (tourBtn && tourBox && window.innerWidth > 820) {
     const TOUR_STEPS = [
       {
         title: '01 · Scroll Warning',
