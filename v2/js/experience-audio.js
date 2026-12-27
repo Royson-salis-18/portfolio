@@ -1,6 +1,5 @@
-/* Desktop-only soundtrack player and scroll introduction. */
+/* Desktop-only soundtrack player and navigation toggle. */
 (() => {
-  const gate = document.getElementById('experience-gate');
   const toggle = document.getElementById('soundtrack-toggle');
   const minimizeButton = document.getElementById('soundtrack-minimize');
   const player = document.querySelector('.soundtrack-player');
@@ -24,7 +23,7 @@
   };
   syncCoverToTheme();
   new MutationObserver(syncCoverToTheme).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-  if (!gate || !toggle || !track) return;
+  if (!toggle || !track) return;
 
   minimizeButton?.addEventListener('click', () => {
     const minimized = player.classList.toggle('is-minimized');
@@ -104,19 +103,6 @@
     if (document.hidden && !track.paused) stopMusic();
   });
 
-  const closeGate = (target) => {
-    if (gate.hidden) return;
-    gate.hidden = true;
-    gate.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('intro-open');
-    startMusic();
-    if (target) {
-      document.querySelector(target)?.scrollIntoView({ behavior: 'auto', block: 'start' });
-    } else {
-      document.getElementById('top')?.setAttribute('tabindex', '-1');
-      document.getElementById('top')?.focus({ preventScroll: true });
-    }
-  };
   // Attempt immediate autoplay on load, and auto-unlock on first user gesture if browser blocks it
   startMusic();
   const unlockAutoplay = () => {
@@ -128,39 +114,6 @@
   };
   document.addEventListener('pointerdown', unlockAutoplay, true);
   document.addEventListener('keydown', unlockAutoplay, true);
-  gate.querySelector('[data-gate-tour]')?.addEventListener('click', () => {
-    closeGate();
-    requestAnimationFrame(() => {
-      if (typeof window.startPortfolioTour === 'function') window.startPortfolioTour();
-    });
-  });
-  gate.querySelector('[data-gate-start]')?.addEventListener('click', () => closeGate());
-  gate.querySelector('[data-gate-projects]')?.addEventListener('click', () => closeGate('#rca'));
-  gate.querySelector('[data-gate-sound]')?.addEventListener('click', async () => {
-    await startMusic();
-    closeGate();
-  });
-  // Show the warning gate first; the hero is only revealed after acceptance.
-  const showGate = () => {
-    if (!gate.hasAttribute('hidden')) return;
-    gate.removeAttribute('hidden');
-    gate.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('intro-open');
-    gate.querySelector('[data-gate-tour]')?.focus({ preventScroll: true });
-
-    const frame = gate.querySelector('.gate-frame');
-    if (frame && window.anime?.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      frame.style.animation = 'none';
-      window.anime.animate(frame, {
-        opacity: [0, 1],
-        translateY: [18, 0],
-        scale: [0.985, 1],
-        duration: 520,
-        ease: 'out(3)'
-      });
-    }
-  };
-  showGate();
 
   const menu = document.querySelector('.nav-rail-toggle');
   const nav = document.querySelector('.top');
