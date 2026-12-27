@@ -1,7 +1,8 @@
 import crypto from 'node:crypto';
 
 const MEMORY_STORE = globalThis.__RS_ANALYTICS_MEM__ || (globalThis.__RS_ANALYTICS_MEM__ = {
-  totals: { views: 0, sessions: new Set(), interactions: 0 },
+  totals: { views: 0, sessions: new Set(), ips: new Set(), interactions: 0, ignoredHits: 0 },
+  ignoredIps: new Set(),
   sections: {},
   events: {},
   devices: { desktop: 0, tablet: 0, mobile: 0 },
@@ -99,9 +100,28 @@ function sanitizeLabel(v, max = 48) {
   return String(v || '').replace(/[^a-zA-Z0-9_.\-/: ]/g, '').slice(0, max).trim();
 }
 
-async function recordEvent(ev) {
+function hashIp(ip, cookieSecret) {
+  return crypto.createHmac('sha256', cookieSecret).update(String(ip || 'unknown')).digest('hex').slice(0, 12);
+}
+
+async function isIpIgnored(ipHash) {
+  const kv = getKvConfig();
+  if (kv) {
+    const r = await kvCmd(kv, ['SISMEMBER', 'rs:a:ignored_ips', ipHash]);
+    return Number(r.result) === 1;
+  }
+  return MEMORY_STORE.ignoredIps.has(ipHash);
+}
+
+async function recordEvent(ev, ipHash) {
   const type = ALLOWED_EVENTS.has(ev.type) ? ev.type : null;
   if (!type) return;
+  if (await isIpIgnored(ipHash)) {
+    const kv = getKvConfig();
+    if (kv) await kvCmd(kv, ['INCR', 'rs:a:ignored_hits']);
+    else MEMORY_STORE.totals.ignoredHits += 1;
+    return;
+  }
   const label = sanitizeLabel(ev.label || 'none', 48);
   const sid = sanitizeLabel(ev.sid || 'anon', 32);
   const device = ['desktop', 'tablet', 'mobile'].includes(ev.device) ? ev.device : 'desktop';
@@ -111,6 +131,7 @@ async function recordEvent(ev) {
   const kv = getKvConfig();
   if (kv) {
     const tasks = [];
+    tasks.push(kvCmd(kv, ['PFADD', 'rs:a:ips', ipHash]));
     if (type === 'pageview') {
       tasks.push(kvCmd(kv, ['INCR', 'rs:a:views']));
       tasks.push(kvCmd(kv, ['PFADD', 'rs:a:sessions', sid]));
@@ -125,7 +146,7 @@ async function recordEvent(ev) {
       tasks.push(kvCmd(kv, ['INCR', 'rs:a:interactions']));
       tasks.push(kvCmd(kv, ['HINCRBY', 'rs:a:events', `${type}:${label}`, 1]));
     }
-    const item = JSON.stringify({ ts: new Date().toISOString(), type, label, device, depth, sid: sid.slice(0, 8) });
+    const item = JSON.stringify({ ts: new Date().toISOString(), type, label, device, depth, sid: sid.slice(0, 8), ip: ipHash.slice(0, 8) });
     tasks.push(kvCmd(kv, ['LPUSH', 'rs:a:recent', item]));
     tasks.push(kvCmd(kv, ['LTRIM', 'rs:a:recent', 0, 49]));
     await Promise.all(tasks);
@@ -133,6 +154,7 @@ async function recordEvent(ev) {
   }
 
   // In-memory fallback when KV env vars are not yet configured
+  MEMORY_STORE.totals.ips.add(ipHash);
   if (type === 'pageview') {
     MEMORY_STORE.totals.views += 1;
     MEMORY_STORE.totals.sessions.add(sid);
@@ -148,7 +170,7 @@ async function recordEvent(ev) {
     const key = `${type}:${label}`;
     MEMORY_STORE.events[key] = (MEMORY_STORE.events[key] || 0) + 1;
   }
-  MEMORY_STORE.recent.unshift({ ts: new Date().toISOString(), type, label, device, depth, sid: sid.slice(0, 8) });
+  MEMORY_STORE.recent.unshift({ ts: new Date().toISOString(), type, label, device, depth, sid: sid.slice(0, 8), ip: ipHash.slice(0, 8) });
   if (MEMORY_STORE.recent.length > 50) MEMORY_STORE.recent.length = 50;
 }
 
@@ -161,13 +183,16 @@ function arrToObj(arr) {
   return out;
 }
 
-async function readStats() {
+async function readStats(currentIpHash) {
   const kv = getKvConfig();
   if (kv) {
-    const [viewsR, sessR, interR, secR, evR, devR, refR, scrR, recR] = await Promise.all([
+    const [viewsR, sessR, ipsR, interR, ignR, isIgnR, secR, evR, devR, refR, scrR, recR] = await Promise.all([
       kvCmd(kv, ['GET', 'rs:a:views']),
       kvCmd(kv, ['PFCOUNT', 'rs:a:sessions']),
+      kvCmd(kv, ['PFCOUNT', 'rs:a:ips']),
       kvCmd(kv, ['GET', 'rs:a:interactions']),
+      kvCmd(kv, ['GET', 'rs:a:ignored_hits']),
+      kvCmd(kv, ['SISMEMBER', 'rs:a:ignored_ips', currentIpHash]),
       kvCmd(kv, ['HGETALL', 'rs:a:sections']),
       kvCmd(kv, ['HGETALL', 'rs:a:events']),
       kvCmd(kv, ['HGETALL', 'rs:a:devices']),
@@ -177,10 +202,13 @@ async function readStats() {
     ]);
     return {
       storage: 'kv',
+      ownerIp: { hash: currentIpHash.slice(0, 8), ignored: Number(isIgnR.result) === 1 },
       totals: {
         views: Number(viewsR.result) || 0,
         uniqueSessions: Number(sessR.result) || 0,
-        interactions: Number(interR.result) || 0
+        uniqueIps: Number(ipsR.result) || 0,
+        interactions: Number(interR.result) || 0,
+        ignoredHits: Number(ignR.result) || 0
       },
       sections: arrToObj(secR.result),
       events: arrToObj(evR.result),
@@ -192,10 +220,13 @@ async function readStats() {
   }
   return {
     storage: 'memory-ephemeral',
+    ownerIp: { hash: currentIpHash.slice(0, 8), ignored: MEMORY_STORE.ignoredIps.has(currentIpHash) },
     totals: {
       views: MEMORY_STORE.totals.views,
       uniqueSessions: MEMORY_STORE.totals.sessions.size,
-      interactions: MEMORY_STORE.totals.interactions
+      uniqueIps: MEMORY_STORE.totals.ips.size,
+      interactions: MEMORY_STORE.totals.interactions,
+      ignoredHits: MEMORY_STORE.totals.ignoredHits
     },
     sections: MEMORY_STORE.sections,
     events: MEMORY_STORE.events,
@@ -214,6 +245,13 @@ export default async function handler(req, res) {
   try {
     const { adminSecret, cookieSecret } = getSecrets();
     const clientIp = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim();
+    const ipHash = hashIp(clientIp, cookieSecret);
+    const isAuthed = () => {
+      if (!adminSecret) return false;
+      const cookies = parseCookies(req);
+      const bearer = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+      return Boolean(verifyCookie(cookies.rs_admin, cookieSecret) || (bearer && (verifyCookie(bearer, cookieSecret) || safeEqual(bearer, adminSecret))));
+    };
 
     if (req.method === 'POST') {
       const rawLen = Number(req.headers['content-length'] || 0);
@@ -255,6 +293,33 @@ export default async function handler(req, res) {
         return res.status(200).json({ ok: true });
       }
 
+      if (req.query?.action === 'toggle-ignore-ip') {
+        if (!isAuthed()) return res.status(401).json({ ok: false, error: 'Unauthorized' });
+        const currentlyIgnored = await isIpIgnored(ipHash);
+        const kv = getKvConfig();
+        if (kv) {
+          await kvCmd(kv, [currentlyIgnored ? 'SREM' : 'SADD', 'rs:a:ignored_ips', ipHash]);
+        } else {
+          if (currentlyIgnored) MEMORY_STORE.ignoredIps.delete(ipHash);
+          else MEMORY_STORE.ignoredIps.add(ipHash);
+        }
+        return res.status(200).json({ ok: true, ignored: !currentlyIgnored });
+      }
+
+      if (req.query?.action === 'reset') {
+        if (!isAuthed()) return res.status(401).json({ ok: false, error: 'Unauthorized' });
+        const kv = getKvConfig();
+        if (kv) {
+          await kvCmd(kv, ['DEL', 'rs:a:views', 'rs:a:sessions', 'rs:a:ips', 'rs:a:interactions', 'rs:a:ignored_hits', 'rs:a:sections', 'rs:a:events', 'rs:a:devices', 'rs:a:referrers', 'rs:a:scroll', 'rs:a:recent']);
+        } else {
+          MEMORY_STORE.totals = { views: 0, sessions: new Set(), ips: new Set(), interactions: 0, ignoredHits: 0 };
+          MEMORY_STORE.sections = {}; MEMORY_STORE.events = {}; MEMORY_STORE.devices = { desktop: 0, tablet: 0, mobile: 0 };
+          MEMORY_STORE.referrers = {}; MEMORY_STORE.scrollBuckets = { '0-25%': 0, '26-50%': 0, '51-75%': 0, '76-100%': 0 };
+          MEMORY_STORE.recent = [];
+        }
+        return res.status(200).json({ ok: true });
+      }
+
       // Same-site origin check + rate limiting for public telemetry ingestion
       const origin = String(req.headers.origin || '');
       const host = String(req.headers.host || '');
@@ -268,7 +333,7 @@ export default async function handler(req, res) {
       // Public anonymous telemetry ingestion
       const batch = Array.isArray(body.events) ? body.events.slice(0, 12) : (body.type ? [body] : []);
       for (const ev of batch) {
-        if (ev && typeof ev === 'object') await recordEvent(ev);
+        if (ev && typeof ev === 'object') await recordEvent(ev, ipHash);
       }
       return res.status(200).json({ ok: true });
     }
@@ -277,14 +342,10 @@ export default async function handler(req, res) {
       if (!adminSecret) {
         return res.status(503).json({ ok: false, error: 'Server missing ANALYTICS_ADMIN_PASSWORD.' });
       }
-      const cookies = parseCookies(req);
-      const bearer = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
-      const authedCookie = verifyCookie(cookies.rs_admin, cookieSecret);
-      const authedBearer = bearer && (verifyCookie(bearer, cookieSecret) || safeEqual(bearer, adminSecret));
-      if (!authedCookie && !authedBearer) {
+      if (!isAuthed()) {
         return res.status(401).json({ ok: false, error: 'Unauthorized' });
       }
-      const stats = await readStats();
+      const stats = await readStats(ipHash);
       return res.status(200).json({ ok: true, ...stats });
     }
 

@@ -226,6 +226,8 @@
       </div>
       <div class="nav-pills">
         <span class="status-pill mono" id="storeBadge" hidden><span class="status-dot"></span><span id="storeText">ONLINE</span></span>
+        <button class="btn ghost" id="ignoreIpBtn" hidden>Ignore My IP</button>
+        <button class="btn ghost" id="resetBtn" hidden>Reset Data</button>
         <a class="btn ghost" href="/">← Portfolio</a>
         <button class="btn ghost" id="refreshBtn" hidden>Refresh</button>
         <button class="btn" id="logoutBtn" hidden>Lock Session</button>
@@ -252,9 +254,9 @@
           <div class="kpi-sub mono">Total landing impressions</div>
         </div>
         <div class="card">
-          <div class="kpi-top"><span class="kicker mono">Unique Visitors</span><svg class="spark" viewBox="0 0 110 38"><polyline fill="none" stroke="#38bdf8" stroke-width="2" points="2,30 22,25 42,26 60,16 80,14 96,9 108,8"/></svg></div>
+          <div class="kpi-top"><span class="kicker mono">Unique IPs / Sessions</span><svg class="spark" viewBox="0 0 110 38"><polyline fill="none" stroke="#38bdf8" stroke-width="2" points="2,30 22,25 42,26 60,16 80,14 96,9 108,8"/></svg></div>
           <div class="kpi-val" id="kSessions">0</div>
-          <div class="kpi-sub mono">HyperLogLog distinct sessions</div>
+          <div class="kpi-sub mono" id="kIpsSub">0 unique IPs · 0 ignored</div>
         </div>
         <div class="card">
           <div class="kpi-top"><span class="kicker mono">Interactions</span><svg class="spark" viewBox="0 0 110 38"><polyline fill="none" stroke="#34d399" stroke-width="2" points="2,34 24,29 44,20 64,22 84,12 108,5"/></svg></div>
@@ -311,7 +313,7 @@
         </div>
         <div style="overflow-x:auto;">
           <table>
-            <thead><tr><th>TIME</th><th>EVENT</th><th>TARGET</th><th>DEVICE</th><th>SCROLL</th><th>SESSION</th></tr></thead>
+            <thead><tr><th>TIME</th><th>EVENT</th><th>TARGET</th><th>DEVICE</th><th>SCROLL</th><th>IP HASH / SESSION</th></tr></thead>
             <tbody id="recentBody"></tbody>
           </table>
         </div>
@@ -327,6 +329,8 @@
     const logoutBtn = document.getElementById('logoutBtn');
     const storeBadge = document.getElementById('storeBadge');
     const storeText = document.getElementById('storeText');
+    const ignoreIpBtn = document.getElementById('ignoreIpBtn');
+    const resetBtn = document.getElementById('resetBtn');
     let memToken = '';
     let lastRecent = [];
     let activeFilter = 'all';
@@ -389,7 +393,7 @@
           <td class="mono">${esc(r.label || '—')}</td>
           <td>${esc(r.device)}</td>
           <td class="mono">${Number(r.depth) || 0}%</td>
-          <td class="mono">${esc(r.sid)}</td>
+          <td class="mono">${esc(r.ip || '—')} / ${esc(r.sid)}</td>
         </tr>`).join('') || '<tr><td colspan="6" style="color:var(--mut);">No matching events yet.</td></tr>';
     }
 
@@ -403,6 +407,8 @@
           refreshBtn.hidden = true;
           logoutBtn.hidden = true;
           storeBadge.hidden = true;
+          ignoreIpBtn.hidden = true;
+          resetBtn.hidden = true;
           return;
         }
         const text = await res.text();
@@ -420,14 +426,20 @@
         refreshBtn.hidden = false;
         logoutBtn.hidden = false;
         storeBadge.hidden = false;
+        ignoreIpBtn.hidden = false;
+        resetBtn.hidden = false;
         storeText.textContent = data.storage === 'kv' ? 'UPSTASH KV LIVE' : 'MEMORY STORE';
+        const ipIgn = data.ownerIp?.ignored;
+        ignoreIpBtn.textContent = ipIgn ? `My IP Ignored (${data.ownerIp?.hash || ''})` : `Ignore My IP (${data.ownerIp?.hash || ''})`;
+        ignoreIpBtn.style.borderColor = ipIgn ? 'var(--ok)' : 'var(--line)';
+        ignoreIpBtn.style.color = ipIgn ? 'var(--ok)' : 'var(--txt)';
 
         const views = Math.max(1, data.totals.views || 0);
-        const deepCount = (data.sections?.experience || 0) + (data.sections?.footer || 0);
         const deepPct = data.totals.views ? Math.min(100, Math.round(((data.sections?.experience || 0) / views) * 100)) : 0;
 
         document.getElementById('kViews').textContent = data.totals.views || 0;
-        document.getElementById('kSessions').textContent = data.totals.uniqueSessions || 0;
+        document.getElementById('kSessions').textContent = `${data.totals.uniqueIps || 0} / ${data.totals.uniqueSessions || 0}`;
+        document.getElementById('kIpsSub').textContent = `${data.totals.uniqueIps || 0} unique IPs · ${data.totals.ignoredHits || 0} self-hits ignored`;
         document.getElementById('kInter').textContent = data.totals.interactions || 0;
         document.getElementById('kDeepRate').textContent = `${deepPct}%`;
 
@@ -503,6 +515,17 @@
     });
 
     refreshBtn.addEventListener('click', loadStats);
+    ignoreIpBtn.addEventListener('click', async () => {
+      const headers = memToken ? { Authorization: `Bearer ${memToken}` } : {};
+      await fetch('/api/analytics?action=toggle-ignore-ip', { method: 'POST', credentials: 'include', headers });
+      loadStats();
+    });
+    resetBtn.addEventListener('click', async () => {
+      if (!confirm('Reset all recorded analytics counters and activity feed?')) return;
+      const headers = memToken ? { Authorization: `Bearer ${memToken}` } : {};
+      await fetch('/api/analytics?action=reset', { method: 'POST', credentials: 'include', headers });
+      loadStats();
+    });
     logoutBtn.addEventListener('click', async () => {
       memToken = '';
       await fetch('/api/analytics?action=logout', { method: 'POST', credentials: 'include' });
