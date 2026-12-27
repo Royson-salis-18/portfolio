@@ -693,11 +693,6 @@
       clearTimeout(heroSlapTimer);
       clearTimeout(heroBubbleTimer);
       if (lastSectionId !== 'top' || finale) return;
-      heroBubbleTimer = setTimeout(() => {
-        if (lastSectionId === 'top' && !finale && !portalBusy && window.scrollY < window.innerHeight * 0.35 && tourStep < 0) {
-          speak('Psst... wanna see some Will Smith action? Click me! 👋💥', { tag: 'RS-BOT // HERO', duration: 9000 });
-        }
-      }, 1400);
       if (!heroInitialSlapped) {
         heroSlapTimer = setTimeout(() => {
           if (lastSectionId === 'top' && !finale && !portalBusy && window.scrollY < window.innerHeight * 0.35 && tourStep < 0) {
