@@ -534,7 +534,7 @@ const XR = (() => {
   const hexRgb = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
   const view = (cv, M0, o = {}) => {
     const GL = o.glow ?? 1, g = cv.getContext('2d'), acc = hexRgb(o.acc || '#ff5a36'), RM = matchMedia('(prefers-reduced-motion:reduce)').matches, R = M0.r || 3, ctr = M0.ctr || [0, 0, 0], parts = M0.parts;
-    let W = 1, H = 1, dpr = 1, yaw = M0.cam.yaw, pit = M0.cam.pit, ex = o.explode || 0, exT = ex, hoverEx = 0, hl = -1, drag = false, moved = 0, lx = 0, ly = 0, run = false, raf = 0, last = 0, t = 0, cx = 0, cy = 0, U = 1, tags = [], fitX = 0, fitY = 0, fitU = 1, fitClock = 0;
+    let W = 1, H = 1, dpr = 1, yaw = M0.cam.yaw, pit = M0.cam.pit, yawT = yaw, pitT = pit, vy = 0, vp = 0, ex = o.explode || 0, exT = ex, hoverEx = 0, hl = -1, drag = false, moved = 0, lx = 0, ly = 0, run = false, raf = 0, last = 0, t = 0, cx = 0, cy = 0, U = 1, tags = [], fitX = 0, fitY = 0, fitU = 1, fitClock = 0;
     const smooth = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x) };
     const fitModel = () => { let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity; const c = Math.cos(yaw), s = Math.sin(yaw), cp = Math.cos(pit), sp = Math.sin(pit), perspective = R * 3.4; for (const part of parts) for (const seg of part.s || []) { for (let j = 0; j < 6; j += 3) { const x = seg[j] + (part.e?.[0] || 0) * ex - ctr[0], y = seg[j + 1] + (part.e?.[1] || 0) * ex - ctr[1], z = seg[j + 2] + (part.e?.[2] || 0) * ex - ctr[2], x1 = x * c + z * s, z1 = -x * s + z * c, y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp, k = perspective / (perspective - z2), px = x1 * k, py = -y2 * k; if (Number.isFinite(px) && Number.isFinite(py)) { minX = Math.min(minX, px); maxX = Math.max(maxX, px); minY = Math.min(minY, py); maxY = Math.max(maxY, py) } } } if (!Number.isFinite(minX)) return; const spanX = Math.max(.1, maxX - minX), spanY = Math.max(.1, maxY - minY); fitU = Math.min(W * .78 / spanX, H * .58 / spanY); fitU = Math.max(1, Math.min(fitU, Math.min(W, H) * .3)); fitX = -(minX + maxX) * .5 * fitU; fitY = -(minY + maxY) * .5 * fitU };
     const size = () => { dpr = Math.min(o.dpr || 2, devicePixelRatio || 1); const b = cv.getBoundingClientRect(); W = b.width || 300; H = b.height || 200; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0); fitModel() };
@@ -548,13 +548,24 @@ const XR = (() => {
     };
     const polyAt = (pts, u) => { let L = 0; const ls = []; for (let i = 0; i < pts.length - 1; i++) { const d = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1], pts[i + 1][2] - pts[i][2]); ls.push(d); L += d } let q = u * L; for (let i = 0; i < ls.length; i++) { if (q <= ls[i] || i === ls.length - 1) return lp(pts[i], pts[i + 1], Math.min(1, q / (ls[i] || 1))); q -= ls[i] } return pts[0] };
     const frame = ms => {
-      if (!run) return; raf = requestAnimationFrame(frame); const dt = Math.min(.05, (ms - last) / 1000 || .016); last = ms; if (!RM) t += dt; if (!drag && !RM) yaw += (o.spin ?? .12) * dt; const targetEx = Math.max(exT, hoverEx); ex += (targetEx - ex) * .09; if (ms - fitClock > 160) { fitModel(); fitClock = ms }
+      if (!run) return; raf = requestAnimationFrame(frame); const dt = Math.min(.05, (ms - last) / 1000 || .016); last = ms; if (!RM) t += dt;
+      if (!drag && !RM) {
+        yawT += (o.spin ?? .12) * dt + vy;
+        pitT = Math.max(-.2, Math.min(1.25, pitT + vp));
+        const dec = Math.exp(-dt * 6.5);
+        vy *= dec; vp *= dec;
+      }
+      const rotK = 1 - Math.exp(-dt * 12);
+      yaw += (yawT - yaw) * rotK;
+      pit += (pitT - pit) * rotK;
+      const targetEx = Math.max(exT, hoverEx); ex += (targetEx - ex) * (1 - Math.exp(-dt * 5.5));
+      if (ms - fitClock > 160) { fitModel(); fitClock = ms }
       cx = W * .5 + fitX; cy = H * (o.cy ?? .52) + fitY; U = fitU * (o.zoom || 1); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H);
-      const hg = g.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * .62); hg.addColorStop(0, col(acc, .2 * GL)); hg.addColorStop(.5, col(acc, .06 * GL)); hg.addColorStop(1, col(acc, 0)); g.fillStyle = hg; g.fillRect(0, 0, W, H);
+      const hg = g.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * .62); hg.addColorStop(0, col(acc, .2 * GL)); hg.addColorStop(.5, col(acc, .06 * GL)); hg.addColorStop(1, col(acc, 0)); g.fillStyle = hg; if (o.wash !== false) g.fillRect(0, 0, W, H);
       g.globalCompositeOperation = 'lighter'; g.lineCap = 'round'; g.lineJoin = 'round';
       const fy = (M0.floor ?? 0);[.5, .8, 1.05].forEach((k, i) => { g.beginPath(); for (let j = 0; j <= 72; j++) { const a = j / 72 * T, p = prj(ctr[0] + Math.cos(a) * R * k, fy - .05 - ex * .2, ctr[2] + Math.sin(a) * R * k); j ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]) } g.lineWidth = .8; g.strokeStyle = col(WH, .1 - i * .025); g.stroke() });
       g.beginPath(); for (let j = 0; j < 24; j++) { const a = j / 24 * T + t * .05, p = prj(ctr[0] + Math.cos(a) * R * 1.05, fy - .05 - ex * .2, ctr[2] + Math.sin(a) * R * 1.05), q = prj(ctr[0] + Math.cos(a) * R * 1.14, fy - .05 - ex * .2, ctr[2] + Math.sin(a) * R * 1.14); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]) } g.lineWidth = 1; g.strokeStyle = col(WH, .18); g.stroke();
-      const dim = hl >= 0; parts.forEach((p, i) => { const climbing = p.n === 'Hunter climbing the rank stairs', cycle = t % 14, progress = cycle < 9 ? smooth(cycle / 9) : 1, fade = climbing && cycle > 11 ? 1 - smooth((cycle - 11) / 3) : 1, off = [p.e[0] * ex + (climbing ? progress * 1.95 : 0), p.e[1] * ex + (climbing ? progress * 1.02 + Math.sin(t * 7) * .035 : 0), p.e[2] * ex], on = !dim || hl === i; draw(p.s, off, p.c || hl === i ? acc : WH, (on ? 1 : .28) * fade, hl === i ? 1.35 : 1) });
+      const dim = hl >= 0; parts.forEach((p, i) => { const climbing = p.n === 'Hunter climbing the rank stairs', cycle = t % 14, progress = cycle < 9 ? smooth(cycle / 9) : 1, fade = climbing && cycle > 11 ? 1 - smooth((cycle - 11) / 3) : 1, off = [p.e[0] * ex + (climbing ? progress * 1.95 : 0), p.e[1] * ex + (climbing ? progress * 1.02 + Math.sin(t * 7) * .035 : 0), p.e[2] * ex], on = !dim || hl === i; draw(p.s, off, p.c || hl === i ? acc : WH, (on ? 1 : .28) * fade * (o.bright || 1), hl === i ? 1.35 : 1) });
       (M0.flows || []).forEach(f => { for (let k = 0; k < f.n; k++) { const u = ((t * f.sp + k / f.n) % 1); for (let q = 0; q < 6; q++) { const uu = ((u - q * .012) + 1) % 1, p = polyAt(f.pts, uu), s = prj(p[0], p[1] + ex * .15, p[2]); g.fillStyle = col(f.c ? acc : WH, (1 - q / 6) * .7, q ? 0 : .5); g.beginPath(); g.arc(s[0], s[1], q ? 1.6 - q * .15 : 2.4, 0, T); g.fill() } const p = polyAt(f.pts, u), s = prj(p[0], p[1] + ex * .15, p[2]), gr = g.createRadialGradient(s[0], s[1], 0, s[0], s[1], 9); gr.addColorStop(0, col(f.c ? acc : WH, .5 * GL)); gr.addColorStop(1, col(f.c ? acc : WH, 0)); g.fillStyle = gr; g.fillRect(s[0] - 9, s[1] - 9, 18, 18) } });
       (M0.rings || []).forEach(r => { for (let k = 0; k < 3; k++) { const u = ((t / r.per) + k / 3) % 1, rad = r.r0 + (r.r1 - r.r0) * u; g.beginPath(); for (let j = 0; j <= 48; j++) { const a = j / 48 * T, q = mp(r.ax, r.c[0], r.c[1] + ex * .15, r.c[2], Math.cos(a) * rad, 0, Math.sin(a) * rad), s = prj(q[0], q[1], q[2]); j ? g.lineTo(s[0], s[1]) : g.moveTo(s[0], s[1]) } g.lineWidth = 2.4; g.strokeStyle = col(acc, (1 - u) * .18 * GL); g.stroke(); g.lineWidth = 1; g.strokeStyle = col(acc, (1 - u) * .85, .2); g.stroke() } });
       g.globalCompositeOperation = 'source-over'; tags = [];
@@ -562,7 +573,7 @@ const XR = (() => {
     };
     const start = () => { if (run) return; run = true; last = performance.now(); raf = requestAnimationFrame(frame) }, stop = () => { run = false; cancelAnimationFrame(raf) };
     size(); const ro = new ResizeObserver(() => size()); ro.observe(cv);
-    if (o.interactive) { cv.style.touchAction = 'none'; cv.addEventListener('pointerdown', e => { drag = true; moved = 0; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId) }); cv.addEventListener('pointermove', e => { if (!drag) return; moved += Math.abs(e.clientX - lx) + Math.abs(e.clientY - ly); yaw += (e.clientX - lx) * .01; pit = Math.max(-.2, Math.min(1.25, pit + (e.clientY - ly) * .008)); fitModel(); lx = e.clientX; ly = e.clientY }); cv.addEventListener('pointerup', e => { drag = false; if (moved < 5 && o.onPick) { const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, h = tags.find(q => Math.hypot(q[0] - x, q[1] - y) < 13); o.onPick(h ? h[2] : -1) } }) }
+    if (o.interactive) { cv.style.touchAction = 'none'; cv.addEventListener('pointerdown', e => { drag = true; moved = 0; vy = 0; vp = 0; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId) }); cv.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - lx, dy = e.clientY - ly; moved += Math.abs(dx) + Math.abs(dy); vy = dx * .009; vp = dy * .007; yawT += vy; pitT = Math.max(-.2, Math.min(1.25, pitT + vp)); fitModel(); lx = e.clientX; ly = e.clientY }); cv.addEventListener('pointerup', e => { drag = false; if (moved < 5 && o.onPick) { const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, h = tags.find(q => Math.hypot(q[0] - x, q[1] - y) < 13); o.onPick(h ? h[2] : -1) } }) }
     return { start, stop, destroy: () => { stop(); ro.disconnect() }, explode: v => { exT = v }, hl: i => { hl = i }, resize: size, get ex() { return exT }, parts }
   };
   return { M, view }
@@ -1341,10 +1352,10 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
     const max = document.documentElement.scrollHeight - innerHeight;
     let s = computeS();
 
+    const dt = lastNow ? Math.min(0.05, (now - lastNow) / 1000) : 0.016;
     if (playing) {
       if (Math.abs(scrollY - filmY) > 14) { setPlaying(false); }
       else {
-        const dt = lastNow ? Math.min(0.05, (now - lastNow) / 1000) : 0;
         filmY = Math.min(max, filmY + filmSpeed(s) * dt);
         window.scrollTo(0, filmY);
         if (filmY >= max - 1) setPlaying(false);
@@ -1353,14 +1364,16 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
     }
     lastNow = now;
 
-    // Camera eases between the keys on either side of s
+    // Camera eases between the keys on either side of s (frame-rate independent)
     const f = clamp(s - 0.5, 0, N - 1);
     const i = Math.min(N - 2, Math.floor(f));
     const t = smooth(f - i);
     const a = camKeys[i], b = camKeys[i + 1];
-    camP.lerp(tmpV.lerpVectors(a.p, b.p, t), 0.085);
-    camL.lerp(new T.Vector3().lerpVectors(a.l, b.l, t), 0.085);
-    pmx += (mx - pmx) * 0.05; pmy += (my - pmy) * 0.05;
+    const camEase = 1 - Math.exp(-dt * 5.8);
+    const ptrEase = 1 - Math.exp(-dt * 3.5);
+    camP.lerp(tmpV.lerpVectors(a.p, b.p, t), camEase);
+    camL.lerp(tmpV.lerpVectors(a.l, b.l, t), camEase);
+    pmx += (mx - pmx) * ptrEase; pmy += (my - pmy) * ptrEase;
     cam.position.set(camP.x + pmx * 0.35, camP.y - pmy * 0.2, camP.z);
     cam.lookAt(camL);
 
@@ -1368,10 +1381,12 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
     let hit = null, bestBld = 0;
     activeAsm = null;
     if (pointerMoved) hoverA = null;
+    const exEase = 1 - Math.exp(-dt * 4.0);
+    const manEase = 1 - Math.exp(-dt * 5.0);
     assemblies.forEach(A => {
       const d = Math.abs(s - (A.scene + 0.5));
       const exTarget = smooth(clamp((d - 0.16) / 0.94, 0, 1));
-      A.ex += (exTarget - A.ex) * 0.055;
+      A.ex += (exTarget - A.ex) * exEase;
       const bld = 1 - exTarget;
       A.bld = bld;
       if (bld > bestBld) { bestBld = bld; activeAsm = A; }
@@ -1380,7 +1395,7 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
 
       A.group.rotation.y = (A.userRotY || 0);
       A.group.rotation.x = (A.userRotX || 0);
-      A.manualEx += (A.manualTarget - A.manualEx) * 0.07;
+      A.manualEx += (A.manualTarget - A.manualEx) * manEase;
       const exScale = Math.max(A.ex, A.manualEx) * 1.85;
       const visFade = smooth(clamp(1 - (d - 0.72) / 0.52, 0, 1));
       const activeIdx = (hoverA === A && hoverPt && hoverPt.key === A.key) ? hoverPt.idx : (A.chipHover ? A.chipIdx : A.selectedIdx);
@@ -1553,6 +1568,7 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
     const active = Math.min(N - 1, Math.floor(s));
     dots.forEach((d, j) => d.classList.toggle('on', j === active));
 
+    window.sheetFrame?.(activeAsm, cam, world, dt);
     renderer.render(world, cam);
     stageRaf = requestAnimationFrame(frame);
   }
@@ -1693,7 +1709,7 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
   const md = document.getElementById('md'), mp = document.getElementById('mp');
   if (!md || !mp) return;
   const COL = { map: '#ff5a36', aris: '#ff5a36', armor: '#ff5a36', nutri: '#ff5a36', saas: '#ff5a36', resume: '#ff5a36', doc: '#ff5a36', fund: '#ff5a36', solo: '#ff5a36', pie: '#ff5a36' };
-  const NAME = { map: 'Microservice Mapper', aris: 'ARIS', armor: 'ARMOR', nutri: 'NutriTech', saas: 'SaaS Suite', resume: 'Resume Checker', doc: 'DocChat', fund: 'MITE Fundraiser', solo: 'Solo Leveling', pie: 'PIE-auto' };
+  const NAME = { map: 'Microservice Mapper', aris: 'ARIS', armor: 'ARMOR', nutri: 'NutriTech', saas: 'SaaS Suite', resume: 'Resume Checker', doc: 'DocChat', fund: 'MITE Fundraiser', solo: 'Solo Leveling', pie: 'PIE-auto', rover: 'Trash-Collecting Rover', gesture: 'Hand-Gesture PC Control', watch: 'ESP8266 Wristwatch' };
   let xv = null, opener = null;
 
   function close() {
@@ -1763,6 +1779,8 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
     const inspTitle = document.getElementById('pm-insp-title');
     const inspBody = document.getElementById('pm-insp-body');
     const list = document.getElementById('pm-list');
+    const insp = document.getElementById('pm-inspector');
+    mp.querySelector('.ma').insertBefore(insp, mp.querySelector('.ma-bar'));
     M.parts.forEach((q, i) => {
       const li = document.createElement('li');
       li.tabIndex = 0; li.dataset.i = i;
@@ -1772,11 +1790,12 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
     });
     const hl = i => {
       if (xv) xv.hl(i);
+      insp.classList.toggle('active', i >= 0);
       [...list.children].forEach((l, k) => l.classList.toggle('on', k === i));
       if (i >= 0 && M.parts[i]) {
         const q = M.parts[i];
         inspTitle.textContent = String(i + 1).padStart(2, '0') + ' · ' + q.n;
-        inspBody.textContent = q.d || q.desc || 'Active subsystem in ' + NAME[key] + '. Click or drag on the 3D plate to inspect connections.';
+        inspBody.textContent = q.x || q.d || q.desc || 'Active subsystem in ' + NAME[key] + '. Click or drag on the 3D plate to inspect connections.';
       } else {
         inspTitle.textContent = 'Hover or tap any part (' + M.parts.length + ' total)';
         inspBody.textContent = 'Highlight a numbered node on the 3D model or pick a part below to inspect its role in the system.';
@@ -1791,8 +1810,10 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
     mp.querySelector('.mx').onclick = close;
 
     const cv = document.getElementById('pm-3d');
-    xv = XR.view(cv, M, { acc, glow: .4, interactive: true, tags: true, spin: .1, dpr: 2, onPick: hl });
+    xv = XR.view(cv, M, { acc, glow: .4, wash: false, bright: 1.8, interactive: true, tags: true, spin: 0, dpr: 2, onPick: hl });
     xv.start();
+    const firstHot = M.parts.findIndex(p => p.c);
+    hl(firstHot >= 0 ? firstHot : 0);
 
     let ex = 0;
     const xb = document.getElementById('pm-xb');
