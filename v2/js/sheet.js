@@ -26,6 +26,23 @@
   const min = document.getElementById('soundtrack-minimize');
   addEventListener('load', () => { if (min && min.getAttribute('aria-expanded') !== 'false') min.click(); });
 
+  // Per-model framing profiles tailored to each 3D assembly's bounding span & side (left/right)
+  const MODEL_FRAME = {
+    map:     { zoom: 0.72, shift:  0.05 }, // right: microservice cluster + tall server rack
+    aris:    { zoom: 0.68, shift: -0.02 }, // left:  enclosure + mast + rain gauge
+    armor:   { zoom: 0.66, shift:  0.03 }, // right: wide perimeter ring + separated rider
+    nutri:   { zoom: 0.74, shift: -0.01 }, // left:  chamber + sensors
+    pie:     { zoom: 0.78, shift:  0.04 }, // right: compact controlled-env chamber
+    resume:  { zoom: 0.68, shift:  0.02 }, // left:  funnel + PDF stack + ranked star
+    doc:     { zoom: 0.76, shift:  0.04 }, // right: RAG cube + chat display
+    fund:    { zoom: 0.76, shift: -0.01 }, // left:  fundraiser platform
+    solo:    { zoom: 0.72, shift:  0.05 }, // right: rank stairs + hunter
+    rover:   { zoom: 0.64, shift:  0.03 }, // left:  wide tracked rover + extended 6-DOF arm
+    saas:    { zoom: 0.70, shift:  0.02 }, // right: multi-node SaaS suite (already offset in script.js)
+    gesture: { zoom: 0.74, shift:  0.00 }, // left:  hand wireframe + display
+    watch:   { zoom: 0.82, shift:  0.04 }, // right: compact ESP8266 wristwatch
+  };
+
   let key = null, items = [], zoom = 1, shift = 0, lastZoom = -1, lastShift = -9, lastW = 0, lastH = 0;
   const build = (A, sec) => {
     items.forEach(it => { it.g.remove(); it.b.remove(); });
@@ -76,15 +93,16 @@
     // Smoothly blend camera pull & horizontal offset by A.bld (0..1) so transitions between projects never kick back
     const wide = !!sec && innerWidth >= 960, left = wide && sec.classList.contains('left');
     const bld = wide ? Math.max(0, Math.min(1, A.bld || 0)) : 0;
-    const tZoom = 1 + ((left ? 0.68 : 0.70) - 1) * bld;
-    const tShift = (left ? 0.10 : 0.04) * bld;
+    const prof = (A && MODEL_FRAME[A.key]) || { zoom: 0.72, shift: left ? 0.00 : 0.04 };
+    const tZoom = 1 + (prof.zoom - 1) * bld;
+    const tShift = prof.shift * bld;
     const camK = 1 - Math.exp(-dt * 4.5);
     zoom += (tZoom - zoom) * camK;
     shift += (tShift - shift) * camK;
     if (Math.abs(zoom - lastZoom) > 1e-4 || Math.abs(shift - lastShift) > 1e-4 || lastW !== innerWidth || lastH !== innerHeight) {
       lastZoom = zoom; lastShift = shift; lastW = innerWidth; lastH = innerHeight;
       cam.zoom = zoom;
-      cam.setViewOffset(innerWidth, innerHeight, shift * innerWidth, (1 - zoom) * 0.3 * innerHeight, innerWidth, innerHeight);
+      cam.setViewOffset(innerWidth, innerHeight, shift * innerWidth, -(1 - zoom) * 0.14 * innerHeight, innerWidth, innerHeight);
     }
     const centred = !!r && Math.abs(r.top + r.height / 2 - innerHeight / 2) < innerHeight * 0.3;
     document.body.classList.toggle('on-sheet', !!r && r.top < innerHeight / 2 && r.bottom > innerHeight / 2);
