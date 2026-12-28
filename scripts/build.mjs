@@ -14,6 +14,7 @@ const cssFiles = [
   'v2/css/unslop.css',
   'v2/css/sheet.css',
   'v2/css/mobile-experience.css',
+  'v2/css/theme-white.css',
 ];
 
 const jsFiles = [

@@ -188,7 +188,8 @@
     }
 
     if (t.closest('#themeSw, #heroThemeChip, #mThemeBtn')) {
-      track('theme_toggle', document.body.classList.contains('light') ? 'dark' : 'blue');
+      const mode = document.body.classList.contains('paper') ? 'white' : document.body.classList.contains('light') ? 'blue' : 'dark';
+      track('theme_toggle', mode);
       return;
     }
 
