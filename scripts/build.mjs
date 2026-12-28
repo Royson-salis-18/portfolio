@@ -13,6 +13,7 @@ const cssFiles = [
   'v2/css/desktop-experience.css',
   'v2/css/unslop.css',
   'v2/css/sheet.css',
+  'v2/css/mobile-experience.css',
 ];
 
 const jsFiles = [
@@ -26,6 +27,7 @@ const jsFiles = [
   'v2/js/experience-wireframes.js',
   'v2/js/v2-shell.js',
   'v2/js/experience-audio.js',
+  'v2/js/mobile.js',
   'v2/js/analytics.js',
   'v2/js/sheet.js',
 ];

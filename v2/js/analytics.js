@@ -63,8 +63,8 @@
   const queue = [];
   let flushTimer = 0;
 
-  // Dynamic section registry derived from actual DOM
-  const SECTION_SELECTOR = '#mobile-home, #top, .scene[data-model], #contact, #experience, #about, #interests, #joke, #also, footer.foot';
+  // Dynamic section registry derived from actual DOM (desktop + mobile)
+  const SECTION_SELECTOR = '#mobile-home, #m-projects, #m-experience, #m-skills, #m-experiments, #m-contact, #m-footer, #top, .scene[data-model], #contact, #experience, #about, #interests, #joke, #also, footer.foot';
   const sectionEls = [...document.querySelectorAll(SECTION_SELECTOR)];
 
   function flush(useBeacon = false) {
@@ -169,10 +169,10 @@
     const t = e.target;
     if (!t || !t.closest) return;
 
-    const plateBtn = t.closest('.plate-btn, .view-details');
+    const plateBtn = t.closest('.plate-btn, .view-details, [data-open-plate]');
     if (plateBtn) {
       const sec = plateBtn.closest('.scene[data-model], [data-model]');
-      track('project_open', sec?.dataset.model || sec?.id || plateBtn.dataset.project || 'project');
+      track('project_open', plateBtn.dataset.openPlate || sec?.dataset.model || sec?.id || plateBtn.dataset.project || 'project');
       return;
     }
 
@@ -187,7 +187,7 @@
       return;
     }
 
-    if (t.closest('#themeSw, #heroThemeChip')) {
+    if (t.closest('#themeSw, #heroThemeChip, #mThemeBtn')) {
       track('theme_toggle', document.body.classList.contains('light') ? 'dark' : 'blue');
       return;
     }
@@ -202,7 +202,7 @@
       return;
     }
 
-    if (t.closest('#soundtrack-toggle, .soundtrack-toggle, .cover-dialog-play')) {
+    if (t.closest('#soundtrack-toggle, .soundtrack-toggle, .cover-dialog-play, #mAudioBtn')) {
       track('audio_play', 'midnight-overhaul');
       return;
     }
@@ -212,7 +212,7 @@
       return;
     }
 
-    if (t.closest('#open-map-btn')) {
+    if (t.closest('#open-map-btn, #mOpenMapBtn')) {
       track('map_open', 'karkala-blueprint');
       return;
     }
@@ -223,7 +223,7 @@
       return;
     }
 
-    const navLink = t.closest('.top a[href^="#"], .nav-links a[href^="#"], .hero-quick-corner a[href^="#"], .foot-quick-links a[href^="#"]');
+    const navLink = t.closest('.top a[href^="#"], .nav-links a[href^="#"], .hero-quick-corner a[href^="#"], .foot-quick-links a[href^="#"], .m-dock a[href^="#"]');
     if (navLink) {
       track('nav_click', navLink.getAttribute('href') || 'nav');
       return;

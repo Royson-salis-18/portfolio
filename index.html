@@ -202,60 +202,393 @@
     </div>
   </dialog>
 
-  <main class="mobile-site" id="mobile-site" aria-label="Compact portfolio">
-    <header class="mobile-nav">
-      <a class="mobile-brand" href="#mobile-home" aria-label="Royson Salis, home">RS</a>
-      <nav aria-label="Mobile pages">
-        <a href="#mobile-home" aria-current="page">Home</a>
-        <a href="mobile/projects.html">Work</a>
-        <a href="mobile/experience.html">Career</a>
-        <a href="mobile/skills.html">Skills</a>
-        <a href="mobile/contact.html">Contact</a>
-      </nav>
+  <main class="mobile-site" id="mobile-site" aria-label="Mobile portfolio">
+    <header class="m-topbar">
+      <a class="m-brand-group" href="#mobile-home" aria-label="Royson Salis, home">
+        <span class="m-brand-mark">RS</span>
+        <span class="m-ver">v2.82</span>
+      </a>
+      <div class="m-top-actions">
+        <button class="m-chip-btn" id="mAudioBtn" type="button" aria-pressed="false" aria-label="Toggle Midnight Overhaul soundtrack">▶ Audio</button>
+        <button class="m-chip-btn" id="mThemeBtn" type="button" aria-pressed="false" aria-label="Switch between Black and Blue theme">Black</button>
+        <button class="m-chip-btn" type="button" data-open-legacy aria-label="Open v1.5.3 archive">v1.5.3 ↗</button>
+      </div>
     </header>
 
-    <aside class="mobile-pc-notice" aria-label="Desktop experience notice">
-      <strong>PC View Recommended</strong>
-      <span>Compact mobile edition — open on desktop for the full 3D CAD blueprints, interactive robot companion, and audio deck.</span>
-    </aside>
-
-    <section class="mobile-hero" id="mobile-home">
-      <p class="mobile-eyebrow">Systems &amp; full-stack engineer <span>· Karkala, India</span></p>
-      <h1>Royson<br><em>Salis</em></h1>
-      <p class="mobile-lede">I turn complex requirements into practical software and connected systems, from device to
-        application.</p>
-      <div class="mobile-actions">
-        <a class="mobile-primary" href="mailto:roysonsalis2005@gmail.com">Get in touch <span>↗</span></a>
-        <a href="https://github.com/Royson-salis-18" target="_blank" rel="noopener">GitHub ↗</a>
+    <section class="m-hero" id="mobile-home">
+      <p class="m-eyebrow">Systems &amp; full-stack engineer <span>· Karkala, India</span></p>
+      <h1>Royson Salis</h1>
+      <p class="m-lede">I turn complex requirements into practical software, embedded hardware, and AI systems — from device to application.</p>
+      <div class="m-proof-row">
+        <span>10+ systems</span>
+        <span>48+ GitHub repos</span>
+        <span>₹4L NAIN grant</span>
       </div>
-      <div class="mobile-proof"><span>10+ systems</span><span>62 GitHub repos</span><span>₹4L NAIN
-          grant</span></div>
+      <div class="m-cta-row">
+        <a class="m-btn-primary" href="mailto:roysonsalis2005@gmail.com">Get in touch <span>↗</span></a>
+        <a class="m-btn-secondary" href="https://github.com/Royson-salis-18" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <div class="m-status-grid" aria-label="Current status">
+        <div class="m-status-cell"><span>Currently</span><b>DevOps Intern · Intellectaflow LLP</b></div>
+        <div class="m-status-cell"><span>Venture</span><b>CEO &amp; Co-founder · Sylvedha LLP</b></div>
+        <div class="m-status-cell"><span>Education</span><b>B.E. AI &amp; ML · MITE · 7.9 CGPA</b></div>
+        <div class="m-status-cell"><span>Open to</span><b>Full-stack · Systems · AI/ML · DevOps</b></div>
+      </div>
     </section>
 
-    <section class="mobile-home-profile" aria-label="Profile summary">
-      <div><span>Currently</span><b>DevOps Intern · Intellectaflow LLP</b></div>
-      <div><span>Also</span><b>CEO &amp; Co-founder · Sylvedha LLP</b></div>
-      <div><span>Education</span><b>B.E. AI &amp; ML · MITE · 7.9 CGPA</b></div>
-      <div><span>Open to</span><b>Full-stack · Systems · AI/ML · DevOps</b></div>
+    <!-- Projects -->
+    <section class="m-sec" id="m-projects" aria-label="Projects">
+      <div class="m-sec-head">
+        <h2>Systems &amp; Builds</h2>
+        <span>10 + 3 BONUS</span>
+      </div>
+      <div class="m-filter-row" role="tablist" aria-label="Filter projects">
+        <button class="m-filter-btn active" data-mcat="all" type="button" aria-pressed="true">All (13)</button>
+        <button class="m-filter-btn" data-mcat="systems" type="button" aria-pressed="false">Systems &amp; AI</button>
+        <button class="m-filter-btn" data-mcat="iot" type="button" aria-pressed="false">Embedded &amp; IoT</button>
+        <button class="m-filter-btn" data-mcat="web" type="button" aria-pressed="false">Product &amp; Web</button>
+      </div>
+      <div class="m-proj-list">
+        <article class="m-proj-card" data-mcat="systems">
+          <div class="m-proj-top"><span>01 / Observability · Research</span><span>RCA</span></div>
+          <h3>Microservice Mapper</h3>
+          <p class="m-proj-summary">Predicts failures in Docker microservices and ranks likely root causes from OpenTelemetry signals and service-call graphs.</p>
+          <div class="m-proj-metric">345 automated tests · 15/15 security checks · paper under review</div>
+          <details class="m-proj-more">
+            <summary>Architecture &amp; contribution <span>▾</span></summary>
+            <p class="m-proj-detail">Built an evidence-constrained LLM explainer over Isolation Forest, dynamic Z-score, and graph propagation so findings never invent evidence.</p>
+            <div class="m-tags"><span>OpenTelemetry</span><span>Docker</span><span>Python</span><span>Neo4j</span><span>LLM</span></div>
+          </details>
+          <div class="m-proj-links">
+            <button class="m-link-pill" type="button" data-open-plate="map">3D Blueprint ↗</button>
+            <a class="m-link-pill" href="https://github.com/Royson-salis-18/profesional-ui-final-" target="_blank" rel="noopener">Repository ↗</a>
+          </div>
+        </article>
+
+        <article class="m-proj-card" data-mcat="iot,systems">
+          <div class="m-proj-top"><span>02 / IoT · Agriculture</span><span>ARIS</span></div>
+          <h3>ARIS Field Telemetry</h3>
+          <p class="m-proj-summary">Seven ESP32 subsystems connect 10+ sensors over RS485, automate irrigation and lighting, and stream validated readings to three live dashboards.</p>
+          <div class="m-proj-metric">Node firmware · Cloudflare Workers API · React &amp; Android apps</div>
+          <details class="m-proj-more">
+            <summary>Architecture &amp; contribution <span>▾</span></summary>
+            <p class="m-proj-detail">Architected RS485 Modbus nodes, Cloudflare Workers ingestion/validation, Telegram failure alerts, and real-time React/Python/Android clients.</p>
+            <div class="m-tags"><span>ESP32</span><span>RS485</span><span>Cloudflare Workers</span><span>React</span><span>Kotlin</span></div>
+          </details>
+          <div class="m-proj-links">
+            <button class="m-link-pill" type="button" data-open-plate="aris">3D Blueprint ↗</button>
+            <a class="m-link-pill" href="https://aris-dashboard-h6jz.onrender.com/#/system" target="_blank" rel="noopener">Live Dashboard ↗</a>
+          </div>
+        </article>
+
+        <article class="m-proj-card" data-mcat="systems,web">
+          <div class="m-proj-top"><span>03 / Safety · Offline-first</span><span>ARMOR</span></div>
+          <h3>ARMOR Safety Core</h3>
+          <p class="m-proj-summary">Offline-first rider safety app where detected impact starts a countdown, sends emergency SMS with map links, and flags separated group riders.</p>
+          <div class="m-proj-metric">Kotlin · 100 unit &amp; state-machine tests</div>
+          <details class="m-proj-more">
+            <summary>Architecture &amp; contribution <span>▾</span></summary>
+            <p class="m-proj-detail">Implemented deterministic state-machine escalation, sensor fusion thresholds, offline SMS dispatch, and geofenced group boundary alerts.</p>
+            <div class="m-tags"><span>Kotlin</span><span>Jetpack Compose</span><span>Sensors</span><span>State Machine</span></div>
+          </details>
+          <div class="m-proj-links">
+            <button class="m-link-pill" type="button" data-open-plate="armor">3D Blueprint ↗</button>
+            <a class="m-link-pill" href="https://github.com/Royson-salis-18/Armour" target="_blank" rel="noopener">Repository ↗</a>
+          </div>
+        </article>
+
+        <article class="m-proj-card" data-mcat="iot,web">
+          <div class="m-proj-top"><span>04 / AgriTech · Full-stack</span><span>NUTRITECH</span></div>
+          <h3>NutriTech Chamber</h3>
+          <p class="m-proj-summary">Farmer field advisor and experimental controlled-environment chamber for crop/fertilizer recommendations, yield prediction, and next actions.</p>
+          <div class="m-proj-metric">₹4L NAIN 2.0 grant · exhibited at IIIT-B Conclave</div>
+          <details class="m-proj-more">
+            <summary>Architecture &amp; contribution <span>▾</span></summary>
+            <p class="m-proj-detail">Led system architecture, Fusion 360 CAD, ESP32 sensor integration, Flask/Streamlit/React stack, MySQL storage, and live webcam monitoring.</p>
+            <div class="m-tags"><span>ESP32</span><span>Python</span><span>Flask</span><span>React</span><span>MySQL</span></div>
+          </details>
+          <div class="m-proj-links">
+            <button class="m-link-pill" type="button" data-open-plate="nutri">3D Blueprint ↗</button>
+          </div>
+        </article>
+
+        <article class="m-proj-card" data-mcat="iot">
+          <div class="m-proj-top"><span>05 / AgriTech · Automation</span><span>PIE-AUTO</span></div>
+          <h3>PIE-auto Climate</h3>
+          <p class="m-proj-summary">ESP32-controlled growth chamber for closed-loop climate automation, validated on A-RIS hardware with encrypted cloud telemetry sync.</p>
+          <div class="m-proj-metric">Control loop · A-RIS validation · encrypted cloud sync</div>
+          <details class="m-proj-more">
+            <summary>Architecture &amp; contribution <span>▾</span></summary>
+            <p class="m-proj-detail">Built actuator control loops, calibration routines against A-RIS reference hardware, and encrypted sensor payload synchronization.</p>
+            <div class="m-tags"><span>ESP32</span><span>C++</span><span>Control Loop</span><span>Encryption</span></div>
+          </details>
+          <div class="m-proj-links">
+            <button class="m-link-pill" type="button" data-open-plate="pie">3D Blueprint ↗</button>
+          </div>
+        </article>
+
+        <article class="m-proj-card" data-mcat="systems">
+          <div class="m-proj-top"><span>06 / Explainable AI</span><span>RESUME</span></div>
+          <h3>Resume Checker</h3>
+          <p class="m-proj-summary">Parses resumes and application forms, matches candidates by content rather than filename, and scores each criterion with explainable results.</p>
+          <div class="m-proj-metric">Python · content-hash caching · per-criterion scoring</div>
+          <details class="m-proj-more">
+            <summary>Architecture &amp; contribution <span>▾</span></summary>
+            <p class="m-proj-detail">Designed deterministic content hashing to prevent duplicate work and transparent rubric breakdowns per candidate requirement.</p>
+            <div class="m-tags"><span>Python</span><span>NLP</span><span>Hashing</span><span>Explainable AI</span></div>
+          </details>
+          <div class="m-proj-links">
+            <button class="m-link-pill" type="button" data-open-plate="resume">3D Blueprint ↗</button>
+          </div>
+        </article>
+
+        <article class="m-proj-card" data-mcat="systems">
+          <div class="m-proj-top"><span>07 / Local AI</span><span>DOCCHAT</span></div>
+          <h3>DocChat On-Device</h3>
+          <p class="m-proj-summary">Indexes PDF passages locally and answers questions with an on-device model so sensitive documents never leave the machine.</p>
+          <div class="m-proj-metric">Local RAG pipeline · Ollama · zero external API calls</div>
+          <details class="m-proj-more">
+            <summary>Architecture &amp; contribution <span>▾</span></summary>
+            <p class="m-proj-detail">Built local PDF chunking, vector retrieval, and Ollama prompt grounding for air-gapped document Q&amp;A.</p>
+            <div class="m-tags"><span>Python</span><span>Ollama</span><span>RAG</span><span>Local LLM</span></div>
+          </details>
+          <div class="m-proj-links">
+            <button class="m-link-pill" type="button" data-open-plate="doc">3D Blueprint ↗</button>
+          </div>
+        </article>
+
+        <article class="m-proj-card" data-mcat="web">
+          <div class="m-proj-top"><span>08 / Web App</span><span>FUNDRAISER</span></div>
+          <h3>MITE Fundraiser</h3>
+          <p class="m-proj-summary">College event commerce and UPI payment flow with UTR proof submission, admin review, payment confirmation, and persistent status tracking.</p>
+          <div class="m-proj-metric">Full-stack · UPI proof workflow · MongoDB + JWT</div>
+          <details class="m-proj-more">
+            <summary>Architecture &amp; contribution <span>▾</span></summary>
+            <p class="m-proj-detail">Built end-to-end storefront, JWT-authenticated admin verification queue, and order state reconciliation.</p>
+            <div class="m-tags"><span>Node.js</span><span>MongoDB</span><span>JWT</span><span>UPI Flow</span></div>
+          </details>
+          <div class="m-proj-links">
+            <button class="m-link-pill" type="button" data-open-plate="fund">3D Blueprint ↗</button>
+          </div>
+        </article>
+
+        <article class="m-proj-card" data-mcat="web">
+          <div class="m-proj-top"><span>09 / Productivity · 3× Builds</span><span>SOLO</span></div>
+          <h3>Solo Leveling</h3>
+          <p class="m-proj-summary">Self-development system that turns daily tasks into quests, tracks XP and streaks, and advances through six progression ranks.</p>
+          <div class="m-proj-metric">Built 3× across Flask, TypeScript, and Flutter</div>
+          <details class="m-proj-more">
+            <summary>Architecture &amp; contribution <span>▾</span></summary>
+            <p class="m-proj-detail">Implemented across three separate stacks (Python/Flask web, TypeScript SPA, and Flutter mobile) to compare ergonomics and state models.</p>
+            <div class="m-tags"><span>Flask</span><span>TypeScript</span><span>Flutter</span><span>SQLite</span></div>
+          </details>
+          <div class="m-proj-links">
+            <button class="m-link-pill" type="button" data-open-plate="solo">3D Blueprint ↗</button>
+          </div>
+        </article>
+
+        <article class="m-proj-card" data-mcat="iot">
+          <div class="m-proj-top"><span>10 / Robotics · Vision</span><span>ROVER</span></div>
+          <h3>Trash-Collecting Rover</h3>
+          <p class="m-proj-summary">Tracked robotic chassis with ESP32-CAM vision stream, PWM servo actuation, and YOLO-based trash detection.</p>
+          <div class="m-proj-metric">Tracked chassis · ESP32-CAM · PWM servo · YOLO</div>
+          <details class="m-proj-more">
+            <summary>Architecture &amp; contribution <span>▾</span></summary>
+            <p class="m-proj-detail">Integrated tracked drive control, live ESP32-CAM MJPEG streaming, and YOLO object detection for autonomous pickup targeting.</p>
+            <div class="m-tags"><span>ESP32-CAM</span><span>YOLO</span><span>PWM Servo</span><span>OpenCV</span></div>
+          </details>
+          <div class="m-proj-links">
+            <button class="m-link-pill" type="button" data-open-plate="rover">3D Blueprint ↗</button>
+            <a class="m-link-pill" href="https://drive.google.com/file/d/19_5qQfQEnVnaFQqEMvOnEQqSQvedCybe/view?usp=drive_link" target="_blank" rel="noopener">Demo Video ↗</a>
+          </div>
+        </article>
+
+        <article class="m-proj-card" data-mcat="web,systems">
+          <div class="m-proj-top"><span>Bonus 01 / Platform</span><span>SAAS SUITE</span></div>
+          <h3>SaaS Suite</h3>
+          <p class="m-proj-summary">Shared Node.js platform for B2B apps with accounts, secure sessions, CSRF protection, plan limits, billing, SQLite storage, and scheduled jobs.</p>
+          <div class="m-proj-metric">165 tests passing · 0 runtime dependencies</div>
+          <details class="m-proj-more">
+            <summary>Architecture &amp; contribution <span>▾</span></summary>
+            <p class="m-proj-detail">Engineered zero-dependency multi-tenant auth, rate limiting, CSRF tokens, and cron job runner backed by SQLite.</p>
+            <div class="m-tags"><span>Node.js</span><span>SQLite</span><span>CSRF</span><span>165 Tests</span></div>
+          </details>
+          <div class="m-proj-links">
+            <button class="m-link-pill" type="button" data-open-plate="saas">3D Blueprint ↗</button>
+            <a class="m-link-pill" href="https://github.com/Royson-salis-18/Saas" target="_blank" rel="noopener">Repository ↗</a>
+          </div>
+        </article>
+
+        <article class="m-proj-card" data-mcat="systems">
+          <div class="m-proj-top"><span>Bonus 02 / Computer Vision</span><span>GESTURE</span></div>
+          <h3>Hand-Gesture PC Control</h3>
+          <p class="m-proj-summary">Real-time webcam hand-landmark tracking mapped to desktop cursor movement, clicks, scrolling, and system shortcuts.</p>
+          <div class="m-proj-metric">Python · OpenCV · MediaPipe · PyAutoGUI</div>
+          <details class="m-proj-more">
+            <summary>Architecture &amp; contribution <span>▾</span></summary>
+            <p class="m-proj-detail">Smoothed MediaPipe landmark coordinates with dead-zone filtering to prevent jitter during desktop control.</p>
+            <div class="m-tags"><span>Python</span><span>OpenCV</span><span>MediaPipe</span><span>PyAutoGUI</span></div>
+          </details>
+          <div class="m-proj-links">
+            <button class="m-link-pill" type="button" data-open-plate="gesture">3D Blueprint ↗</button>
+            <a class="m-link-pill" href="https://github.com/Royson-salis-18/hand-gesture-pc-control" target="_blank" rel="noopener">Repository ↗</a>
+          </div>
+        </article>
+
+        <article class="m-proj-card" data-mcat="iot">
+          <div class="m-proj-top"><span>Bonus 03 / Wearable Hardware</span><span>WATCH</span></div>
+          <h3>ESP8266 OLED Smartwatch</h3>
+          <p class="m-proj-summary">Custom wearable built around an ESP8266, SSD1306 OLED display, LiPo battery with TP4056 charging, and custom enclosure.</p>
+          <div class="m-proj-metric">ESP8266 · SSD1306 OLED · LiPo + TP4056 · Custom case</div>
+          <details class="m-proj-more">
+            <summary>Architecture &amp; contribution <span>▾</span></summary>
+            <p class="m-proj-detail">Designed compact power routing, I2C OLED UI screens, and custom 3D-printed housing.</p>
+            <div class="m-tags"><span>ESP8266</span><span>SSD1306</span><span>LiPo</span><span>CAD</span></div>
+          </details>
+          <div class="m-proj-links">
+            <button class="m-link-pill" type="button" data-open-plate="watch">3D Blueprint ↗</button>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <nav class="mobile-page-menu" aria-label="Portfolio details">
-      <a href="mobile/projects.html"><span><i>01</i> Projects</span><small>10 systems and what they
-          do</small><b>↗</b></a>
-      <a href="mobile/experience.html"><span><i>02</i> Experience</span><small>Roles, research, education,
-          milestones</small><b>↗</b></a>
-      <a href="mobile/skills.html"><span><i>03</i> Skills</span><small>Full toolkit, specialties,
-          courses</small><b>↗</b></a>
-      <a href="mobile/contact.html"><span><i>04</i> Contact</span><small>Availability and ways to reach
-          me</small><b>↗</b></a>
-    </nav>
+    <!-- Experience & Education -->
+    <section class="m-sec" id="m-experience" aria-label="Experience and education">
+      <div class="m-sec-head">
+        <h2>Career &amp; Education</h2>
+        <span>2018 — NOW</span>
+      </div>
+      <div class="m-filter-row" role="tablist" aria-label="Career sections">
+        <button class="m-filter-btn active" data-mcareer="exp" type="button" aria-pressed="true">Experience (6)</button>
+        <button class="m-filter-btn" data-mcareer="milestones" type="button" aria-pressed="false">Milestones (4)</button>
+        <button class="m-filter-btn" data-mcareer="edu" type="button" aria-pressed="false">Education (3)</button>
+      </div>
 
-    <footer class="mobile-footer">
-      <small>© 2026 Royson Salis · Portfolio 2.82</small>
-      <a href="mailto:roysonsalis2005@gmail.com">roysonsalis2005@gmail.com ↗</a>
-      <nav aria-label="Legal links"><a href="privacy.html#privacy">Privacy</a><a href="privacy.html#terms">Terms</a>
-      </nav>
+      <ol class="m-timeline" data-mcareer-panel="exp">
+        <li>
+          <span class="m-tl-date">2026 — 2027</span>
+          <h3>DevOps Intern · Intellectaflow LLP</h3>
+          <p>Working on containerization, CI/CD pipelines, deployment reliability, and observability workflows in production environments.</p>
+          <div class="m-tags"><span>Docker</span><span>CI/CD</span><span>Linux</span><span>Observability</span></div>
+        </li>
+        <li>
+          <span class="m-tl-date">Jan 2026 — Present</span>
+          <h3>CEO &amp; Co-founder · Sylvedha LLP</h3>
+          <p>Leading AgriTech, embedded R&amp;D, and ARIS field telemetry across seven ESP32 subsystems, RS485 buses, Cloudflare Workers ingestion, and three live dashboards.</p>
+          <div class="m-tags"><span>ESP32</span><span>RS485</span><span>Cloudflare Workers</span><span>React</span><span>Python</span></div>
+        </li>
+        <li>
+          <span class="m-tl-date">2024</span>
+          <h3>Team Manager &amp; System Engineer · NutriTech</h3>
+          <p>Led system architecture, CAD, and hardware-software integration for an experimental growth chamber and farmer advisory platform.</p>
+          <div class="m-tags"><span>ESP32</span><span>Flask</span><span>React</span><span>MySQL</span></div>
+        </li>
+        <li>
+          <span class="m-tl-date">2025 — 2026</span>
+          <h3>Research Co-author · Cascading Failure RCA</h3>
+          <p>Built an observability-driven failure prediction and root-cause analysis system using Isolation Forest, dynamic Z-score, graph propagation, and an evidence-constrained LLM.</p>
+          <div class="m-tags"><span>OpenTelemetry</span><span>Neo4j</span><span>Python</span><span>Paper Under Review</span></div>
+        </li>
+        <li>
+          <span class="m-tl-date">Jul — Oct 2024</span>
+          <h3>Project Intern · Saara IT Solutions Pvt. Ltd.</h3>
+          <p>Developed an HR management system using ASP.NET MVC across feature integration, debugging, testing, and SDLC delivery.</p>
+          <div class="m-tags"><span>ASP.NET MVC</span><span>C#</span><span>SQL</span></div>
+        </li>
+        <li>
+          <span class="m-tl-date">Internship</span>
+          <h3>AI/ML Intern · Cikitsa.ai</h3>
+          <p>Designed and refined models for smart diagnostics and patient data handling across applied AI pipelines.</p>
+          <div class="m-tags"><span>Python</span><span>Applied ML</span><span>Diagnostics</span></div>
+        </li>
+      </ol>
+
+      <ol class="m-timeline" data-mcareer-panel="milestones" hidden>
+        <li><span class="m-tl-date">2026 · Bengaluru Tech Summit</span><h3>ARIS Live Exhibition</h3><p>Exhibited ARIS at a stall sponsored by IIIT Bangalore, demonstrating live dual-ESP32 field telemetry and the Android app.</p></li>
+        <li><span class="m-tl-date">2025 · IIIT Bangalore</span><h3>NAIN Innovation Conclave</h3><p>Presented NutriTech to founders and mentors at IIIT Bangalore.</p></li>
+        <li><span class="m-tl-date">Grant Funding</span><h3>₹4 Lakh NAIN 2.0 Grant</h3><p>Awarded ₹4 lakh government funding for NutriTech through KITS and the MITE NAIN Cell.</p></li>
+        <li><span class="m-tl-date">Research</span><h3>Probabilistic RCA Paper</h3><p>Co-authored research on probabilistic cascading failure and root-cause analysis; currently under review.</p></li>
+      </ol>
+
+      <ol class="m-timeline" data-mcareer-panel="edu" hidden>
+        <li><span class="m-tl-date">2023 — Present</span><h3>B.E. Artificial Intelligence &amp; Machine Learning</h3><p>Mangalore Institute of Technology &amp; Engineering, Moodbidri · CGPA 7.9/10. MSME Hackathon 5.0 finalist (2025), SIH shortlist (2024 &amp; 2025), SAP HackFest (2024).</p></li>
+        <li><span class="m-tl-date">2021 — 2023</span><h3>PUC · P.C.M.C.</h3><p>Karkala Jnanasudha P.U. College · 89.5%</p></li>
+        <li><span class="m-tl-date">2018 — 2021</span><h3>SSLC</h3><p>Karkala Jnanasudha English Medium High School · 96.96%</p></li>
+      </ol>
+    </section>
+
+    <!-- Skills & Experiments -->
+    <section class="m-sec" id="m-skills" aria-label="Skills and toolkit">
+      <div class="m-sec-head">
+        <h2>Core Skills &amp; Toolkit</h2>
+        <span>5 PILLARS</span>
+      </div>
+      <div class="m-pillar-grid">
+        <div class="m-pillar"><b>Systems &amp; Observability</b><span>OpenTelemetry, service graphs, failure prediction &amp; RCA.</span></div>
+        <div class="m-pillar"><b>Applied AI &amp; ML</b><span>Python, scikit-learn, local RAG &amp; grounded LLM workflows.</span></div>
+        <div class="m-pillar"><b>Full-Stack Delivery</b><span>React, TypeScript, Node.js, Flask &amp; tested REST APIs.</span></div>
+        <div class="m-pillar"><b>Embedded &amp; IoT</b><span>ESP32, RS485 Modbus, firmware &amp; hardware validation.</span></div>
+        <div class="m-pillar"><b>DevOps &amp; Reliability</b><span>Docker, Linux, CI/CD, automated testing &amp; security checks.</span></div>
+      </div>
+
+      <details class="m-acc-box">
+        <summary>Full Technical Toolkit (10 categories) <span>+</span></summary>
+        <div class="m-kit-list">
+          <div class="m-kit-item"><b>Languages</b><span>Python · TypeScript · JavaScript · C · C++ · C# · Kotlin</span></div>
+          <div class="m-kit-item"><b>Frontend &amp; 3D</b><span>React · Vite · Tailwind · Three.js · Streamlit</span></div>
+          <div class="m-kit-item"><b>Backend &amp; APIs</b><span>Node.js · Flask · Express · ASP.NET MVC · Cloudflare Workers</span></div>
+          <div class="m-kit-item"><b>Mobile</b><span>Kotlin · Jetpack Compose · Flutter</span></div>
+          <div class="m-kit-item"><b>Cloud &amp; Ops</b><span>AWS · Docker · SSH · CI/CD · Linux</span></div>
+          <div class="m-kit-item"><b>Observability &amp; ML</b><span>OpenTelemetry · Grafana · Prometheus · Loki · scikit-learn · Ollama</span></div>
+          <div class="m-kit-item"><b>Data Stores</b><span>PostgreSQL · Neo4j · MySQL · SQLite · MongoDB · Supabase</span></div>
+          <div class="m-kit-item"><b>Embedded &amp; IoT</b><span>ESP32 · Raspberry Pi · RS485 · SIM7600X · Arduino</span></div>
+          <div class="m-kit-item"><b>CAD &amp; Hardware</b><span>Fusion 360 · Blender · Custom Enclosures · Growth Chambers</span></div>
+          <div class="m-kit-item"><b>Courses</b><span>DeepLearning.AI (Neural Networks) · IBM EDA for ML</span></div>
+        </div>
+      </details>
+
+      <details class="m-acc-box" id="m-experiments">
+        <summary>GitHub Experiments &amp; Archive (48+ repos) <span>+</span></summary>
+        <div class="m-kit-list">
+          <div class="m-kit-item"><b>Featured Public Repos</b><span>Microservice Mapper · ARMOR · SaaS Suite · Hand-Gesture PC Control · Solo Leveling</span></div>
+          <div class="m-kit-item"><b>Explore All Repositories</b><span><a href="https://github.com/Royson-salis-18?tab=repositories" target="_blank" rel="noopener" style="color:var(--acc);">github.com/Royson-salis-18 ↗</a></span></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Contact -->
+    <section class="m-sec" id="m-contact" aria-label="Contact">
+      <div class="m-sec-head">
+        <h2>Contact &amp; Base</h2>
+        <span>OPEN TO WORK</span>
+      </div>
+      <p class="m-proj-summary">Open to full-stack, systems, AI/ML, and DevOps roles or internships. Based in Karkala, Karnataka (IST UTC+5:30) — open to remote &amp; relocation.</p>
+      <div class="m-contact-grid">
+        <a class="m-contact-card" href="mailto:roysonsalis2005@gmail.com"><span>Email</span><b>roysonsalis2005@gmail.com ↗</b></a>
+        <a class="m-contact-card" href="https://github.com/Royson-salis-18" target="_blank" rel="noopener"><span>GitHub</span><b>@Royson-salis-18 ↗</b></a>
+        <a class="m-contact-card" href="https://www.linkedin.com/in/royson-salis-3ab32628a/" target="_blank" rel="noopener"><span>LinkedIn</span><b>Royson Salis ↗</b></a>
+        <a class="m-contact-card" href="https://sylvedha.com/" target="_blank" rel="noopener"><span>Venture</span><b>Sylvedha LLP ↗</b></a>
+        <button class="m-contact-card" id="mOpenMapBtn" type="button"><span>13.215°N 74.9925°E</span><b>Open Karkala Map ↗</b></button>
+        <a class="m-contact-card" href="https://www.instagram.com/thecertifiedafk/" target="_blank" rel="noopener"><span>Instagram</span><b>@thecertifiedafk ↗</b></a>
+      </div>
+    </section>
+
+    <footer class="m-footer" id="m-footer">
+      <small class="m-ver">© 2026 Royson Salis · Portfolio 2.82 · Privacy-first, first-party telemetry only.</small>
+      <div class="m-footer-links">
+        <a href="privacy.html#privacy">Privacy</a>
+        <a href="privacy.html#terms">Terms</a>
+        <button type="button" data-open-legacy>v1.5.3 Archive ↗</button>
+      </div>
     </footer>
+
+    <nav class="m-dock" aria-label="Primary mobile navigation">
+      <a href="#mobile-home" class="on">Home</a>
+      <a href="#m-projects">Work</a>
+      <a href="#m-experience">Career</a>
+      <a href="#m-skills">Skills</a>
+      <a href="#m-contact">Contact</a>
+    </nav>
   </main>
 
   <main id="desktop-site">

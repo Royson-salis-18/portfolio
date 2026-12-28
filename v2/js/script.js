@@ -1508,9 +1508,14 @@ const $ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a = 0, b 
     renderer.render(world, cam);
     stageRaf = requestAnimationFrame(frame);
   }
-  stageRaf = requestAnimationFrame(frame);
+  const shouldRunStage = () => !document.hidden && innerWidth > 820;
+  if (shouldRunStage()) stageRaf = requestAnimationFrame(frame);
+  addEventListener('resize', () => {
+    if (shouldRunStage() && !stageRaf) { lastNow = performance.now(); stageRaf = requestAnimationFrame(frame); }
+    else if (!shouldRunStage() && stageRaf) { cancelAnimationFrame(stageRaf); stageRaf = 0; }
+  }, { passive: true });
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && !stageRaf) {
+    if (shouldRunStage() && !stageRaf) {
       lastNow = performance.now();
       stageRaf = requestAnimationFrame(frame);
     }
