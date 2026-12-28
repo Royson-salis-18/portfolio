@@ -1443,7 +1443,7 @@ const $ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a = 0, b 
       if (!dragA) document.body.style.cursor = '';
     }
 
-    { const M = body.classList.contains('paper') ? 2 : body.classList.contains('light') ? 1 : 0; if (M !== themeL) { themeL = M; const c = M === 2 ? 0x1d4ed8 : M === 1 ? 0xffffff : 0xf4f4f0; lineIn.color.setHex(c); lineIn.opacity = M ? 0.72 : 0.5; coreMat.color.setHex(M === 2 ? 0xeef3fb : M === 1 ? 0x062048 : 0x060707); gratMat.color.setHex(c); landMat.color.setHex(c); hubMat.color.setHex(c); assemblies.forEach(a => { a.lineIn.color.setHex(c); a.lineIn.opacity = M ? 0.84 : 0.5; }); ringMat.color.setHex(c); renderer.setClearColor(M === 2 ? 0xf5f7fb : M === 1 ? 0x123b69 : 0x111414, 1); } }
+    { const L = body.classList.contains('light'); if (L !== themeL) { themeL = L; const c = L ? 0xffffff : 0xf4f4f0; lineIn.color.setHex(c); lineIn.opacity = L ? 0.68 : 0.5; coreMat.color.setHex(L ? 0x062048 : 0x060707); gratMat.color.setHex(c); landMat.color.setHex(c); hubMat.color.setHex(c); assemblies.forEach(a => { a.lineIn.color.setHex(c); a.lineIn.opacity = L ? 0.82 : 0.5; }); ringMat.color.setHex(c); renderer.setClearColor(L ? 0x123b69 : 0x111414, 1); } }
     // Contact 3D world globe: implode on scroll in, explode radially on scroll out & into chapters
     {
       const dg = Math.abs(s - (cg.userData.scene + 0.5));
@@ -1791,23 +1791,12 @@ const $ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a = 0, b 
   addEventListener('keydown', e => { if (e.key === 'Escape' && !md.hidden) close(); });
 })();
 
-/* theme switch: cycles Black -> Blue -> White (white canvas, blue lines) */
+/* theme switch: adds the black/blue button to the bottom navbar */
 (() => {
   const body = document.body, dock = document.querySelector('.top'); if (!dock) return;
-  const b = document.createElement('button'); b.type = 'button'; b.id = 'themeSw'; b.className = 'sw'; b.title = 'Cycle Black / Blue / White blueprint modes';
-  b.setAttribute('aria-label', 'Cycle between Black, Blue, and White blueprint modes');
-  const sync = () => {
-    const mode = body.classList.contains('paper') ? 'White' : body.classList.contains('light') ? 'Blue' : 'Black';
-    b.innerHTML = `<span>${mode}</span><span>Next</span><i></i>`;
-  };
-  sync();
-  b.addEventListener('click', () => {
-    if (body.classList.contains('paper')) { body.classList.remove('paper', 'light'); }
-    else if (body.classList.contains('light')) { body.classList.remove('light'); body.classList.add('paper'); }
-    else { body.classList.add('light'); }
-    sync();
-  });
-  dock.appendChild(b);
+  const b = document.createElement('button'); b.type = 'button'; b.id = 'themeSw'; b.className = 'sw'; b.title = 'Black = dark mode · Blue = light mode';
+  b.setAttribute('aria-label', 'Switch between black dark mode and blue light mode'); b.innerHTML = '<span>Black</span><span>Blue</span><i></i>';
+  b.addEventListener('click', () => body.classList.toggle('light')); dock.appendChild(b);
 })();
 
 /* Clear the fixed section dock while the footer is in view. */

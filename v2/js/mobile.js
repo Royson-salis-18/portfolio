@@ -53,27 +53,18 @@
     revealTargets.forEach((el) => el.classList.add('m-in'));
   }
 
-  // Theme toggle (cycles Black -> Blue -> White, syncs with desktop)
+  // Theme toggle (syncs with body.light used by desktop)
   const themeBtn = document.getElementById('mThemeBtn');
   if (themeBtn) {
     const syncThemeLabel = () => {
-      const isPaper = document.body.classList.contains('paper');
-      const isBlue = document.body.classList.contains('light');
-      const mode = isPaper ? 'White' : isBlue ? 'Blue' : 'Black';
-      themeBtn.textContent = mode;
-      themeBtn.classList.toggle('is-on', isPaper || isBlue);
-      themeBtn.setAttribute('aria-pressed', String(isPaper || isBlue));
+      const isLight = document.body.classList.contains('light');
+      themeBtn.textContent = isLight ? 'Blue' : 'Black';
+      themeBtn.classList.toggle('is-on', isLight);
+      themeBtn.setAttribute('aria-pressed', String(isLight));
     };
     syncThemeLabel();
     themeBtn.addEventListener('click', () => {
-      if (document.body.classList.contains('paper')) {
-        document.body.classList.remove('paper', 'light');
-      } else if (document.body.classList.contains('light')) {
-        document.body.classList.remove('light');
-        document.body.classList.add('paper');
-      } else {
-        document.body.classList.add('light');
-      }
+      document.body.classList.toggle('light');
       syncThemeLabel();
     });
   }
