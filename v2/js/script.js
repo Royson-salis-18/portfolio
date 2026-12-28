@@ -592,9 +592,11 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
 
 /* globe (guard when merged into contact 3D scene) */
 (() => {
-  const c = $('#globe')[0]; if (!c) return; const x = c.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1), d2r = Math.PI / 180; let W = 0, H = 0, on = true, gr = 0, drag = false, lx = 0, moved = 0, idle = 0, hov = false, mk = { x: 0, y: 0, v: false }, rot = 0, ct = 1, st = 0;
-  const rs = () => { W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0) }; rs(); addEventListener('resize', rs);
-  new IntersectionObserver(e => { on = e[0].isIntersecting }).observe(c);
+  const c = $('#globe')[0]; if (!c) return; const x = c.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1), d2r = Math.PI / 180; let W = 0, H = 0, on = false, raf = 0, gr = 0, drag = false, lx = 0, moved = 0, idle = 0, hov = false, mk = { x: 0, y: 0, v: false }, rot = 0, ct = 1, st = 0;
+  const rs = () => { W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0) }; rs(); addEventListener('resize', rs, { passive: true });
+  const kickGlobe = () => { if (on && !document.hidden && !raf) raf = requestAnimationFrame(f); };
+  new IntersectionObserver(e => { on = e[0].isIntersecting; if (on) kickGlobe(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } }).observe(c);
+  document.addEventListener('visibilitychange', () => { if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; } else kickGlobe(); });
   const pre = ls => ls.map(l => l.map(([lo, la]) => [Math.cos(la * d2r), Math.sin(la * d2r), lo * d2r]));
   const WL = pre(dec(GEO.w, 20)), IC = pre(dec(GEO.c, 1000).map(l => l.filter((_, i) => i % 5 == 0 || i == l.length - 1)));
   const CT = pre([[[72.88, 19.08], [73.83, 15.5], [75.37, 11.87], [76.27, 9.93], [76.94, 8.52], [80.27, 13.08], [77.59, 12.97], [78.48, 17.38]]])[0];
@@ -603,7 +605,7 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
   const trace = (ls, f, b) => { for (const l of ls) { let pv = null; for (const q of l) { const p = pj(q); if (pv) { const h = (p[2] + pv[2]) > 0 ? f : b; h.moveTo(pv[0], pv[1]); h.lineTo(p[0], p[1]) } pv = p } } };
   const sc = (p, cx, cy, r) => [cx + p[0] * r, cy - p[1] * r];
   const f = ms => {
-    requestAnimationFrame(f); if (!on || !W) return; const bp = document.body.classList.contains('bp'); x.clearRect(0, 0, W, H); idle++; if (!drag && idle > 140) gr *= .96;
+    raf = 0; if (!on || !W || document.hidden) return; raf = requestAnimationFrame(f); const bp = document.body.classList.contains('bp'); x.clearRect(0, 0, W, H); idle++; if (!drag && idle > 140) gr *= .96;
     rot = -74.9925 * d2r + Math.sin(ms / 4200) * .3 + gr; const tl = .32; ct = Math.cos(tl); st = Math.sin(tl); const r = Math.min(W, H) * .36, cx = W * .46, cy = H / 2;
     const g = x.createRadialGradient(cx, cy, r * .96, cx, cy, r * 1.32); g.addColorStop(0, bp ? 'rgba(110,178,246,.2)' : 'rgba(255,255,255,.16)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r * 1.32, 0, 7); x.fill();
     x.fillStyle = bp ? 'rgba(18,63,117,.96)' : 'rgba(5,5,5,.94)'; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill();
@@ -634,7 +636,7 @@ const dim = (g, a, b, t, o = [0, 14, 0]) => { const a2 = a.map((v, i) => v + o[i
     }
     x.fillStyle = '#666'; x.font = '9px "JetBrains Mono",monospace'; x.fillText('LON ' + (((-rot / d2r) % 360 + 360) % 360).toFixed(1) + '° · TILT 18.3°', 14, H - 12)
   };
-  requestAnimationFrame(f);
+  kickGlobe();
   const pos = e => { const b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top] };
   const chk = e => { const [px, py] = pos(e); hov = mk.v && Math.hypot(px - mk.x, py - mk.y) < 26; c.style.cursor = hov ? 'pointer' : drag ? 'grabbing' : 'grab' };
   c.style.cursor = 'grab'; c.style.touchAction = 'pan-y';

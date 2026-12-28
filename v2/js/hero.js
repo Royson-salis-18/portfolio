@@ -14,7 +14,7 @@
     let hl = -1, drag = false, moved = 0, lx = 0, ly = 0, run = false, raf = 0, last = 0, t = 0, cx = 0, cy = 0, U = 1;
 
     const size = () => {
-      dpr = Math.min(o.dpr || 3, devicePixelRatio || 1);
+      dpr = Math.min(o.dpr || 2, devicePixelRatio || 1);
       const b = cv.getBoundingClientRect();
       W = b.width || 300; H = b.height || 200;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
@@ -165,7 +165,7 @@
 
   const cardTiltEl = document.querySelector('#top .panel');
   if (cardTiltEl && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let dragging = false, hovering = false, flipped = false;
+    let dragging = false, hovering = false, flipped = false, cardVisible = true, cardRaf = 0;
     let px = 0, py = 0, rx = 0, ry = 0, vx = 0, vy = 0, targetRy = 0, snapFrontTarget = null, lastT = performance.now();
 
     const apply = () => {
@@ -181,6 +181,8 @@
     };
 
     const tick = (now) => {
+      cardRaf = 0;
+      if (!cardVisible || document.hidden) return;
       const dt = Math.min((now - lastT) / 1000, 0.05) || 0.016;
       lastT = now;
       if (!dragging) {
@@ -211,8 +213,23 @@
         }
         apply();
       }
-      requestAnimationFrame(tick);
+      cardRaf = requestAnimationFrame(tick);
     };
+    const kickCard = () => {
+      if (cardVisible && !document.hidden && !cardRaf) {
+        lastT = performance.now();
+        cardRaf = requestAnimationFrame(tick);
+      }
+    };
+    new IntersectionObserver((es) => {
+      cardVisible = es[0].isIntersecting;
+      if (cardVisible) kickCard();
+      else if (cardRaf) { cancelAnimationFrame(cardRaf); cardRaf = 0; }
+    }).observe(cardTiltEl);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && cardRaf) { cancelAnimationFrame(cardRaf); cardRaf = 0; }
+      else kickCard();
+    });
 
     const setFlip = (next) => {
       const base = Math.round(ry / 360) * 360;
@@ -278,7 +295,7 @@
     };
     cardTiltEl.addEventListener('pointerup', endDrag);
     cardTiltEl.addEventListener('pointercancel', endDrag);
-    requestAnimationFrame(tick);
+    kickCard();
   }
 
   const rig = document.getElementById('heroRig');
