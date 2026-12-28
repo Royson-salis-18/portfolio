@@ -95,9 +95,45 @@
   function sparklineSvg(vals, color = '#ff5a36') {
     if (!vals.length) return '';
     const max = Math.max(1, ...vals);
-    const w = 72, h = 22;
-    const pts = vals.map((v, i) => `${(i / Math.max(1, vals.length - 1)) * w},${h - (v / max) * (h - 4) - 2}`).join(' ');
-    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="${color}" stroke-width="1.5" points="${pts}"/></svg>`;
+    const w = 74, h = 22;
+    const pts = vals.map((v, i) => [(i / Math.max(1, vals.length - 1)) * w, h - (v / max) * (h - 4) - 2]);
+    let d = `M ${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [x0, y0] = pts[i], [x1, y1] = pts[i + 1];
+      const cx = (x0 + x1) / 2;
+      d += ` C ${cx.toFixed(1)},${y0.toFixed(1)} ${cx.toFixed(1)},${y1.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`;
+    }
+    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${d}" fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+  }
+
+  function renderDonut(entries, centerLabel, colors = ['#ff5a36', '#38bdf8', '#a78bfa', '#525866']) {
+    const total = entries.reduce((a, [, v]) => a + v, 0);
+    const r = 42, c = 2 * Math.PI * r;
+    let offset = 0;
+    const arcs = total > 0
+      ? entries.map(([, v], i) => {
+          const len = (v / total) * c;
+          const seg = `<circle cx="56" cy="56" r="${r}" fill="none" stroke="${colors[i % colors.length]}" stroke-width="12" stroke-dasharray="${len.toFixed(2)} ${(c - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 56 56)"/>`;
+          offset += len;
+          return seg;
+        }).join('')
+      : `<circle cx="56" cy="56" r="${r}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="12"/>`;
+
+    return `<div class="donut-wrap">
+      <svg width="112" height="112" viewBox="0 0 112 112" aria-hidden="true">
+        <circle cx="56" cy="56" r="${r}" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="12"/>
+        ${arcs}
+        <text x="56" y="54" text-anchor="middle" fill="#f4f5f7" font-family="Space Grotesk" font-size="20" font-weight="600">${total}</text>
+        <text x="56" y="69" text-anchor="middle" fill="#737b88" font-family="JetBrains Mono" font-size="9">${esc(centerLabel)}</text>
+      </svg>
+      <div class="donut-legend">
+        ${entries.map(([k, v], i) => `
+          <div class="donut-row">
+            <span class="dot-lbl"><i class="dot-swatch" style="background:${colors[i % colors.length]}"></i>${esc(k)}</span>
+            <span class="mono">${v} <span style="color:var(--dim);">(${total ? Math.round((v / total) * 100) : 0}%)</span></span>
+          </div>`).join('')}
+      </div>
+    </div>`;
   }
 
   function deltaBadge(cur, prev) {
@@ -111,7 +147,7 @@
     if (!series || !series.length) return '<div class="empty-state">No time-series data recorded for this range.</div>';
     const vals = series.map((d) => Number(d[metric]) || 0);
     const max = Math.max(1, ...vals);
-    const w = 820, h = 210, padL = 36, padR = 14, padT = 16, padB = 28;
+    const w = 820, h = 220, padL = 38, padR = 16, padT = 18, padB = 28;
     const cw = w - padL - padR, ch = h - padT - padB;
     const xAt = (i) => padL + (i / Math.max(1, series.length - 1)) * cw;
     const yAt = (v) => padT + ch - (v / max) * ch;
@@ -119,21 +155,32 @@
     const gridLines = [0, 0.25, 0.5, 0.75, 1].map((t) => {
       const y = padT + ch - t * ch;
       const lbl = Math.round(max * t);
-      return `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="rgba(255,255,255,0.06)"/><text x="${padL - 6}" y="${y + 3}" text-anchor="end" fill="#7b8390" font-size="10" font-family="JetBrains Mono">${lbl}</text>`;
+      return `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="rgba(255,255,255,0.06)"/><text x="${padL - 8}" y="${y + 3}" text-anchor="end" fill="#737b88" font-size="10" font-family="JetBrains Mono">${lbl}</text>`;
     }).join('');
 
-    const pts = series.map((d, i) => `${xAt(i).toFixed(1)},${yAt(vals[i]).toFixed(1)}`).join(' ');
-    const area = `${padL},${padT + ch} ${pts} ${xAt(series.length - 1).toFixed(1)},${padT + ch}`;
-    const dots = series.map((d, i) => `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(vals[i]).toFixed(1)}" r="3" fill="#ff5a36"><title>${d.date}: ${vals[i]} ${metric}</title></circle>`).join('');
+    const coords = series.map((_, i) => [xAt(i), yAt(vals[i])]);
+    let spline = `M ${coords[0][0].toFixed(1)},${coords[0][1].toFixed(1)}`;
+    for (let i = 0; i < coords.length - 1; i++) {
+      const [x0, y0] = coords[i], [x1, y1] = coords[i + 1];
+      const cx = (x0 + x1) / 2;
+      spline += ` C ${cx.toFixed(1)},${y0.toFixed(1)} ${cx.toFixed(1)},${y1.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`;
+    }
+    const areaPath = `${spline} L ${coords[coords.length - 1][0].toFixed(1)},${(padT + ch).toFixed(1)} L ${coords[0][0].toFixed(1)},${(padT + ch).toFixed(1)} Z`;
+    const dots = coords.map(([cx, cy], i) => `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.2" fill="#f4f5f7" stroke="#ff5a36" stroke-width="1.5"><title>${series[i].date}: ${vals[i]} ${metric}</title></circle>`).join('');
     const step = Math.max(1, Math.ceil(series.length / 8));
     const xLabels = series.map((d, i) => (i % step === 0 || i === series.length - 1)
-      ? `<text x="${xAt(i).toFixed(1)}" y="${h - 6}" text-anchor="middle" fill="#7b8390" font-size="10" font-family="JetBrains Mono">${d.date.slice(5)}</text>`
+      ? `<text x="${xAt(i).toFixed(1)}" y="${h - 6}" text-anchor="middle" fill="#737b88" font-size="10" font-family="JetBrains Mono">${d.date.slice(5)}</text>`
       : '').join('');
 
     return `<div class="chart-wrap"><svg class="chart-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+      <defs>
+        <pattern id="diagHatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(255,90,54,0.16)" stroke-width="2" />
+        </pattern>
+      </defs>
       ${gridLines}
-      <polygon points="${area}" fill="rgba(255,90,54,0.10)"/>
-      <polyline fill="none" stroke="#ff5a36" stroke-width="2" points="${pts}"/>
+      <path d="${areaPath}" fill="url(#diagHatch)"/>
+      <path d="${spline}" fill="none" stroke="#f4f5f7" stroke-width="2" stroke-linecap="round"/>
       ${dots}
       ${xLabels}
     </svg></div>`;
@@ -175,41 +222,67 @@
     const curInter = half ? sumSlice(series.slice(half), 'interactions') : null;
 
     const kpis = [
-      { lbl: 'Total Page Views', val: t.views || 0, delta: deltaBadge(curViews, prevViews), spark: sparklineSvg(series.map((x) => x.views)), tip: 'Total recorded pageview events (excludes ignored owner IPs).' },
-      { lbl: 'Unique Visitors', val: t.uniqueVisitors || 0, delta: '<span class="delta-na mono">Browser VID HLL</span>', spark: sparklineSvg(series.map((x) => x.visitors), '#38bdf8'), tip: 'Estimated unique browsers via localStorage anonymous VID (not raw IP).' },
-      { lbl: 'Total Sessions', val: t.uniqueSessions || 0, delta: '<span class="delta-na mono">SessionStorage SID</span>', spark: sparklineSvg(series.map((x) => x.sessions), '#38bdf8'), tip: 'Unique tab/session IDs recorded.' },
-      { lbl: 'Returning Visitors', val: visitors.length ? returning : 'Insufficient data', delta: visitors.length ? `<span class="delta-na mono">${Math.round((returning / visitors.length) * 100)}% of ${visitors.length}</span>` : '', spark: '', tip: 'Visitors with >1 distinct session ID.' },
-      { lbl: 'Avg Session Duration', val: fmtDur(avgDur), delta: durs.length ? `<span class="delta-na mono">n=${durs.length} sessions</span>` : '', spark: '', tip: 'Mean session duration across sessions with recorded duration > 0s.' },
-      { lbl: 'Avg Scroll Depth', val: avgDepth != null ? `${avgDepth}%` : 'Insufficient data', delta: depths.length ? `<span class="delta-na mono">n=${depths.length} sessions</span>` : '', spark: '', tip: 'Mean maximum scroll percentage reached per session.' },
-      { lbl: 'Engagement Rate', val: engRate != null ? `${engRate}%` : 'Insufficient data', delta: sessions.length ? `<span class="delta-na mono">${engagedSess}/${sessions.length} engaged</span>` : '', spark: '', tip: 'Sessions with >=1 interaction or >=50% scroll depth.' },
-      { lbl: 'Total Interactions', val: t.interactions || 0, delta: deltaBadge(curInter, prevInter), spark: sparklineSvg(series.map((x) => x.interactions)), tip: 'Total tracked click/action events (projects, nav, audio, external links).' },
-      { lbl: 'Project Views', val: projViews, delta: '<span class="delta-na mono">Plate + Explode</span>', spark: '', tip: 'Clicks on View Details ↗ (.plate-btn) and Explode (#pm-xb).' },
-      { lbl: 'External Link Clicks', val: extClicks, delta: '<span class="delta-na mono">Outbound + Email</span>', spark: '', tip: 'Outbound links (GitHub, LinkedIn, Sylvedha) + mailto clicks.' }
+      { lbl: 'Total Page Views', ic: 'PV', val: t.views || 0, delta: deltaBadge(curViews, prevViews), spark: sparklineSvg(series.map((x) => x.views)), tip: 'Total recorded pageview events (excludes ignored owner IPs).' },
+      { lbl: 'Unique Visitors', ic: 'UV', val: t.uniqueVisitors || 0, delta: '<span class="delta-na mono">Browser VID HLL</span>', spark: sparklineSvg(series.map((x) => x.visitors), '#38bdf8'), tip: 'Estimated unique browsers via localStorage anonymous VID (not raw IP).' },
+      { lbl: 'Total Sessions', ic: 'SS', val: t.uniqueSessions || 0, delta: '<span class="delta-na mono">SessionStorage SID</span>', spark: sparklineSvg(series.map((x) => x.sessions), '#38bdf8'), tip: 'Unique tab/session IDs recorded.' },
+      { lbl: 'Returning Visitors', ic: 'RV', val: visitors.length ? returning : 'Insufficient data', delta: visitors.length ? `<span class="delta-na mono">${Math.round((returning / visitors.length) * 100)}% of ${visitors.length}</span>` : '', spark: '', tip: 'Visitors with >1 distinct session ID.' },
+      { lbl: 'Avg Session Duration', ic: 'TM', val: fmtDur(avgDur), delta: durs.length ? `<span class="delta-na mono">n=${durs.length} sessions</span>` : '', spark: '', tip: 'Mean session duration across sessions with recorded duration > 0s.' },
+      { lbl: 'Avg Scroll Depth', ic: 'SC', val: avgDepth != null ? `${avgDepth}%` : 'Insufficient data', delta: depths.length ? `<span class="delta-na mono">n=${depths.length} sessions</span>` : '', spark: '', tip: 'Mean maximum scroll percentage reached per session.' },
+      { lbl: 'Engagement Rate', ic: 'ER', val: engRate != null ? `${engRate}%` : 'Insufficient data', delta: sessions.length ? `<span class="delta-na mono">${engagedSess}/${sessions.length} engaged</span>` : '', spark: '', tip: 'Sessions with >=1 interaction or >=50% scroll depth.' },
+      { lbl: 'Total Interactions', ic: 'IN', val: t.interactions || 0, delta: deltaBadge(curInter, prevInter), spark: sparklineSvg(series.map((x) => x.interactions)), tip: 'Total tracked click/action events (projects, nav, audio, external links).' },
+      { lbl: 'Project Views', ic: 'PJ', val: projViews, delta: '<span class="delta-na mono">Plate + Explode</span>', spark: '', tip: 'Clicks on View Details ↗ (.plate-btn) and Explode (#pm-xb).' },
+      { lbl: 'External Link Clicks', ic: 'EX', val: extClicks, delta: '<span class="delta-na mono">Outbound + Email</span>', spark: '', tip: 'Outbound links (GitHub, LinkedIn, Sylvedha) + mailto clicks.' }
     ];
+
+    const sec = d.sections || {};
+    const projMax = ['rca', 'aris', 'armor', 'nutri', 'pie', 'resume', 'doc', 'fund', 'solo', 'rover', 'saas', 'gesture', 'watch']
+      .reduce((m, id) => Math.max(m, sec[id] || 0), 0);
+    const contactAct = Object.entries(ev).filter(([k]) => k.startsWith('contact_click:')).reduce((a, [, v]) => a + v, 0);
+    const devEntries = Object.entries(d.devices || {});
 
     return `
       <div class="kpi-grid">
         ${kpis.map((k) => `
-          <div class="kpi-card">
+          <div class="kpi-card" title="${esc(k.tip)}">
             <div class="kpi-top">
               <span class="kpi-lbl">${esc(k.lbl)}</span>
-              <span class="info-tip" title="${esc(k.tip)}">i</span>
+              <span class="kpi-icon-box">${esc(k.ic)}</span>
             </div>
             <div class="kpi-val">${esc(k.val)}</div>
             <div class="kpi-foot">${k.delta}${k.spark}</div>
           </div>`).join('')}
       </div>
+      <div class="grid-main">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">Telemetry Time Series (${esc(d.range || '7d')})</h3>
+              <div class="view-sub">Daily buckets in ${d.storage === 'kv' ? 'Upstash KV' : 'ephemeral memory'}. Zeroes reflect no recorded events.</div>
+            </div>
+            <div class="toolbar">
+              ${['views', 'visitors', 'sessions', 'interactions'].map((m) => `<button class="btn ${state.metric === m ? 'primary' : ''}" data-metric="${m}" type="button">${m}</button>`).join('')}
+            </div>
+          </div>
+          ${renderTimeSeries(series, state.metric)}
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">Device Distribution</h3><span class="mono" style="font-size:11px;color:var(--dim);">All Pageviews</span></div>
+          ${renderDonut(devEntries.length ? devEntries : [['desktop', 0], ['mobile', 0], ['tablet', 0]], 'VIEWS')}
+        </div>
+      </div>
       <div class="panel">
         <div class="panel-head">
-          <div>
-            <h3 class="panel-title">Telemetry Time Series (${esc(d.range || '7d')})</h3>
-            <div class="view-sub">Daily buckets recorded in ${d.storage === 'kv' ? 'Upstash KV' : 'ephemeral memory'}. Historical days without recorded events show 0 (never fabricated).</div>
-          </div>
-          <div class="toolbar">
-            ${['views', 'visitors', 'sessions', 'interactions'].map((m) => `<button class="btn ${state.metric === m ? 'primary' : ''}" data-metric="${m}" type="button">${m}</button>`).join('')}
-          </div>
+          <h3 class="panel-title">Visitor Journey Flow</h3>
+          <span class="mono" style="font-size:11px;color:var(--dim);">Progression across portfolio stages</span>
         </div>
-        ${renderTimeSeries(series, state.metric)}
+        <div class="flow-grid">
+          <div class="flow-node"><small class="mono">01 · ENTRY</small><b>${t.views || 0}</b><small>Pageviews</small></div>
+          <div class="flow-node"><small class="mono">02 · HERO</small><b>${(sec.top || 0) + (sec['mobile-home'] || 0)}</b><small>Hero viewed</small></div>
+          <div class="flow-node"><small class="mono">03 · SYSTEMS</small><b>${Math.max(projMax, sec['m-projects'] || 0)}</b><small>Projects reached</small></div>
+          <div class="flow-node"><small class="mono">04 · CAREER</small><b>${Math.max(sec.experience || 0, sec['m-experience'] || 0)}</b><small>Experience</small></div>
+          <div class="flow-node"><small class="mono">05 · CONTACT</small><b>${Math.max(sec.contact || 0, sec['m-contact'] || 0)}</b><small>Contact section</small></div>
+          <div class="flow-node" style="border-color:rgba(255,90,54,0.35);"><small class="mono" style="color:var(--acc);">06 · ACTION</small><b>${contactAct}</b><small>Email clicks</small></div>
+        </div>
       </div>
       <div class="grid-2">
         <div class="panel">
