@@ -127,9 +127,31 @@
   const events = [['wheel', wheel], ['touchstart', tstart], ['touchmove', tmove], ['keydown', key]];
   events.forEach(([n, f]) => addEventListener(n, f, opts));
 
+  function abortImmediate() {
+    if (done) return;
+    done = true;
+    events.forEach(([n, f]) => removeEventListener(n, f, opts));
+    removeEventListener('scroll', checkScrolled);
+    removeEventListener('load', checkScrolled);
+    removeEventListener('pageshow', checkScrolled);
+    root.remove();
+    window.__bpiActive = false;
+    window.dispatchEvent(new Event('bpi:done'));
+  }
+
+  function checkScrolled() {
+    if (location.hash || window.scrollY > 5) abortImmediate();
+  }
+  addEventListener('scroll', checkScrolled, { passive: true });
+  addEventListener('load', checkScrolled, { once: true });
+  addEventListener('pageshow', checkScrolled, { passive: true });
+
   function remove() {
     if (done) return;
     done = true;
+    removeEventListener('scroll', checkScrolled);
+    removeEventListener('load', checkScrolled);
+    removeEventListener('pageshow', checkScrolled);
     root.style.pointerEvents = 'none';
     root.style.transition = 'opacity .45s ease';
     root.style.opacity = 0;
@@ -151,6 +173,7 @@
 
   (function frame(now) {
     if (done) return;
+    if (location.hash || window.scrollY > 5) return abortImmediate();
     p += (target - p) * .06;
     const h1 = document.querySelector('#top h1');
     if (h1) q('h2').style.fontFamily = getComputedStyle(h1).fontFamily;
