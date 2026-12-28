@@ -14,8 +14,8 @@
   ];
   const PARTS = [
     { num: '01', label: 'Hardware', detail: 'ESP32 · STM32 · RPi' },
-    { num: '02', label: 'Software', detail: 'Full-Stack · Systems' },
-    { num: '03', label: 'Local AI', detail: 'Inference · Agents' },
+    { num: '02', label: 'Software', detail: 'Full-Stack · APIs' },
+    { num: '03', label: 'AI / ML', detail: 'Models · Pipelines' },
     { num: '04', label: 'Distributed Systems', detail: 'Docker · Telemetry' }
   ];
   const N = 640, NS = 'http://www.w3.org/2000/svg';
@@ -35,14 +35,15 @@
     #bpi .kicker{position:absolute;left:10%;bottom:calc(50% + 162px);font:600 11.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:#ff6a47}
     #bpi h2{position:absolute;left:10%;right:10%;bottom:calc(50% + 82px);margin:0;font-size:clamp(34px,5vw,74px);font-weight:700;letter-spacing:-.035em;line-height:1.02;color:inherit}
     #bpi .sub{position:absolute;left:10%;right:10%;bottom:calc(50% + 34px);margin:0;font:400 clamp(15px,1.45vw,20px)/1.4 'Space Grotesk',system-ui,sans-serif;color:rgba(244,244,240,.88);letter-spacing:-.01em}
-    #bpi .part{position:absolute;top:calc(50% + 34px);font:600 14px/1.25 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em;color:rgba(244,244,240,.84);transform:translateY(0);transition:color .38s ease,transform .38s ease,opacity .38s ease;white-space:nowrap}
-    #bpi .part b{display:block;font-size:10px;letter-spacing:.16em;color:#ff6a47;opacity:.92;margin-bottom:5px;transition:opacity .38s ease}
-    #bpi .part span{display:block;margin-top:5px;font-size:11px;font-weight:500;letter-spacing:.06em;color:rgba(244,244,240,.66);opacity:1;transform:translateY(0);transition:color .38s ease,transform .38s ease}
-    #bpi .part.on{color:#ffffff;transform:translateY(-2px)}
+    #bpi .parts-row{position:absolute;left:10%;right:10%;top:calc(50% + 28px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.2vw,34px);align-items:start}
+    #bpi .part{position:relative;padding-top:4px;font:700 clamp(17px,1.85vw,26px)/1.15 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.02em;color:rgba(244,244,240,.75);opacity:0;transform:translateY(56px);transition:transform .75s cubic-bezier(.22,1,.36,1),opacity .65s ease,color .45s ease}
+    #bpi .part b{display:block;font:600 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.16em;color:#ff6a47;opacity:.85;margin-bottom:8px;transition:opacity .45s ease}
+    #bpi .part span{display:block;margin-top:8px;font:500 clamp(11.5px,1vw,13.5px)/1.35 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.03em;color:rgba(244,244,240,.65);transition:color .45s ease}
+    #bpi .part.on{color:#ffffff;opacity:1;transform:translateY(0)}
     #bpi .part.on b{opacity:1;color:#ff5a36}
     #bpi .part.on span{color:rgba(255,255,255,.92)}
-    #bpi .part::before{content:"";position:absolute;left:0;bottom:calc(100% + 10px);width:1.5px;height:22px;background:rgba(244,244,240,.45);transition:background .38s ease,height .38s ease,box-shadow .38s ease}
-    #bpi .part.on::before{background:var(--acc,#ff5a36);height:30px;box-shadow:0 0 10px rgba(255,90,54,.65)}
+    #bpi .part::before{content:"";position:absolute;left:0;bottom:calc(100% + 10px);width:2px;height:0;background:rgba(244,244,240,.35);transition:background .45s ease,height .65s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}
+    #bpi .part.on::before{background:var(--acc,#ff5a36);height:26px;box-shadow:0 0 12px rgba(255,90,54,.75)}
     #bpi .meta{position:absolute;font:500 11px/1.55 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,244,240,.75)}
     #bpi .corner{position:absolute;width:14px;height:14px;border-color:rgba(244,244,240,.22);border-style:solid;pointer-events:none}
     #bpi .c-tl{top:20px;left:20px;border-width:1px 0 0 1px}
@@ -71,7 +72,9 @@
     <span class="kicker">DWG NO. RS-00 // SYSTEM ARCHITECTURE</span>
     <h2>I ship complete systems.</h2>
     <p class="sub">I like to work in the junction of different software and hardware.</p>
-    ${PARTS.map((pt, i) => `<span class="part" style="left:${10 + i * 21}%"><b>${pt.num}</b>${pt.label}<span>${pt.detail}</span></span>`).join('')}
+    <div class="parts-row">
+      ${PARTS.map((pt) => `<span class="part"><b>${pt.num}</b>${pt.label}<span>${pt.detail}</span></span>`).join('')}
+    </div>
     <div class="prog">
       <span class="meta" style="position:static">Scroll to assemble · <span class="pct">00%</span></span>
       <span class="prog-bar"><i class="prog-fill"></i></span>
@@ -107,15 +110,18 @@
   let target = 0, p = 0, touchY = 0, done = false;
   const start = performance.now();
 
-  const push = d => { target = clamp(target + d / (innerHeight * 2.5)); };
+  const push = d => {
+    const capped = Math.max(-90, Math.min(90, d));
+    target = clamp(target + capped / (innerHeight * 4.2));
+  };
   const block = e => { e.preventDefault(); e.stopImmediatePropagation(); };
   const wheel = e => { block(e); push(e.deltaY * (e.deltaMode ? 16 : 1)); };
   const tstart = e => { touchY = e.touches[0].clientY; };
-  const tmove = e => { block(e); push((touchY - e.touches[0].clientY) * 2.2); touchY = e.touches[0].clientY; };
+  const tmove = e => { block(e); push((touchY - e.touches[0].clientY) * 1.6); touchY = e.touches[0].clientY; };
   const key = e => {
     if (e.key === 'Escape' || e.key === 'Enter') return remove();
-    const d = { ArrowDown: 1, PageDown: 3, ' ': 3, ArrowUp: -1, PageUp: -3 }[e.key];
-    if (d) { block(e); push(d * innerHeight * .18); }
+    const d = { ArrowDown: 1, PageDown: 2.5, ' ': 2.5, ArrowUp: -1, PageUp: -2.5 }[e.key];
+    if (d) { block(e); push(d * 75); }
   };
   const opts = { capture: true, passive: false };
   const events = [['wheel', wheel], ['touchstart', tstart], ['touchmove', tmove], ['keydown', key]];
@@ -124,11 +130,15 @@
   function remove() {
     if (done) return;
     done = true;
-    window.__bpiActive = false;
     root.style.pointerEvents = 'none';
     root.style.transition = 'opacity .45s ease';
     root.style.opacity = 0;
-    setTimeout(() => { events.forEach(([n, f]) => removeEventListener(n, f, opts)); root.remove(); }, 520);
+    setTimeout(() => {
+      events.forEach(([n, f]) => removeEventListener(n, f, opts));
+      root.remove();
+      window.__bpiActive = false;
+      window.dispatchEvent(new Event('bpi:done'));
+    }, 520);
   }
   q('button').onclick = remove;
 
@@ -141,7 +151,7 @@
 
   (function frame(now) {
     if (done) return;
-    p += (target - p) * .085;
+    p += (target - p) * .06;
     const h1 = document.querySelector('#top h1');
     if (h1) q('h2').style.fontFamily = getComputedStyle(h1).fontFamily;
 
@@ -150,8 +160,8 @@
     const ctm = el && typeof el.getScreenCTM === 'function' ? el.getScreenCTM() : null;
     const fallback = { left: W / 2 - 220, top: H / 2 - 350, width: 440, height: 700 };
 
-    const draw = 1 - Math.pow(1 - clamp((now - start) / 900), 3);
-    const m = ease((p - .56) / .32);
+    const draw = 1 - Math.pow(1 - clamp((now - start) / 1200), 3);
+    const m = ease((p - .62) / .28);
 
     let d = '', first, last;
     const count = Math.max(2, Math.round(N * draw));
@@ -170,7 +180,7 @@
       s.setAttribute('y', (pt[1] - 3).toFixed(1));
     });
 
-    const traceOp = ease((p - .76) / .16);
+    const traceOp = ease((p - .78) / .14);
     tracesG.setAttribute('opacity', traceOp.toFixed(3));
     if (traceOp > 0.01) {
       tracePts.forEach((pts, idx) => {
@@ -183,13 +193,13 @@
       });
     }
 
-    parts.forEach((partEl, i) => partEl.classList.toggle('on', p > .08 + i * .1));
+    parts.forEach((partEl, i) => partEl.classList.toggle('on', p > .05 + i * .11));
     const pct = Math.min(100, Math.round(p * 100));
     pctEl.textContent = String(pct).padStart(2, '0') + '%';
     fillEl.style.width = pct + '%';
 
-    stage.style.opacity = 1 - ease((p - .54) / .14);
-    bg.style.opacity = 1 - ease((p - .86) / .12);
+    stage.style.opacity = 1 - ease((p - .60) / .14);
+    bg.style.opacity = 1 - ease((p - .88) / .10);
     q('svg').style.opacity = 1 - ease((p - .94) / .06);
     if (p > .992) return remove();
     requestAnimationFrame(frame);

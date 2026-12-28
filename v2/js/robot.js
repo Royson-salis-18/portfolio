@@ -635,7 +635,7 @@
         heroInitialSlapped = true;
         slapHeroCard();
         rsbNext.textContent = 'NEXT →';
-        speak('Incoming... watch the card! 👋💥', { tag: 'RS-BOT // WILL SMITH', isTour: true });
+        speak('Incoming... watch the card! 👋💥', { tag: 'RS-BOT', isTour: true });
         return;
       }
       tourStep += 1;
@@ -693,6 +693,16 @@
       clearTimeout(heroSlapTimer);
       clearTimeout(heroBubbleTimer);
       if (lastSectionId !== 'top' || finale) return;
+      if (window.__bpiActive) {
+        if (!window.__bpiRobotWait) {
+          window.__bpiRobotWait = true;
+          window.addEventListener('bpi:done', () => {
+            window.__bpiRobotWait = false;
+            setTimeout(scheduleHeroSlap, 1800);
+          }, { once: true });
+        }
+        return;
+      }
       if (!heroInitialSlapped) {
         heroSlapTimer = setTimeout(() => {
           if (lastSectionId === 'top' && !finale && !portalBusy && window.scrollY < window.innerHeight * 0.35 && tourStep < 0) {
@@ -1047,8 +1057,8 @@
               sfx('slap');
               window.HeroCardPhysics?.slap?.(9.5 + Math.random() * 4.5, (Math.random() - 0.5) * 4.0);
               speak('Keep my portfolio’s name out ya— jk, front side looks better anyway! 😎', {
-                tag: 'RS-BOT // SLAP',
-                duration: 7500,
+                tag: 'RS-BOT',
+                duration: 6000,
                 isTour: tourStep === 0
               });
             }
