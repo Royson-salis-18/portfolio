@@ -524,7 +524,10 @@
     window.addEventListener('keydown', unlockAudio, { passive: true });
     window.addEventListener('touchstart', unlockAudio, { passive: true });
 
+    const isBotHidden = () => document.body.classList.contains('on-sheet');
+
     function sfx(type) {
+      if (isBotHidden()) return;
       const ctx = getCtx();
       if (!ctx || ctx.state !== 'running') return;
       const now = ctx.currentTime;
@@ -922,6 +925,11 @@
           if (!entry.isIntersecting) return;
           const el = entry.target;
           const id = el.id;
+          if (el.hasAttribute('data-model') && window.innerWidth >= 960) {
+            hideSpeech();
+            if (id) lastSectionId = id;
+            return;
+          }
           const isContactToExp = (lastSectionId === 'contact' && id === 'experience') || (lastSectionId === 'experience' && id === 'contact');
 
           if (id === 'also' || el.matches('footer')) {
@@ -1002,6 +1010,13 @@
       if (document.hidden) { raf = 0; return; }
       raf = requestAnimationFrame(loop);
       const dt = min(clock.getDelta(), 0.05);
+      if (isBotHidden()) {
+        isWalking = false;
+        velX = 0;
+        velY = 0;
+        stepSoundClock = 0.2;
+        return;
+      }
       time += dt;
       animT += dt;
       fade = min(1, fade + dt / 0.35);

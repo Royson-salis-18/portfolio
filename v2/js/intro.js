@@ -171,16 +171,17 @@
     return [fallback.left + x / 440 * fallback.width, fallback.top + y / 700 * fallback.height];
   };
 
+  const h1El = document.querySelector('#top h1');
+  if (h1El) q('h2').style.fontFamily = getComputedStyle(h1El).fontFamily;
+  const wireFrameEl = document.querySelector('#top .panel-wire-frame');
+
   (function frame(now) {
     if (done) return;
     if (location.hash || window.scrollY > 5) return abortImmediate();
     p += (target - p) * .06;
-    const h1 = document.querySelector('#top h1');
-    if (h1) q('h2').style.fontFamily = getComputedStyle(h1).fontFamily;
 
     const W = innerWidth, H = innerHeight;
-    const el = document.querySelector('#top .panel-wire-frame');
-    const ctm = el && typeof el.getScreenCTM === 'function' ? el.getScreenCTM() : null;
+    const ctm = wireFrameEl && typeof wireFrameEl.getScreenCTM === 'function' ? wireFrameEl.getScreenCTM() : null;
     const fallback = { left: W / 2 - 220, top: H / 2 - 350, width: 440, height: 700 };
 
     const draw = 1 - Math.pow(1 - clamp((now - start) / 1200), 3);

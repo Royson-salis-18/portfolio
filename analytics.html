@@ -4,504 +4,83 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <title>RS // Portfolio Analytics</title>
+  <title>RS // Portfolio Intelligence Centre</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
-  <style>
-    :root {
-      --bg: #060607;
-      --bg2: #0d0e10;
-      --card: #111318;
-      --paper: #f4f4f2;
-      --line: rgba(255, 255, 255, 0.1);
-      --acc: #ff5a36;
-      --ink: #f4f4f2;
-      --dim: #85898f;
-      --ok: #34d399;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background:
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        var(--bg);
-      background-size: 28px 28px;
-      color: var(--ink);
-      font-family: "Manrope", system-ui, sans-serif;
-    }
-    .mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
-    .wrap {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 16px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    @media (min-width: 1025px) {
-      html, body { height: 100vh; overflow: hidden; }
-      .wrap { height: 100vh; }
-      #dashMain { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
-      .master-detail { flex: 1; min-height: 0; }
-    }
-
-    /* Top Pill Bar */
-    .topbar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-      flex-shrink: 0;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-mark {
-      width: 34px; height: 34px; display: grid; place-items: center;
-      background: var(--acc); color: #060607; font-weight: 700; font-size: 13px;
-      font-family: "JetBrains Mono", monospace; border-radius: 8px;
-    }
-    .pill-nav {
-      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px;
-      padding: 4px; background: var(--paper); border-radius: 999px;
-    }
-    .pill-tab {
-      padding: 6px 13px; border-radius: 999px; border: 0; background: transparent;
-      color: #16181d; font-family: "Space Grotesk", sans-serif; font-size: 12px; font-weight: 600;
-      cursor: pointer; text-decoration: none;
-    }
-    .pill-tab.active { background: var(--acc); color: #060607; }
-    .pill-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-    .btn {
-      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line);
-      background: var(--bg2); color: var(--ink); font-family: "JetBrains Mono", monospace;
-      font-size: 11px; cursor: pointer; text-decoration: none;
-    }
-    .btn:hover { border-color: var(--acc); color: var(--acc); }
-    .btn.acc { background: var(--acc); color: #060607; border-color: var(--acc); font-weight: 600; }
-
-    /* Auth Gate */
-    .gate {
-      max-width: 420px; margin: 14vh auto; padding: 28px;
-      background: var(--bg2); border: 1px solid var(--line); border-radius: 16px;
-      box-shadow: 0 28px 80px rgba(0,0,0,0.8);
-    }
-    .gate input {
-      width: 100%; padding: 11px 13px; margin: 14px 0 10px; border-radius: 10px;
-      background: #060607; border: 1px solid var(--line); color: var(--ink);
-      font-family: "JetBrains Mono", monospace; font-size: 13px;
-    }
-    .gate input:focus { outline: none; border-color: var(--acc); }
-    .err { color: #ff7a5c; font-size: 12px; min-height: 18px; margin-top: 8px; }
-
-    /* Page Head */
-    .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-shrink: 0; }
-    .page-head h1 { margin: 0; font-family: "Space Grotesk", sans-serif; font-size: 26px; letter-spacing: -0.03em; font-weight: 500; }
-    .status-chip {
-      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
-      background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.35);
-      color: var(--ok); font-size: 10.5px;
-    }
-    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
-
-    /* Compact Bento Top */
-    .bento-top { display: grid; grid-template-columns: 1.45fr 1fr; gap: 12px; flex-shrink: 0; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
-    .kpi-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .kpi-lbl { font-size: 11px; color: var(--dim); }
-    .kpi-num { font-family: "Space Grotesk", sans-serif; font-size: 28px; font-weight: 600; margin-top: 3px; letter-spacing: -0.03em; }
-    .depth-strip {
-      margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line);
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
-    }
-    .depth-seg small { display: block; font-size: 10.5px; color: var(--dim); margin-bottom: 4px; }
-    .depth-bar { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
-    .depth-bar i { display: block; height: 100%; background: var(--acc); border-radius: 999px; }
-
-    .stack-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-    .slot {
-      padding: 11px 12px; border-radius: 12px; background: var(--bg2); border: 1px solid var(--line);
-      display: flex; flex-direction: column; justify-content: space-between; min-height: 82px;
-    }
-    .slot.hot { background: var(--acc); color: #060607; border-color: var(--acc); }
-    .slot.hot small { color: rgba(6,6,7,0.75); }
-    .slot b { font-family: "Space Grotesk", sans-serif; font-size: 22px; }
-    .slot small { font-size: 10.5px; color: var(--dim); }
-
-    /* Master-Detail (Locked to remaining viewport height) */
-    .master-detail { display: grid; grid-template-columns: 0.9fr 1.4fr; gap: 12px; min-height: 0; }
-    .paper-list {
-      background: var(--paper); color: #060607; border-radius: 18px; padding: 16px;
-      display: flex; flex-direction: column; min-height: 0;
-    }
-    .paper-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-shrink: 0; }
-    .paper-head h2 { margin: 0; font-family: "Space Grotesk", sans-serif; font-size: 16px; }
-    #sectionList {
-      flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px;
-    }
-    .sec-row {
-      display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 10px;
-      padding: 8px 12px; border-radius: 10px; cursor: pointer;
-      background: rgba(6, 6, 7, 0.04); transition: all 0.14s ease; flex-shrink: 0;
-    }
-    .sec-row:hover { background: rgba(6, 6, 7, 0.08); }
-    .sec-row.active { background: #0d0e10; color: var(--ink); }
-    .sec-row.active .sec-pill { background: var(--acc); color: #060607; }
-    .sec-pill { padding: 2px 8px; border-radius: 999px; background: rgba(6,6,7,0.08); font-family: "JetBrains Mono", monospace; font-size: 10px; }
-
-    .detail-pane {
-      background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px;
-      display: flex; flex-direction: column; gap: 12px; min-height: 0;
-    }
-    .detail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; flex-shrink: 0; }
-    .mini-box { padding: 10px 12px; border-radius: 10px; background: var(--bg2); border: 1px solid var(--line); }
-    .mini-box span { font-size: 10.5px; color: var(--dim); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .mini-box b { font-family: "Space Grotesk", sans-serif; font-size: 20px; display: block; margin-top: 4px; }
-
-    .stream-scroll { flex: 1; min-height: 0; overflow-y: auto; border-top: 1px solid var(--line); }
-    table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
-    th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
-    th { position: sticky; top: 0; background: var(--card); color: var(--dim); font-family: "JetBrains Mono", monospace; font-size: 10px; }
-    .ev-tag { padding: 2px 7px; border-radius: 999px; background: rgba(255,90,54,0.14); color: #ff8b67; font-size: 10px; }
-
-    /* Expand Modal */
-    .exp-modal {
-      position: fixed; inset: 0; z-index: 60; background: rgba(5, 5, 6, 0.86);
-      backdrop-filter: blur(8px); display: grid; place-items: center; padding: 24px;
-    }
-    .exp-box {
-      width: min(1120px, 100%); max-height: 86vh; background: var(--card);
-      border: 1px solid var(--line); border-radius: 18px; padding: 22px;
-      display: flex; flex-direction: column; gap: 14px;
-    }
-    .exp-body { flex: 1; min-height: 0; overflow-y: auto; }
-    [hidden] { display: none !important; }
-
-    @media (max-width: 1024px) {
-      .bento-top, .master-detail { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 640px) {
-      .kpi-3, .depth-strip, .detail-grid, .stack-cards { grid-template-columns: 1fr; }
-    }
-  </style>
+  <link rel="stylesheet" href="v2/css/analytics.css?v=3.0">
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark">RS</div>
-        <nav class="pill-nav" aria-label="Analytics views">
-          <button class="pill-tab active" data-view="overview" type="button">Overview</button>
-          <button class="pill-tab" data-view="interactions" type="button">Interactions</button>
-          <button class="pill-tab" data-view="stream" type="button">Live Stream</button>
-          <a class="pill-tab" href="/">Portfolio ↗</a>
-        </nav>
-      </div>
-      <div class="pill-actions">
-        <span class="status-chip mono" id="storeBadge" hidden><span class="status-dot"></span><span id="storeText">LIVE</span></span>
-        <button class="btn" id="expandViewBtn" hidden>Expand Full View ↗</button>
-        <button class="btn" id="ignoreIpBtn" hidden>Ignore My IP</button>
-        <button class="btn" id="resetBtn" hidden>Reset</button>
-        <button class="btn" id="refreshBtn" hidden>Refresh</button>
-        <button class="btn acc" id="logoutBtn" hidden>Lock</button>
-      </div>
-    </header>
-
-    <section class="gate" id="authGate">
-      <div class="mono" style="font-size:11px;color:#ff8b67;">ZERO-TRUST GATE // HMAC-SHA256</div>
-      <h2 style="margin:8px 0 6px;font-family:'Space Grotesk',sans-serif;">Owner Passphrase Required</h2>
-      <p style="margin:0;color:var(--dim);font-size:13px;line-height:1.5;">Verified server-side with rate limiting and HttpOnly cookies.</p>
+  <main class="gate-wrap" id="authGate">
+    <section class="gate-card">
+      <div class="gate-kicker mono">Zero-Trust Gate // HMAC-SHA256</div>
+      <h1>Portfolio Intelligence Centre</h1>
+      <p>Owner passphrase required. Verified server-side with rate limiting and HttpOnly cookies.</p>
       <form id="loginForm">
-        <input type="password" id="passInput" placeholder="Enter admin passphrase" autocomplete="current-password" required>
-        <button class="btn acc" type="submit" style="width:100%;padding:11px;">Unlock Command Center →</button>
-        <div class="err mono" id="errBox"></div>
+        <input class="input" type="password" id="passInput" placeholder="Enter admin passphrase" autocomplete="current-password" required style="width:100%;margin-bottom:10px;">
+        <button class="btn primary" type="submit" style="width:100%;padding:10px;">Unlock Intelligence Centre →</button>
+        <div class="mono" id="errBox" style="color:var(--err);font-size:11.5px;margin-top:8px;min-height:16px;"></div>
       </form>
     </section>
+  </main>
 
-    <main id="dashMain" hidden>
-      <div class="page-head">
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+      <div class="sb-brand">
+        <div class="sb-mark mono">RS</div>
         <div>
-          <div class="mono" style="font-size:10.5px;color:#ff8b67;">ROYSON.VERCEL.APP // TELEMETRY</div>
-          <h1>Visitor Intelligence</h1>
+          <div class="sb-title">Intelligence Centre</div>
+          <div class="sb-sub mono">royson.vercel.app</div>
         </div>
-        <div class="mono" style="font-size:11.5px;color:var(--dim);" id="ipSummary">0 unique IPs · 0 self-hits ignored</div>
       </div>
-
-      <section class="bento-top">
-        <div class="card">
-          <div class="kpi-3">
-            <div><span class="kpi-lbl">Page Views</span><div class="kpi-num" id="kViews">0</div></div>
-            <div><span class="kpi-lbl">Unique IPs / Sessions</span><div class="kpi-num" id="kSessions">0 / 0</div></div>
-            <div><span class="kpi-lbl">Total Interactions</span><div class="kpi-num" id="kInter">0</div></div>
-          </div>
-          <div class="depth-strip" id="depthStrip"></div>
-        </div>
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="kpi-lbl">Device &amp; Engagement Mix</span>
-            <span class="mono" style="font-size:11px;color:#ff8b67;" id="kDeepRate">0% deep read</span>
-          </div>
-          <div class="stack-cards" id="deviceStack"></div>
-        </div>
-      </section>
-
-      <section class="master-detail">
-        <div class="paper-list">
-          <div class="paper-head">
-            <h2>Viewed Till Where</h2>
-            <span class="mono" style="font-size:10.5px;color:#525866;">Scroll or click</span>
-          </div>
-          <div id="sectionList"></div>
-        </div>
-
-        <div class="detail-pane">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-shrink:0;">
-            <div>
-              <div class="mono" style="font-size:10.5px;color:#ff8b67;">SELECTED SECTION</div>
-              <h2 id="detailTitle" style="margin:2px 0 0;font-family:'Space Grotesk',sans-serif;font-size:18px;">All Sections</h2>
-            </div>
-            <div style="display:flex;gap:6px;">
-              <button class="btn" id="clearSecBtn" type="button">Show All</button>
-              <button class="btn" id="expandStreamBtn" type="button">Expand Stream ↗</button>
-            </div>
-          </div>
-          <div class="detail-grid" id="detailCards"></div>
-          <div class="stream-scroll">
-            <table>
-              <thead><tr><th>TIME</th><th>EVENT</th><th>TARGET</th><th>DEVICE</th><th>SCROLL</th><th>IP / SESSION</th></tr></thead>
-              <tbody id="recentBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- Full Expand Overlay Modal -->
-  <div class="exp-modal" id="expandModal" hidden role="dialog" aria-modal="true" aria-label="Expanded Telemetry View">
-    <div class="exp-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <div>
-          <div class="mono" style="font-size:10.5px;color:#ff8b67;">FULL TELEMETRY INSPECTOR</div>
-          <h2 style="margin:2px 0 0;font-family:'Space Grotesk',sans-serif;font-size:20px;">All Sections, Interactions &amp; Activity</h2>
-        </div>
-        <button class="btn acc" id="closeExpandBtn" type="button">Close ✕</button>
+      <nav class="sb-nav">
+        <button class="nav-item active" data-view="overview" type="button"><span>Overview</span><span class="nav-badge">—</span></button>
+        <button class="nav-item" data-view="visitors" type="button"><span>Visitors</span><span class="nav-badge">—</span></button>
+        <button class="nav-item" data-view="engagement" type="button"><span>Engagement</span></button>
+        <button class="nav-item" data-view="sections" type="button"><span>Section Intelligence</span></button>
+        <button class="nav-item" data-view="stream" type="button"><span>Interaction Stream</span><span class="nav-badge">—</span></button>
+        <button class="nav-item" data-view="devices" type="button"><span>Devices &amp; Geography</span></button>
+        <button class="nav-item" data-view="sessions" type="button"><span>Sessions</span><span class="nav-badge">—</span></button>
+        <button class="nav-item" data-view="live" type="button"><span>Live Activity</span></button>
+        <button class="nav-item" data-view="health" type="button"><span>System Health</span><span class="nav-badge">OK</span></button>
+        <button class="nav-item" data-view="settings" type="button"><span>Settings</span></button>
+      </nav>
+      <div class="sb-foot">
+        <a class="btn" href="/">Portfolio ↗</a>
+        <button class="btn" id="logoutBtn" type="button">Lock Session</button>
       </div>
-      <div class="exp-body" id="expandBody"></div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div class="tb-left">
+          <button class="btn mob-menu-btn" id="mobMenuBtn" type="button">Menu</button>
+          <span class="conn-pill mono" id="connPill"><span class="conn-dot"></span><span id="connText">CONNECTED</span></span>
+          <span class="mono" id="clockText" style="font-size:11px;color:var(--dim);"></span>
+        </div>
+        <div class="tb-right">
+          <select class="select" id="rangeSelect" aria-label="Date range">
+            <option value="24h">Last 24 hours</option>
+            <option value="7d" selected>Last 7 days</option>
+            <option value="30d">Last 30 days</option>
+            <option value="90d">Last 90 days</option>
+            <option value="custom">Custom range</option>
+          </select>
+          <span id="customRangeBox" class="toolbar" hidden>
+            <input class="input" type="date" id="fromDate" aria-label="From date">
+            <input class="input" type="date" id="toDate" aria-label="To date">
+            <button class="btn" id="applyCustomBtn" type="button">Apply</button>
+          </span>
+          <button class="btn" id="refreshBtn" type="button">Refresh</button>
+          <button class="btn" id="exportCsvBtn" type="button">CSV</button>
+          <button class="btn" id="exportJsonBtn" type="button">JSON</button>
+        </div>
+      </header>
+
+      <main class="content" id="viewContainer"></main>
     </div>
   </div>
 
-  <script>
-    const authGate = document.getElementById('authGate');
-    const dashMain = document.getElementById('dashMain');
-    const errBox = document.getElementById('errBox');
-    const refreshBtn = document.getElementById('refreshBtn');
-    const logoutBtn = document.getElementById('logoutBtn');
-    const storeBadge = document.getElementById('storeBadge');
-    const storeText = document.getElementById('storeText');
-    const ignoreIpBtn = document.getElementById('ignoreIpBtn');
-    const resetBtn = document.getElementById('resetBtn');
-    const expandViewBtn = document.getElementById('expandViewBtn');
-    const expandModal = document.getElementById('expandModal');
-    const expandBody = document.getElementById('expandBody');
-
-    let memToken = '';
-    let lastData = null;
-    let selectedSec = 'all';
-    let activeView = 'overview';
-
-    const SECTION_ORDER = [
-      ['top', '01 · Hero Desk'],
-      ['rca', '02 · Microservice Mapper'],
-      ['aris', '03 · ARIS Telemetry'],
-      ['armor', '04 · ARMOR Safety'],
-      ['nutri', '05 · NutriTech'],
-      ['contact', '06 · Karkala Globe'],
-      ['experience', '07 · Experience'],
-      ['about', '08 · Toolkit'],
-      ['also', '09 · Experiments'],
-      ['footer', '10 · Footer Dock']
-    ];
-
-    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-    function buildTableRows(rows) {
-      return rows.map((r) => `
-        <tr>
-          <td class="mono">${esc(new Date(r.ts).toLocaleTimeString())}</td>
-          <td class="mono"><span class="ev-tag">${esc(r.type)}</span></td>
-          <td class="mono">${esc(r.label || '—')}</td>
-          <td>${esc(r.device)}</td>
-          <td class="mono">${Number(r.depth) || 0}%</td>
-          <td class="mono">${esc(r.ip || '—')} / ${esc(r.sid)}</td>
-        </tr>`).join('') || '<tr><td colspan="6" style="color:var(--dim);">No matching events yet.</td></tr>';
-    }
-
-    function renderDashboard() {
-      if (!lastData) return;
-      const d = lastData;
-      const views = Math.max(1, d.totals.views || 0);
-      const sec = d.sections || {};
-      const dv = d.devices || {};
-      const sb = d.scrollBuckets || {};
-      const ev = d.events || {};
-
-      document.getElementById('kViews').textContent = d.totals.views || 0;
-      document.getElementById('kSessions').textContent = `${d.totals.uniqueIps || 0} / ${d.totals.uniqueSessions || 0}`;
-      document.getElementById('kInter').textContent = d.totals.interactions || 0;
-      document.getElementById('ipSummary').textContent = `${d.totals.uniqueIps || 0} unique IPs · ${d.totals.ignoredHits || 0} self-hits ignored`;
-      const deepPct = d.totals.views ? Math.min(100, Math.round(((sec.experience || 0) / views) * 100)) : 0;
-      document.getElementById('kDeepRate').textContent = `${deepPct}% reached Experience`;
-
-      const maxBucket = Math.max(1, sb['0-25%'] || 0, sb['26-50%'] || 0, sb['51-75%'] || 0, sb['76-100%'] || 0);
-      document.getElementById('depthStrip').innerHTML = ['0-25%', '26-50%', '51-75%', '76-100%'].map((b) => {
-        const val = sb[b] || 0;
-        return `<div class="depth-seg"><small class="mono">${b} (${val})</small><div class="depth-bar"><i style="width:${Math.round((val / maxBucket) * 100)}%"></i></div></div>`;
-      }).join('');
-
-      document.getElementById('deviceStack').innerHTML = [
-        { lbl: 'Desktop', val: dv.desktop || 0, hot: true },
-        { lbl: 'Mobile', val: dv.mobile || 0, hot: false },
-        { lbl: 'Tablet', val: dv.tablet || 0, hot: false }
-      ].map((x) => `<div class="slot ${x.hot ? 'hot' : ''}"><small class="mono">${x.lbl}</small><b>${x.val}</b></div>`).join('');
-
-      document.getElementById('sectionList').innerHTML = SECTION_ORDER.map(([id, name]) => {
-        const cnt = sec[id] || 0;
-        const pct = d.totals.views ? Math.min(100, Math.round((cnt / views) * 100)) : 0;
-        return `<div class="sec-row ${selectedSec === id ? 'active' : ''}" data-sec="${id}">
-          <span style="font-weight:600;font-size:12.5px;">${name}</span>
-          <span class="sec-pill">${pct}%</span>
-          <b class="mono" style="font-size:12.5px;">${cnt}</b>
-        </div>`;
-      }).join('');
-
-      const topEvents = Object.entries(ev).sort((a, b) => b[1] - a[1]).slice(0, 3);
-      document.getElementById('detailTitle').textContent = selectedSec === 'all' ? 'All Sections & Top Actions' : `Section: #${selectedSec}`;
-      document.getElementById('detailCards').innerHTML = (topEvents.length ? topEvents : [['No actions yet', 0]]).map(([k, v]) => `
-        <div class="mini-box"><span class="mono">${esc(k)}</span><b>${v}</b></div>
-      `).join('');
-
-      const rows = (d.recent || []).filter((r) => {
-        if (activeView === 'interactions' && (r.type === 'pageview' || r.type === 'section_view' || r.type === 'scroll_depth')) return false;
-        if (selectedSec !== 'all' && r.label !== selectedSec) return false;
-        return true;
-      });
-      document.getElementById('recentBody').innerHTML = buildTableRows(rows);
-    }
-
-    function openExpandModal() {
-      if (!lastData) return;
-      const d = lastData;
-      const allEvents = Object.entries(d.events || {}).sort((a, b) => b[1] - a[1]);
-      const allRefs = Object.entries(d.referrers || {}).sort((a, b) => b[1] - a[1]);
-      expandBody.innerHTML = `
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:18px;">
-          <div class="card"><div class="kpi-lbl">All Interactions</div>${allEvents.length ? allEvents.map(([k, v]) => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px;"><span class="mono">${esc(k)}</span><b>${v}</b></div>`).join('') : '<p style="color:var(--dim);font-size:12px;">No interactions yet.</p>'}</div>
-          <div class="card"><div class="kpi-lbl">Referrers</div>${allRefs.length ? allRefs.map(([k, v]) => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px;"><span class="mono">${esc(k)}</span><b>${v}</b></div>`).join('') : '<p style="color:var(--dim);font-size:12px;">Direct only.</p>'}</div>
-        </div>
-        <div class="card">
-          <div class="kpi-lbl" style="margin-bottom:8px;">Complete Recent Activity (${(d.recent || []).length} events)</div>
-          <table><thead><tr><th>TIME</th><th>EVENT</th><th>TARGET</th><th>DEVICE</th><th>SCROLL</th><th>IP / SESSION</th></tr></thead>
-          <tbody>${buildTableRows(d.recent || [])}</tbody></table>
-        </div>`;
-      expandModal.hidden = false;
-    }
-
-    async function loadStats() {
-      try {
-        const headers = memToken ? { Authorization: `Bearer ${memToken}` } : {};
-        const res = await fetch('/api/analytics', { credentials: 'include', headers });
-        if (res.status === 401) {
-          authGate.hidden = false; dashMain.hidden = true;
-          [refreshBtn, logoutBtn, storeBadge, ignoreIpBtn, resetBtn, expandViewBtn].forEach((b) => { b.hidden = true; });
-          return;
-        }
-        const text = await res.text();
-        let data = {};
-        try { data = JSON.parse(text); } catch {
-          errBox.textContent = `Server returned non-JSON (${res.status}). Open https://royson.vercel.app/analytics.html or run "npx vercel dev".`;
-          return;
-        }
-        if (!data.ok) { errBox.textContent = data.error || 'Error loading analytics'; return; }
-        lastData = data;
-        authGate.hidden = true; dashMain.hidden = false;
-        [refreshBtn, logoutBtn, storeBadge, ignoreIpBtn, resetBtn, expandViewBtn].forEach((b) => { b.hidden = false; });
-        storeText.textContent = data.storage === 'kv' ? 'UPSTASH KV' : 'MEMORY';
-        const ipIgn = data.ownerIp?.ignored;
-        ignoreIpBtn.textContent = ipIgn ? `Ignoring My IP (${data.ownerIp?.hash || ''})` : `Ignore My IP (${data.ownerIp?.hash || ''})`;
-        ignoreIpBtn.style.borderColor = ipIgn ? 'var(--ok)' : 'var(--line)';
-        ignoreIpBtn.style.color = ipIgn ? 'var(--ok)' : 'var(--ink)';
-        renderDashboard();
-      } catch (err) {
-        errBox.textContent = err.message || 'Network error loading analytics.';
-      }
-    }
-
-    document.getElementById('sectionList').addEventListener('click', (e) => {
-      const row = e.target.closest('.sec-row');
-      if (!row) return;
-      selectedSec = selectedSec === row.dataset.sec ? 'all' : row.dataset.sec;
-      renderDashboard();
-    });
-    document.getElementById('clearSecBtn').addEventListener('click', () => { selectedSec = 'all'; renderDashboard(); });
-    document.getElementById('expandStreamBtn').addEventListener('click', openExpandModal);
-    expandViewBtn.addEventListener('click', openExpandModal);
-    document.getElementById('closeExpandBtn').addEventListener('click', () => { expandModal.hidden = true; });
-    expandModal.addEventListener('click', (e) => { if (e.target === expandModal) expandModal.hidden = true; });
-
-    document.querySelectorAll('.pill-tab[data-view]').forEach((tab) => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.pill-tab[data-view]').forEach((t) => t.classList.remove('active'));
-        tab.classList.add('active');
-        activeView = tab.dataset.view;
-        renderDashboard();
-      });
-    });
-
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
-      e.preventDefault(); errBox.textContent = '';
-      const btn = e.target.querySelector('button[type="submit"]');
-      const orig = btn.textContent; btn.disabled = true; btn.textContent = 'Verifying...';
-      try {
-        const password = document.getElementById('passInput').value;
-        const res = await fetch('/api/analytics?action=login', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          credentials: 'include', body: JSON.stringify({ password })
-        });
-        const text = await res.text();
-        let data = {};
-        try { data = JSON.parse(text); } catch {
-          errBox.textContent = `Server returned non-JSON (${res.status}). Open https://royson.vercel.app/analytics.html or run "npx vercel dev".`;
-          return;
-        }
-        if (!data.ok) { errBox.textContent = data.error || 'Authentication failed'; return; }
-        if (data.token) memToken = data.token;
-        document.getElementById('passInput').value = '';
-        await loadStats();
-      } catch (err) {
-        errBox.textContent = err.message || 'Login request failed.';
-      } finally {
-        btn.disabled = false; btn.textContent = orig;
-      }
-    });
-
-    refreshBtn.addEventListener('click', loadStats);
-    ignoreIpBtn.addEventListener('click', async () => {
-      const headers = memToken ? { Authorization: `Bearer ${memToken}` } : {};
-      await fetch('/api/analytics?action=toggle-ignore-ip', { method: 'POST', credentials: 'include', headers });
-      loadStats();
-    });
-    resetBtn.addEventListener('click', async () => {
-      if (!confirm('Reset all recorded analytics counters and activity feed?')) return;
-      const headers = memToken ? { Authorization: `Bearer ${memToken}` } : {};
-      await fetch('/api/analytics?action=reset', { method: 'POST', credentials: 'include', headers });
-      loadStats();
-    });
-    logoutBtn.addEventListener('click', async () => {
-      memToken = '';
-      await fetch('/api/analytics?action=logout', { method: 'POST', credentials: 'include' });
-      loadStats();
-    });
-
-    loadStats();
-  </script>
+  <script defer src="v2/js/analytics-ui.js?v=3.0"></script>
 </body>
 </html>
