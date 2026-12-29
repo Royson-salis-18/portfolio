@@ -1791,13 +1791,14 @@ const $ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a = 0, b 
   addEventListener('keydown', e => { if (e.key === 'Escape' && !md.hidden) close(); });
 })();
 
-/* theme switch: adds the black/blue button to the bottom navbar */
+/* theme switch: on hold for now
 (() => {
   const body = document.body, dock = document.querySelector('.top'); if (!dock) return;
   const b = document.createElement('button'); b.type = 'button'; b.id = 'themeSw'; b.className = 'sw'; b.title = 'Black = dark mode · Blue = light mode';
   b.setAttribute('aria-label', 'Switch between black dark mode and blue light mode'); b.innerHTML = '<span>Black</span><span>Blue</span><i></i>';
   b.addEventListener('click', () => body.classList.toggle('light')); dock.appendChild(b);
 })();
+*/
 
 /* Clear the fixed section dock while the footer is in view. */
 (() => {

@@ -58,7 +58,7 @@
     { label: '06 · Interests', hint: 'Section', run: () => document.getElementById('interests')?.scrollIntoView({ behavior: 'auto' }) },
     { label: '07 · Off-script', hint: 'Section', run: () => document.getElementById('joke')?.scrollIntoView({ behavior: 'auto' }) },
     { label: '08 · Smaller Experiments & Certs', hint: 'Section', run: () => document.getElementById('also')?.scrollIntoView({ behavior: 'auto' }) },
-    { label: 'Toggle Blue / Black Mode', hint: 'Key B', run: () => document.body.classList.toggle('light') },
+    // { label: 'Toggle Blue / Black Mode', hint: 'Key B', run: () => document.body.classList.toggle('light') },
     { label: 'Open Karkala Blueprint Map', hint: 'Map', run: () => { if (typeof window.openMap === 'function') window.openMap(innerWidth / 2, innerHeight / 2); } },
     { label: 'Open Legacy v1.5.3 (Standalone)', hint: 'Archive', run: () => { window.location.href = 'v1.5.3.html'; } }
   ];
@@ -120,10 +120,11 @@
       return;
     }
     if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === 'b' || e.key === 'B') {
-      e.preventDefault();
-      document.body.classList.toggle('light');
-    } else if (e.key === '/') {
+    // if (e.key === 'b' || e.key === 'B') {
+    //   e.preventDefault();
+    //   document.body.classList.toggle('light');
+    // } else
+    if (e.key === '/') {
       e.preventDefault();
       openCmd();
     }

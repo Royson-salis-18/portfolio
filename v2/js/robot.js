@@ -814,6 +814,7 @@
       pointerY = e.clientY;
     };
     const onNavClick = (e) => {
+      if (isBotHidden()) return;
       const link = e.target.closest('.top a[href^="#"], .hero-quick-corner a[href^="#"], .system-project-index a[href^="#"], .foot-quick-links a[href^="#"], .foot-standard a[href^="#"]');
       if (!link) return;
       const href = link.getAttribute('href');
@@ -1010,7 +1011,7 @@
       if (document.hidden) { raf = 0; return; }
       raf = requestAnimationFrame(loop);
       const dt = min(clock.getDelta(), 0.05);
-      if (isBotHidden()) {
+      if (isBotHidden() && telePhase === 0) {
         isWalking = false;
         velX = 0;
         velY = 0;
