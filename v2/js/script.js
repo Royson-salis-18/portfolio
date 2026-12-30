@@ -739,7 +739,14 @@ const $ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a = 0, b 
   let renderer;
   try { renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' }); }
   catch (e) { body.classList.add('no-gl', 'ready'); return; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  let isSoftwareGL = false;
+  try {
+    const gl = renderer.getContext();
+    const dbg = gl && gl.getExtension('WEBGL_debug_renderer_info');
+    const ren = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '') : '';
+    isSoftwareGL = /SwiftShader|llvmpipe|Software|Mesa/i.test(ren);
+  } catch {}
+  renderer.setPixelRatio(isSoftwareGL ? 1 : Math.min(devicePixelRatio, 1.5));
   renderer.setClearColor(0x111414, 1);
   const world = new T.Scene();
   const cam = new T.PerspectiveCamera(36, 1, 0.1, 1800);
@@ -1316,8 +1323,14 @@ const $ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a = 0, b 
   const tmpV = new T.Vector3();
 
   let stageRaf = 0;
+  let lastRenderAt = 0;
   function frame(now) {
     if (document.hidden) { stageRaf = 0; return; }
+    if (isSoftwareGL && lastRenderAt && now - lastRenderAt < 250) {
+      stageRaf = requestAnimationFrame(frame);
+      return;
+    }
+    lastRenderAt = now;
     const time = now * 0.001;
     const max = maxScroll;
     let s = computeS();
@@ -1466,15 +1479,15 @@ const $ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a = 0, b 
     if (hoverKarkala && !dragA) {
       hud.textContent = 'Karkala · 13.215° N, 74.9925° E — Click to open map';
       hud.classList.add('acc', 'on');
-      document.body.style.cursor = 'pointer';
+      if (document.body.style.cursor !== 'pointer') document.body.style.cursor = 'pointer';
     } else if (hoverPt && !dragA) {
       hud.textContent = hoverPt.name;
       hud.classList.toggle('acc', !!hoverPt.accent);
       hud.classList.add('on');
-      document.body.style.cursor = 'pointer';
+      if (document.body.style.cursor !== 'pointer') document.body.style.cursor = 'pointer';
     } else {
-      hud.classList.remove('on');
-      if (!dragA) document.body.style.cursor = '';
+      if (hud.classList.contains('on')) hud.classList.remove('on');
+      if (!dragA && document.body.style.cursor !== '') document.body.style.cursor = '';
     }
 
     { const M = body.classList.contains('paper') ? 2 : body.classList.contains('light') ? 1 : 0; if (M !== themeL) { themeL = M; const c = M === 2 ? 0x1d4ed8 : M === 1 ? 0xffffff : 0xf4f4f0; floorGrid.visible = M !== 2; floorGridPaper.visible = M === 2; lineIn.color.setHex(c); lineIn.opacity = M ? 0.72 : 0.5; coreMat.color.setHex(M === 2 ? 0xeef3fb : M === 1 ? 0x062048 : 0x060707); gratMat.color.setHex(c); landMat.color.setHex(c); hubMat.color.setHex(c); assemblies.forEach(a => { a.lineIn.color.setHex(c); a.lineIn.opacity = M ? 0.84 : 0.5; }); ringMat.color.setHex(c); renderer.setClearColor(M === 2 ? 0xf5f7fb : M === 1 ? 0x123b69 : 0x111414, 1); } }
