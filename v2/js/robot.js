@@ -11,7 +11,14 @@
     if (!T || !cv || window.innerWidth <= 820) return null;
 
     const renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    let isSoftGL = false;
+    try {
+      const gl = renderer.getContext();
+      const dbg = gl && gl.getExtension('WEBGL_debug_renderer_info');
+      const ren = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '') : '';
+      isSoftGL = /SwiftShader|llvmpipe|Software|Mesa/i.test(ren);
+    } catch {}
+    renderer.setPixelRatio(isSoftGL ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
     if (T.sRGBEncoding) renderer.outputEncoding = T.sRGBEncoding;
     if (T.ACESFilmicToneMapping) {
       renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -1007,9 +1014,12 @@
       }
     }
     document.addEventListener('visibilitychange', onVisibilityChange);
-    function loop() {
+    let lastRobotRender = 0;
+    function loop(now) {
       if (document.hidden) { raf = 0; return; }
       raf = requestAnimationFrame(loop);
+      if (isSoftGL && lastRobotRender && now - lastRobotRender < 250) return;
+      lastRobotRender = now || performance.now();
       const dt = min(clock.getDelta(), 0.05);
       if (isBotHidden() && telePhase === 0) {
         isWalking = false;
@@ -1313,7 +1323,7 @@
         window.RobotCompanion.isTouring = bot.isTouring;
       }
     };
-    if ('requestIdleCallback' in window) requestIdleCallback(initBot, { timeout: 1400 });
-    else setTimeout(initBot, 350);
+    if ('requestIdleCallback' in window) requestIdleCallback(initBot, { timeout: 2500 });
+    else setTimeout(initBot, 1200);
   }
 })();

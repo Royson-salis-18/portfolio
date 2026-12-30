@@ -802,7 +802,7 @@ const $ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a = 0, b 
   for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 2; ringPts.push(new T.Vector3(Math.cos(a), Math.sin(a), 0)); }
   const ringGeo = new T.BufferGeometry().setFromPoints(ringPts);
 
-  ORDER.forEach((key, i) => {
+  function buildAssembly(key, i) {
     const k = i + 1;
     const m = XR.M[key]();
     const accHex = COL_HEX[key] || ACC;
@@ -913,7 +913,16 @@ const $ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a = 0, b 
 
     world.add(group);
     assemblies.push({ scene: k, key, group, parts, lineIn: lineInLocal, lineAcc, ctr: new T.Vector3(m.ctr[0], m.ctr[1], m.ctr[2]), packets, pk, pkPos, anchors, rings, nn, bld: 0, ex: 1, manualEx: 0, manualTarget: 0, chipHover: false, chipIdx: -1, selectedIdx: -1, userRotX: 0, userRotY: 0 });
-  });
+  }
+  ORDER.slice(0, 2).forEach((key, i) => buildAssembly(key, i));
+  let nextAsm = 2;
+  function buildNextBatch() {
+    const end = Math.min(ORDER.length, nextAsm + 2);
+    for (let i = nextAsm; i < end; i++) buildAssembly(ORDER[i], i);
+    nextAsm = end;
+    if (nextAsm < ORDER.length) setTimeout(buildNextBatch, 35);
+  }
+  if (ORDER.length > 2) setTimeout(buildNextBatch, 60);
 
   /* contact scene (v2.4): aerospace blueprint 3D globe with occlusion core, real GEO.w continents, great-circle arcs, dual orbits, and Karkala beacon */
   const cg = new T.Group(); cg.position.set((N - 1) * SP, 0, 0);
