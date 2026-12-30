@@ -174,14 +174,22 @@
   const h1El = document.querySelector('#top h1');
   if (h1El) q('h2').style.fontFamily = getComputedStyle(h1El).fontFamily;
   const wireFrameEl = document.querySelector('#top .panel-wire-frame');
+  let cachedW = innerWidth, cachedH = innerHeight;
+  let cachedCtm = wireFrameEl && typeof wireFrameEl.getScreenCTM === 'function' ? wireFrameEl.getScreenCTM() : null;
+  const onIntroResize = () => {
+    cachedW = innerWidth;
+    cachedH = innerHeight;
+    cachedCtm = wireFrameEl && typeof wireFrameEl.getScreenCTM === 'function' ? wireFrameEl.getScreenCTM() : null;
+  };
+  addEventListener('resize', onIntroResize, { passive: true });
 
   (function frame(now) {
     if (done) return;
     if (location.hash || window.scrollY > 5) return abortImmediate();
     p += (target - p) * .06;
 
-    const W = innerWidth, H = innerHeight;
-    const ctm = wireFrameEl && typeof wireFrameEl.getScreenCTM === 'function' ? wireFrameEl.getScreenCTM() : null;
+    const W = cachedW, H = cachedH;
+    const ctm = cachedCtm;
     const fallback = { left: W / 2 - 220, top: H / 2 - 350, width: 440, height: 700 };
 
     const draw = 1 - Math.pow(1 - clamp((now - start) / 1200), 3);

@@ -50,6 +50,10 @@ function minifyCss(css) {
 
 function trimJsLines(js) {
   return js
+    .replace(/\/\*[\s\S]*?\*\//g, (m, offset, str) => {
+      const before = str.slice(Math.max(0, offset - 2), offset);
+      return before.includes("'") || before.includes('"') || before.includes('`') ? m : '';
+    })
     .split(/\r?\n/)
     .map((line) => line.trim())
     .filter((line) => line.length > 0 && !line.startsWith('//'))

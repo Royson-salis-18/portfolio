@@ -1305,11 +1305,15 @@
 
   window.RobotCompanion = { mount };
   if (document.getElementById('hoodie-bot-canvas')) {
-    const bot = mount({ canvas: '#hoodie-bot-canvas', autoScrollReact: true });
-    if (bot) {
-      window.RobotCompanion.startTour = bot.startTour;
-      window.RobotCompanion.speak = bot.speak;
-      window.RobotCompanion.isTouring = bot.isTouring;
-    }
+    const initBot = () => {
+      const bot = mount({ canvas: '#hoodie-bot-canvas', autoScrollReact: true });
+      if (bot) {
+        window.RobotCompanion.startTour = bot.startTour;
+        window.RobotCompanion.speak = bot.speak;
+        window.RobotCompanion.isTouring = bot.isTouring;
+      }
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(initBot, { timeout: 1400 });
+    else setTimeout(initBot, 350);
   }
 })();

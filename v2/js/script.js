@@ -746,10 +746,15 @@ const $ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a = 0, b 
 
   // Blueprint floor and a plinth ring under each scene
   const floorSize = Math.max(N * SP * 2, 1800);
-  const floorGrid = new T.GridHelper(floorSize, floorSize, 0x3a3d3b, 0x1a1c1b);
+  const floorGrid = new T.GridHelper(floorSize, 180, 0x3a3d3b, 0x1a1c1b);
   floorGrid.position.set((N - 1) * SP / 2, -2.4, 0);
   floorGrid.material.transparent = true; floorGrid.material.opacity = 0.9;
   world.add(floorGrid);
+  const floorGridPaper = new T.GridHelper(floorSize, 180, 0x60a5fa, 0xc7dbfa);
+  floorGridPaper.position.set((N - 1) * SP / 2, -2.4, 0);
+  floorGridPaper.material.transparent = true; floorGridPaper.material.opacity = 0.78;
+  floorGridPaper.visible = false;
+  world.add(floorGridPaper);
   const ringMat = new T.LineBasicMaterial({ color: INK, transparent: true, opacity: 0.28 });
   for (let k = 0; k < N; k++) {
     const pts = [];
@@ -1188,14 +1193,35 @@ const $ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a = 0, b 
   });
 
   /* ---------- scroll mapping: s = k + 0.5 means scene k is centred ---------- */
+  const expEl = document.getElementById('experience');
+  let maxScroll = 1;
+  let sceneBounds = [];
+  let chapterBounds = [];
+  let expBounds = null;
+  function measureLayout() {
+    const sy = window.scrollY || 0;
+    maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    sceneBounds = scenes.map(el => ({
+      top: el.getBoundingClientRect().top + sy,
+      h: Math.max(1, el.offsetHeight)
+    }));
+    chapterBounds = chapters.map(c => {
+      const r = c.getBoundingClientRect();
+      return { top: r.top + sy, bottom: r.bottom + sy };
+    });
+    if (expEl) {
+      const r = expEl.getBoundingClientRect();
+      expBounds = { top: r.top + sy, bottom: r.bottom + sy };
+    }
+  }
+
   function computeS() {
     const y = scrollY + innerHeight * 0.5;
     let s = 0;
-    scenes.forEach((el, i) => {
-      const top = el.getBoundingClientRect().top + scrollY;
-      const h = el.offsetHeight;
-      if (y >= top) s = i + Math.min(1, (y - top) / h);
-    });
+    for (let i = 0; i < sceneBounds.length; i++) {
+      const b = sceneBounds[i];
+      if (y >= b.top) s = i + Math.min(1, (y - b.top) / b.h);
+    }
     return s;
   }
 
@@ -1219,8 +1245,8 @@ const $ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a = 0, b 
 
   function filmSpeed(s) {
     const k = SPEEDS[speedIdx].k;
-    const mid = innerHeight * 0.5;
-    const inChapter = chapters.some(c => { const r = c.getBoundingClientRect(); return r.top < mid && r.bottom > mid; });
+    const mid = scrollY + innerHeight * 0.5;
+    const inChapter = chapterBounds.some(c => c.top < mid && c.bottom > mid);
     if (inChapter || s >= N - 0.001) return FILM_SLOW * k;
     const f = s - Math.floor(s);
     const c = Math.abs(f - 0.5);
@@ -1261,8 +1287,16 @@ const $ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a = 0, b 
     renderer.setSize(w, h, false);
     cam.aspect = w / h;
     cam.updateProjectionMatrix();
+    measureLayout();
   }
-  addEventListener('resize', resize);
+  addEventListener('resize', resize, { passive: true });
+  if ('ResizeObserver' in window) {
+    let roRaf = 0;
+    new ResizeObserver(() => {
+      if (roRaf) return;
+      roRaf = requestAnimationFrame(() => { roRaf = 0; measureLayout(); });
+    }).observe(document.documentElement);
+  }
   resize();
 
   /* ---------- pointer parallax ---------- */
@@ -1285,7 +1319,7 @@ const $ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a = 0, b 
   function frame(now) {
     if (document.hidden) { stageRaf = 0; return; }
     const time = now * 0.001;
-    const max = document.documentElement.scrollHeight - innerHeight;
+    const max = maxScroll;
     let s = computeS();
 
     const dt = lastNow ? Math.min(0.05, (now - lastNow) / 1000) : 0.016;
@@ -1443,14 +1477,14 @@ const $ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a = 0, b 
       if (!dragA) document.body.style.cursor = '';
     }
 
-    { const L = body.classList.contains('light'); if (L !== themeL) { themeL = L; const c = L ? 0xffffff : 0xf4f4f0; lineIn.color.setHex(c); lineIn.opacity = L ? 0.68 : 0.5; coreMat.color.setHex(L ? 0x062048 : 0x060707); gratMat.color.setHex(c); landMat.color.setHex(c); hubMat.color.setHex(c); assemblies.forEach(a => { a.lineIn.color.setHex(c); a.lineIn.opacity = L ? 0.82 : 0.5; }); ringMat.color.setHex(c); renderer.setClearColor(L ? 0x123b69 : 0x111414, 1); } }
+    { const M = body.classList.contains('paper') ? 2 : body.classList.contains('light') ? 1 : 0; if (M !== themeL) { themeL = M; const c = M === 2 ? 0x1d4ed8 : M === 1 ? 0xffffff : 0xf4f4f0; floorGrid.visible = M !== 2; floorGridPaper.visible = M === 2; lineIn.color.setHex(c); lineIn.opacity = M ? 0.72 : 0.5; coreMat.color.setHex(M === 2 ? 0xeef3fb : M === 1 ? 0x062048 : 0x060707); gratMat.color.setHex(c); landMat.color.setHex(c); hubMat.color.setHex(c); assemblies.forEach(a => { a.lineIn.color.setHex(c); a.lineIn.opacity = M ? 0.84 : 0.5; }); ringMat.color.setHex(c); renderer.setClearColor(M === 2 ? 0xf5f7fb : M === 1 ? 0x123b69 : 0x111414, 1); } }
     // Contact 3D world globe: implode on scroll in, explode radially on scroll out & into chapters
     {
       const dg = Math.abs(s - (cg.userData.scene + 0.5));
-      const expEl = document.getElementById('experience');
-      const expR = expEl ? expEl.getBoundingClientRect() : null;
-      const inExp = expR ? clamp((expR.bottom - innerHeight * 0.2) / (innerHeight * 0.6), 0, 1) : 0;
-      const pastContact = expR ? clamp((innerHeight - expR.top) / (innerHeight * 0.72), 0, 1) : 0;
+      const expTop = expBounds ? expBounds.top - scrollY : 0;
+      const expBottom = expBounds ? expBounds.bottom - scrollY : 0;
+      const inExp = expBounds ? clamp((expBottom - innerHeight * 0.2) / (innerHeight * 0.6), 0, 1) : 0;
+      const pastContact = expBounds ? clamp((innerHeight - expTop) / (innerHeight * 0.72), 0, 1) : 0;
       const gExT = clamp(Math.max(smooth(clamp((dg - 0.04) / 0.52, 0, 1)), pastContact * 0.85), 0, 1);
       cg.userData.ex += (gExT - cg.userData.ex) * 0.16;
       const gEx = cg.userData.ex;
