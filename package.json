@@ -5,6 +5,7 @@
   "description": "Interactive 3D CAD portfolio for Royson Salis",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "start": "npx --yes serve ."
   },
   "repository": {

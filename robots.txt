@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /analytics.html
 Disallow: /api/
+Disallow: /v1.5.3.html
 
 Sitemap: https://royson.vercel.app/sitemap.xml
